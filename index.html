@@ -109,16 +109,34 @@ ol{columns:2 14em;margin:0 0 14px;padding-left:22px;font-size:15px}
 {
 /* ===== DRINK LIST: modifica qui. Prezzi in euro. a = numeri allergeni (legenda sotto), na = analcolico ===== */
 const UPDATED = '2026-12-03';
-const SAMPLE = true; /* metti false quando inserisci la lista vera */
+const SAMPLE = false; /* metti false quando inserisci la lista vera */
 const MENU = [
- {id:'classici', it:'Classici', en:'Classics', items:[
-  {it:['Negroni','Gin, bitter, vermouth rosso'], en:['Negroni','Gin, bitter, red vermouth'], p:9, a:[12]},
-  {it:['Americano','Bitter, vermouth rosso, soda'], en:['Americano','Bitter, red vermouth, soda'], p:8, a:[12]},
-  {it:['Spritz Aperol','Aperol, prosecco, soda'], en:['Aperol Spritz','Aperol, prosecco, soda'], p:8, a:[12]},
-  {it:['Moscow Mule','Vodka, lime, ginger beer'], en:['Moscow Mule','Vodka, lime, ginger beer'], p:9, a:[]},
-  {it:['Espresso Martini','Vodka, liquore al caffè, espresso'], en:['Espresso Martini','Vodka, coffee liqueur, espresso'], p:10, a:[]},
-  {it:['Whiskey Sour','Bourbon, limone, zucchero, albume'], en:['Whiskey Sour','Bourbon, lemon, sugar, egg white'], p:10, a:[3]},
-  {it:['Gin tonic','Gin a scelta, tonica premium'], en:['Gin and tonic','Gin of your choice, premium tonic'], p:9, a:[]}
+ {id:'long', it:"Long drink", en:"Long drinks", items:[
+  {it:["Gin Tonic", "Gin, acqua tonica, lime"], en:["Gin Tonic", "Gin, tonic water, lime"], p:10, a:[]},
+  {it:["Gin Lemon", "Gin, lemon soda, limone"], en:["Gin Lemon", "Gin, lemon soda, lemon"], p:10, a:[]},
+  {it:["Vodka Lemon", "Vodka, lemon soda, limone"], en:["Vodka Lemon", "Vodka, lemon soda, lemon"], p:10, a:[]},
+  {it:["Vodka Tonic", "Vodka, acqua tonica, lime"], en:["Vodka Tonic", "Vodka, tonic water, lime"], p:10, a:[]},
+  {it:["Jack's Lemonade", "Jack Daniel's, triple sec, succo di limone, lemon soda"], en:["Jack's Lemonade", "Jack Daniel's, triple sec, lemon juice, lemon soda"], p:10, a:[]}
+ ]},
+ {id:'sour', it:"Sour", en:"Sours", items:[
+  {it:["Vodka Sour", "Vodka, succo di limone, zucchero, albume"], en:["Vodka Sour", "Vodka, lemon juice, sugar, egg white"], p:10, a:[3]},
+  {it:["Vodka Sour Maracuja", "Vodka, maracuja, succo di limone, zucchero, albume"], en:["Passion Fruit Vodka Sour", "Vodka, passion fruit, lemon juice, sugar, egg white"], p:10, a:[3]},
+  {it:["Vodka Sour Cranberry", "Vodka, cranberry, succo di limone, zucchero, albume"], en:["Cranberry Vodka Sour", "Vodka, cranberry, lemon juice, sugar, egg white"], p:10, a:[3]},
+  {it:["Vodka Sour Fragola", "Vodka, fragola, succo di limone, zucchero, albume"], en:["Strawberry Vodka Sour", "Vodka, strawberry, lemon juice, sugar, egg white"], p:10, a:[3]},
+  {it:["Whiskey Sour", "Whiskey, succo di limone, zucchero, albume"], en:["Whiskey Sour", "Whiskey, lemon juice, sugar, egg white"], p:10, a:[3]}
+ ]},
+ {id:'spritz', it:"Spritz", en:"Spritz", items:[
+  {it:["Spritz Aperol", "Aperol, prosecco, soda"], en:["Aperol Spritz", "Aperol, prosecco, soda"], p:8, a:[12]},
+  {it:["Spritz Campari", "Campari, prosecco, soda"], en:["Campari Spritz", "Campari, prosecco, soda"], p:8, a:[12]},
+  {it:["Spritz Hugo", "Sciroppo di fiori di sambuco, prosecco, soda, menta, lime"], en:["Hugo Spritz", "Elderflower syrup, prosecco, soda, mint, lime"], p:10, a:[12]}
+ ]},
+ {id:'cocktail', it:"Cocktail", en:"Cocktails", items:[
+  {it:["Cosmopolitan", "Vodka, triple sec, cranberry, lime"], en:["Cosmopolitan", "Vodka, triple sec, cranberry, lime"], p:10, a:[]},
+  {it:["South Side", "Gin, lime, zucchero, menta"], en:["South Side", "Gin, lime, sugar, mint"], p:10, a:[]},
+  {it:["Margarita", "Tequila, triple sec, lime, bordo di sale"], en:["Margarita", "Tequila, triple sec, lime, salt rim"], p:10, a:[]},
+  {it:["Spicy Margarita", "Tequila, triple sec, lime, peperoncino"], en:["Spicy Margarita", "Tequila, triple sec, lime, chili"], p:10, a:[]},
+  {it:["Paloma", "Tequila, soda al pompelmo rosa, lime"], en:["Paloma", "Tequila, pink grapefruit soda, lime"], p:10, a:[]},
+  {it:["Long Island", "Vodka, gin, rum, tequila, triple sec, limone, cola"], en:["Long Island Iced Tea", "Vodka, gin, rum, tequila, triple sec, lemon, cola"], p:10, a:[]}
  ]}
 ];
 const ALLERGENS = {
