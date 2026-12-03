@@ -83,7 +83,6 @@ li{padding:15px 0;border-bottom:1px solid var(--line)}
 </style>
 <main>
 <div class="tools">
-<label class="tg"><input type="checkbox" id="naOnly"><span></span><b id="t-na">Solo analcolici</b></label>
 <p class="note" id="upd"></p>
 </div>
 <p class="note" id="sample"></p>
@@ -112,13 +111,6 @@ ol{columns:2 14em;margin:0 0 14px;padding-left:22px;font-size:15px}
 const UPDATED = '2026-12-03';
 const SAMPLE = true; /* metti false quando inserisci la lista vera */
 const MENU = [
- {id:'signature', it:'Cocktail signature', en:'Signature cocktails', items:[
-  {it:['Bamboo Mule','Vodka, lime, ginger beer, foglie di menta'], en:['Bamboo Mule','Vodka, lime, ginger beer, mint leaves'], p:10, a:[]},
-  {it:['Testoni Spritz','Bitter alle erbe, prosecco, soda al pompelmo rosa'], en:['Testoni Spritz','Herbal bitter, prosecco, pink grapefruit soda'], p:9, a:[12]},
-  {it:['Rosso Bamboo','Bourbon, vermouth rosso, sciroppo d’acero, bitter all’arancia'], en:['Rosso Bamboo','Bourbon, red vermouth, maple syrup, orange bitters'], p:11, a:[12]},
-  {it:['Blue Groove','Gin, liquore ai fiori di sambuco, lime, tonica'], en:['Blue Groove','Gin, elderflower liqueur, lime, tonic'], p:10, a:[]},
-  {it:['Porta Saragozza','Rum scuro, ananas, cannella, lime'], en:['Porta Saragozza','Dark rum, pineapple, cinnamon, lime'], p:11, a:[]}
- ]},
  {id:'classici', it:'Classici', en:'Classics', items:[
   {it:['Negroni','Gin, bitter, vermouth rosso'], en:['Negroni','Gin, bitter, red vermouth'], p:9, a:[12]},
   {it:['Americano','Bitter, vermouth rosso, soda'], en:['Americano','Bitter, red vermouth, soda'], p:8, a:[12]},
@@ -127,34 +119,6 @@ const MENU = [
   {it:['Espresso Martini','Vodka, liquore al caffè, espresso'], en:['Espresso Martini','Vodka, coffee liqueur, espresso'], p:10, a:[]},
   {it:['Whiskey Sour','Bourbon, limone, zucchero, albume'], en:['Whiskey Sour','Bourbon, lemon, sugar, egg white'], p:10, a:[3]},
   {it:['Gin tonic','Gin a scelta, tonica premium'], en:['Gin and tonic','Gin of your choice, premium tonic'], p:9, a:[]}
- ]},
- {id:'analcolici', it:'Analcolici', en:'Alcohol-free', note:{it:'Tutti i cocktail della casa sono disponibili anche analcolici su richiesta.',en:'All house cocktails can be made alcohol-free on request.'}, items:[
-  {it:['Virgin Mule','Lime, ginger beer, menta'], en:['Virgin Mule','Lime, ginger beer, mint'], p:7, a:[], na:1},
-  {it:['Garden Tonic','Cetriolo, basilico, lime, tonica'], en:['Garden Tonic','Cucumber, basil, lime, tonic'], p:7, a:[], na:1},
-  {it:['Pink Soda','Pompelmo rosa, lampone, soda'], en:['Pink Soda','Pink grapefruit, raspberry, soda'], p:7, a:[], na:1}
- ]},
- {id:'vini', it:'Vini e bollicine', en:'Wines and sparkling', note:{it:'Prezzo al calice.',en:'Price per glass.'}, items:[
-  {it:['Pignoletto DOC frizzante','Colli Bolognesi'], en:['Pignoletto DOC frizzante','Colli Bolognesi'], p:6, a:[12]},
-  {it:['Lambrusco di Sorbara','Emilia, secco'], en:['Lambrusco di Sorbara','Emilia, dry'], p:6, a:[12]},
-  {it:['Sangiovese di Romagna','Rosso, giovane'], en:['Sangiovese di Romagna','Young red'], p:7, a:[12]},
-  {it:['Franciacorta Brut','Metodo classico'], en:['Franciacorta Brut','Traditional method'], p:9, a:[12]}
- ]},
- {id:'birre', it:'Birre', en:'Beers', items:[
-  {it:['Alla spina 0,4 l','Lager chiara'], en:['Draught 0.4 l','Pale lager'], p:6, a:[1]},
-  {it:['Artigianale 0,33 l','IPA di un birrificio emiliano'], en:['Craft 0.33 l','IPA from an Emilian brewery'], p:7, a:[1]},
-  {it:['Analcolica 0,33 l','Lager 0,0%'], en:['Alcohol-free 0.33 l','0.0% lager'], p:5, a:[1], na:1}
- ]},
- {id:'distillati', it:'Distillati e amari', en:'Spirits and amari', note:{it:'Prezzo per 4 cl.',en:'Price per 4 cl.'}, items:[
-  {it:['Gin premium','Selezione del bar'], en:['Premium gin','Bar selection'], p:8, a:[]},
-  {it:['Rum invecchiato','Caraibi, 8 anni'], en:['Aged rum','Caribbean, 8 years'], p:8, a:[]},
-  {it:['Whisky','Scotch single malt'], en:['Whisky','Single malt Scotch'], p:9, a:[]},
-  {it:['Amari','Montenegro, Averna, Braulio, Jefferson'], en:['Italian amari','Montenegro, Averna, Braulio, Jefferson'], p:5, a:[]}
- ]},
- {id:'soft', it:'Soft drink e caffetteria', en:'Soft drinks and coffee', items:[
-  {it:['Bibite','Coca-Cola, aranciata, ginger ale, chinotto'], en:['Soft drinks','Coca-Cola, orange soda, ginger ale, chinotto'], p:4, a:[], na:1},
-  {it:['Succhi di frutta','Pesca, albicocca, ananas'], en:['Fruit juices','Peach, apricot, pineapple'], p:4, a:[], na:1},
-  {it:['Acqua 0,75 l','Naturale o frizzante'], en:['Water 0.75 l','Still or sparkling'], p:3, a:[], na:1},
-  {it:['Caffè espresso','Anche decaffeinato'], en:['Espresso','Decaf available'], p:1.5, a:[], na:1}
  ]}
 ];
 const ALLERGENS = {
@@ -190,7 +154,6 @@ function render(){
  document.documentElement.lang = lang;
  $('b-it').setAttribute('aria-pressed', lang === 'it');
  $('b-en').setAttribute('aria-pressed', lang === 'en');
- $('t-na').textContent = t.na;
  $('t-all').textContent = t.all;
  $('t-info').textContent = t.info;
  $('t-resp').textContent = t.resp;
@@ -216,7 +179,6 @@ function render(){
 function setLang(l){ lang = l; try { localStorage.setItem('bamboo-lang', l); } catch(e) {} render(); }
 $('b-it').addEventListener('click', () => setLang('it'));
 $('b-en').addEventListener('click', () => setLang('en'));
-$('naOnly').addEventListener('change', e => { naOnly = e.target.checked; render(); });
 render();
 }
 </script>
