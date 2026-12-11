@@ -716,21 +716,24 @@ $('railOff').addEventListener('click', () => armOnce($('railOff'), 'Tocca di nuo
 /* ====================== rete ====================== */
 let pending = 0;
 function busy(on) { pending += on ? 1 : -1; $('busy').hidden = pending <= 0; }
+const WRITES = ['setStatus', 'saveDay', 'add', 'saveNight', 'saveFormat', 'saveProp', 'saveCost', 'delCost'];
 async function call(which, fn, a) {
   const body = which === 'book' ? { g: 1, k: TOK, fn: fn, a: a || [] } : { k: TOK, fn: fn, a: a || [] };
+  const ctl = window.AbortController ? new AbortController() : null, timer = ctl ? setTimeout(() => ctl.abort(), 35000) : 0;   /* alla porta non si aspetta all'infinito */
+  const late = () => new Error(WRITES.indexOf(fn) >= 0 ? 'Il server non ha risposto in tempo: ricarica e controlla se la modifica è passata' : 'Il server non risponde: riprova tra poco');
   busy(true);
   try {
     let r;
-    try { r = await fetch(API[which], { method: 'POST', body: JSON.stringify(body) }); }   /* text/plain: niente preflight */
-    catch (e) { throw new Error('Connessione assente: riprova tra poco'); }
+    try { r = await fetch(API[which], { method: 'POST', body: JSON.stringify(body), signal: ctl ? ctl.signal : undefined }); }   /* text/plain: niente preflight */
+    catch (e) { throw e && e.name === 'AbortError' ? late() : new Error('Connessione assente: riprova tra poco'); }
     let j;
-    try { j = await r.json(); } catch (e) { throw new Error('Il server non ha risposto bene: riprova'); }
+    try { j = await r.json(); } catch (e) { throw e && e.name === 'AbortError' ? late() : new Error('Il server non ha risposto bene: riprova'); }
     if (!j.ok) {
       if (j.denied && /Link non valido/.test(j.error || '')) lockOut('revoked');
       const err = new Error(j.error || 'Errore'); err.denied = !!j.denied; throw err;
     }
     return j.r;
-  } finally { busy(false); }
+  } finally { busy(false); clearTimeout(timer); }
 }
 let tt;
 function toast(msg, bad) { const t = $('toast'); t.textContent = msg; t.className = 'toast on' + (bad ? ' bad' : ''); clearTimeout(tt); tt = setTimeout(() => { t.className = 'toast'; }, bad ? 5200 : 2400); }
