@@ -60,11 +60,11 @@ html{scroll-padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}   /* il
  .rail .mark{font-size:40px}
  .rail .mark small{display:block;font-size:13px;font-weight:600;letter-spacing:.02em;font-stretch:100%;color:rgba(244,234,214,.6);margin-top:10px}
  .rail nav{margin-top:40px;display:grid;gap:2px}
- .rail nav a{display:flex;align-items:center;gap:12px;padding:8px 0;font-size:18px;font-weight:600;font-stretch:112%;color:rgba(244,234,214,.55);text-decoration:none;transition:color .15s}
+ .rail nav a{position:relative;display:flex;align-items:center;gap:12px;padding:8px 0;font-size:18px;font-weight:600;font-stretch:112%;color:rgba(244,234,214,.55);text-decoration:none;transition:color .15s}
  .rail nav a:hover{color:var(--ivory)}
  .rail nav a svg{width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
  .rail nav a[aria-current=page]{color:var(--ivory)}
- .rail nav a[aria-current=page]::before{content:"";width:18px;height:2px;background:var(--sky);margin-left:-30px;margin-right:0}
+ .rail nav a[aria-current=page]::before{content:"";position:absolute;left:-20px;top:50%;width:11px;height:11px;margin-top:-5.5px;background:var(--sky);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M1 1l10 5-10 5 2.4-5z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M1 1l10 5-10 5 2.4-5z'/%3E%3C/svg%3E") center/contain no-repeat}   /* freccia di navigazione, come su Maps: non sposta icona e testo */
  .rail nav .sep{height:1px;background:rgba(244,234,214,.14);margin:14px 0}
  .rail .foot{margin-top:auto;font-size:13px;color:rgba(244,234,214,.6)}
  .rail .foot b{display:block;color:var(--ivory);font-size:15px}
@@ -424,7 +424,7 @@ h3.sec2{margin:22px 0 0;font-size:17px;font-weight:800;font-stretch:112%}
  <nav aria-label="Sezioni">
   <a href="#home" data-v="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>Stasera</a>
   <a href="#serata" data-v="serata"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Serata</a>
-  <a href="#porta" data-v="porta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 12h8"/></svg>Porta</a>
+  <a href="#porta" data-v="porta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 12h8"/></svg>Ingresso</a>
   <a href="#cal" data-v="cal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v13H4zM4 11h16M8 3v4M16 3v4"/></svg>Calendario</a>
   <a href="#nuova" data-v="nuova"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8.5v7M8.5 12h7"/></svg>Nuova prenotazione</a>
   <a href="#incassi" data-v="incassi" data-socio><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 6.5A7 7 0 1 0 17 17.5M4 10.5h9M4 13.5h9"/></svg>Incassi</a>
@@ -491,7 +491,7 @@ h3.sec2{margin:22px 0 0;font-size:17px;font-weight:800;font-stretch:112%}
 
  <!-- PORTA -->
  <section id="v-porta" hidden><div class="wrap form-wrap">
-  <div class="head"><h1 class="disp">Porta</h1><p>Codice, ultime tre lettere, nome o link del biglietto. Se questo telefono inquadra il QR di un biglietto, la prenotazione si apre qui da sola.</p></div>
+  <div class="head"><h1 class="disp">Ingresso</h1><p>Codice, ultime tre lettere, nome o link del biglietto. Se questo telefono inquadra il QR di un biglietto, la prenotazione si apre qui da sola.</p></div>
   <form class="search" id="pForm"><input id="pQ" autocomplete="off" autocapitalize="characters" placeholder="K7Q" enterkeyhint="search" aria-label="Cerca prenotazione"><button type="submit">Cerca</button></form>
   <div id="pFound"></div>
  </div></section>
@@ -506,7 +506,7 @@ h3.sec2{margin:22px 0 0;font-size:17px;font-weight:800;font-stretch:112%}
 
  <!-- NUOVA -->
  <section id="v-nuova" hidden><div class="wrap form-wrap">
-  <div class="head"><h1 class="disp">Nuova</h1><p>Prenotazione o lista presa al telefono o alla porta.</p></div>
+  <div class="head"><h1 class="disp">Nuova</h1><p>Prenotazione o lista presa al telefono o all'ingresso.</p></div>
   <div class="seg" id="nKind"><button data-k="table" aria-pressed="true">Tavolo</button><button data-k="list" aria-pressed="false">Lista dopo cena</button></div>
   <label class="field"><span>Serata</span><input id="nDate" type="date"></label>
   <p class="hint" id="nInfo"></p>
@@ -593,7 +593,7 @@ h3.sec2{margin:22px 0 0;font-size:17px;font-weight:800;font-stretch:112%}
 <nav class="bar" id="bar" hidden aria-label="Sezioni"><div class="wrap">
  <a href="#home" data-v="home"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>Stasera</a>
  <a href="#serata" data-v="serata"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Serata</a>
- <a href="#porta" data-v="porta"><svg viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 12h8"/></svg>Porta</a>
+ <a href="#porta" data-v="porta"><svg viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 12h8"/></svg>Ingresso</a>
  <a href="#incassi" data-v="incassi" data-socio><svg viewBox="0 0 24 24"><path d="M17 6.5A7 7 0 1 0 17 17.5M4 10.5h9M4 13.5h9"/></svg>Incassi</a>
  <a href="#cal" data-v="cal" data-staff><svg viewBox="0 0 24 24"><path d="M4 7h16v13H4zM4 11h16M8 3v4M16 3v4"/></svg>Calendario</a>
  <a href="#altro" data-v="altro"><svg viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg>Altro</a>
