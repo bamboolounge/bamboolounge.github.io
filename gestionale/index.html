@@ -50,6 +50,7 @@ a{color:inherit}
 .bar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .rail{display:none}
 main{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+html{scroll-padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}   /* il campo o la riga raggiunti con lo scorrimento non finiscono sotto la barra in basso */
 .busy{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;background:linear-gradient(90deg,transparent,var(--sky),transparent);background-size:40% 100%;animation:b 1.1s linear infinite}
 @keyframes b{from{background-position:-40% 0}to{background-position:140% 0}}
 @media (min-width:1024px){
@@ -68,6 +69,7 @@ main{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
  .rail .foot b{display:block;color:var(--ivory);font-size:15px}
  .rail .foot button{margin-top:10px;font-size:13px;text-decoration:underline;text-underline-offset:3px;color:rgba(244,234,214,.6)}
  main{padding-bottom:40px;min-width:0}
+ html{scroll-padding-bottom:0}
  .wrap{padding:0 44px}
 }
 
@@ -291,6 +293,7 @@ body.locked{display:block}
 .tabs2{display:flex;gap:4px;overflow-x:auto;padding:4px;background:var(--soft);border-radius:999px;margin-top:4px;scrollbar-width:none}
 .tabs2 a{flex:1;min-width:max-content;text-align:center;padding:11px 16px;border-radius:999px;font-weight:700;text-decoration:none;color:var(--mut)}
 .tabs2 a[aria-current=page]{background:var(--petrol);color:var(--ivory)}
+@media (max-width:480px){.tabs2{gap:2px}.tabs2 a{padding:10px 7px;font-size:14px}}   /* cinque schede in una riga dai 360 px in su */
 .fm{border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin-top:8px;background:var(--card)}
 .fmh{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 8px}
 .fmh b{font-weight:700;overflow-wrap:anywhere}
@@ -306,6 +309,8 @@ body.locked{display:block}
 .who{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:var(--soft);border-radius:12px}
 .who button{min-height:40px;border-radius:9px;font-weight:700;color:var(--mut);font-size:14px}
 .who button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 0 0 1.5px var(--petrol)}
+.who.w3{grid-template-columns:repeat(3,1fr)}
+.who.w3 button{padding:0 4px}
 .calc{margin-top:18px;border-radius:16px;background:var(--petrol);color:var(--ivory);padding:14px 16px}
 .calc .ln{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:14px}
 .calc .ln span{opacity:.85}
@@ -519,7 +524,7 @@ h3.sec2{margin:22px 0 0;font-size:17px;font-weight:800;font-stretch:112%}
  <!-- INCASSI -->
  <section id="v-incassi" hidden><div class="wrap">
   <div class="head"><h1 class="disp">Incassi</h1></div>
-  <nav class="tabs2" aria-label="Incassi"><a href="#incassi/serate" data-t="serate">Serate</a><a href="#incassi/costi" data-t="costi">Costi</a><a href="#incassi/format" data-t="format">Format</a><a href="#incassi/totali" data-t="totali">Totali</a></nav>
+  <nav class="tabs2" aria-label="Incassi"><a href="#incassi/serate" data-t="serate">Serate</a><a href="#incassi/costi" data-t="costi">Costi</a><a href="#incassi/rimborsi" data-t="rimborsi">Rimborsi</a><a href="#incassi/format" data-t="format">Format</a><a href="#incassi/totali" data-t="totali">Totali</a></nav>
   <!-- serate -->
   <div id="i-serate">
    <div class="navd"><button class="round" id="iPrev" aria-label="Mese precedente">‹</button><h1 class="disp" id="iTitle">Mese</h1><button class="round" id="iNext" aria-label="Mese successivo">›</button></div>
@@ -534,6 +539,14 @@ h3.sec2{margin:22px 0 0;font-size:17px;font-weight:800;font-stretch:112%}
    <p class="sub">Costi una tantum: attrezzatura, lavori, allestimenti. Quelli di una serata si mettono nella serata.</p>
    <button class="btn" type="button" id="kAdd">Aggiungi un costo una tantum</button>
    <ul class="plist" id="kList"></ul>
+  </div>
+  <!-- rimborsi spese -->
+  <div id="i-rimborsi" hidden>
+   <p class="sub" style="text-align:left;margin-top:16px">Spese che avete anticipato voi e che la proprietà vi deve restituire.</p>
+   <div class="kpis" id="rKpi" style="margin:14px 0 18px"></div>
+   <button class="btn" type="button" id="rAdd">Aggiungi un rimborso</button>
+   <div class="who w3" id="rFilt" role="group" aria-label="Quali rimborsi mostrare" style="margin-top:18px"><button type="button" data-f="owed" aria-pressed="true">Da rimborsare</button><button type="button" data-f="paid" aria-pressed="false">Rimborsati</button><button type="button" data-f="all" aria-pressed="false">Tutti</button></div>
+   <ul class="plist" id="rList"><li><div><small>Carico i rimborsi…</small></div></li></ul>
   </div>
   <!-- format -->
   <div id="i-format" hidden>
@@ -554,6 +567,7 @@ h3.sec2{margin:22px 0 0;font-size:17px;font-weight:800;font-stretch:112%}
    </div>
    <div class="money" id="tMoney"></div>
    <div id="tWarn"></div>
+   <div class="sec" id="tRimb" hidden><h2 class="sech">Rimborsi spese</h2><p class="lead">Quello che la proprietà vi deve ancora restituire. È un conto aperto, non legato alla stagione.</p><ul class="plist" id="tRimbL"></ul><p style="margin:12px 0 0"><a class="linkbtn" href="#incassi/rimborsi">Apri i rimborsi</a></p></div>
    <div class="sec"><h2 class="sech">Costi per voce</h2><p class="lead">Per serata e una tantum, a carico vostro o della proprietà.</p><ul class="plist" id="tCats"></ul></div>
    <div class="sec"><h2 class="sech">Per mese</h2><ul class="plist" id="tMonths"></ul></div>
    <div class="sec"><h2 class="sech">Per format</h2><p class="lead">I compensi li paga la proprietà.</p><ul class="plist" id="tFmts"></ul></div>
@@ -716,7 +730,7 @@ $('railOff').addEventListener('click', () => armOnce($('railOff'), 'Tocca di nuo
 /* ====================== rete ====================== */
 let pending = 0;
 function busy(on) { pending += on ? 1 : -1; $('busy').hidden = pending <= 0; }
-const WRITES = ['setStatus', 'saveDay', 'add', 'saveNight', 'saveFormat', 'saveProp', 'saveCost', 'delCost'];
+const WRITES = ['setStatus', 'saveDay', 'add', 'saveNight', 'saveFormat', 'saveProp', 'saveCost', 'delCost', 'saveRimborso', 'delRimborso'];
 async function call(which, fn, a) {
   const body = which === 'book' ? { g: 1, k: TOK, fn: fn, a: a || [] } : { k: TOK, fn: fn, a: a || [] };
   const ctl = window.AbortController ? new AbortController() : null, timer = ctl ? setTimeout(() => ctl.abort(), 35000) : 0;   /* alla porta non si aspetta all'infinito */
@@ -1136,15 +1150,18 @@ function saveNew(force) {
 $('nSave').addEventListener('click', () => saveNew(false));
 
 /* ====================== INCASSI ====================== */
-const I = { tab: 'serate', ym: null, month: null, fmts: null, tot: null, season: null, costs: null, cseason: null, night: null };
+const I = { tab: 'serate', ym: null, month: null, fmts: null, tot: null, season: null, costs: null, cseason: null, night: null, rimb: null, rf: 'owed' };
 function openIncassi(arg) {
-  const tab = ['serate', 'costi', 'format', 'totali'].indexOf(arg) >= 0 ? arg : I.tab;
+  const tab = ['serate', 'costi', 'rimborsi', 'format', 'totali'].indexOf(arg) >= 0 ? arg : I.tab;
   I.tab = tab;
   document.querySelectorAll('.tabs2 a').forEach(a => { if (a.getAttribute('data-t') === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-  ['serate', 'costi', 'format', 'totali'].forEach(x => { $('i-' + x).hidden = x !== tab; });
+  ['serate', 'costi', 'rimborsi', 'format', 'totali'].forEach(x => { $('i-' + x).hidden = x !== tab; });
   if (location.hash !== '#incassi/' + tab) history.replaceState(null, '', '#incassi/' + tab);
+  const nav = document.querySelector('.tabs2'), on = nav.querySelector('a[aria-current=page]');   // sui telefoni stretti la scheda scelta resta in vista
+  if (on && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = Math.max(0, on.offsetLeft - (nav.clientWidth - on.offsetWidth) / 2);
   if (tab === 'serate') loadIMonth(I.ym || ME.today.slice(0, 7));
   if (tab === 'costi') loadCosts(I.cseason);
+  if (tab === 'rimborsi') loadRimb();
   if (tab === 'format') loadFmts();
   if (tab === 'totali') loadTot(I.season);
 }
@@ -1387,6 +1404,64 @@ function onceForm(c, from) {
   }));
 }
 
+/* --- rimborsi spese --- */
+const dmy = d => d ? d.slice(8, 10) + '/' + d.slice(5, 7) + '/' + d.slice(0, 4) : '';
+const niceY = d => cap(nice(d)) + (d.slice(0, 4) !== ME.today.slice(0, 4) ? ' ' + d.slice(0, 4) : '');
+const voci = n => n === 1 ? '1 voce' : n + ' voci';
+const eurC = c => (c < 0 ? '−' : '') + thou(Math.floor(Math.abs(c) / 100)) + '<i>,' + pad(Math.abs(c) % 100) + ' €</i>';   /* esatto al centesimo: i rimborsi sono importi piccoli */
+function loadRimb() { call('soci', 'rimborsi').then(paintRimb).catch(fail); }
+function paintRimb(r) {
+  I.rimb = r;
+  const t = r.tot;
+  $('rKpi').innerHTML = '<div class="kpi"><b>' + eurC(t.owed) + '</b><small>Da rimborsare in tutto<br>' + voci(t.nOwed) + '</small></div>'
+    + r.soci.map(s => { const b = r.by[s] || { owed: 0, nOwed: 0 }; return '<div class="kpi"><b>' + eurC(b.owed) + '</b><small>A ' + esc(s) + '<br>' + voci(b.nOwed) + '</small></div>'; }).join('');
+  $('rFilt').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.getAttribute('data-f') === I.rf ? 'true' : 'false'));
+  const list = r.list.filter(x => I.rf === 'all' || (I.rf === 'paid' ? x.paid : !x.paid)), tot = list.reduce((a, x) => a + x.amt, 0);
+  const empty = I.rf === 'paid' ? 'Nessun rimborso ricevuto ancora.' : I.rf === 'owed' && r.list.length ? 'Niente da rimborsare: la proprietà vi ha restituito tutto.' : 'Nessun rimborso ancora: aggiungi la prima spesa anticipata.';
+  $('rList').innerHTML = list.length ? list.map(x => '<li><button class="rowb" type="button" data-r="' + esc(x.id) + '"><div><b>' + esc(x.why) + '</b><small>' + esc(niceY(x.d)) + ', spetta a ' + esc(x.to) + (x.note ? '. ' + esc(x.note) : '') + '</small></div>'
+      + '<div class="r"><b>' + eur(x.amt) + '</b>' + (x.paid ? '<small>rimborsato il ' + dmy(x.on) + '</small>' : '<span class="st wait">da rimborsare</span>') + '</div></button></li>').join('')
+      + (list.length > 1 ? '<li class="tot"><div><b>Totale</b></div><div class="r"><b>' + eur(tot) + '</b></div></li>' : '')
+    : '<li><div><small>' + empty + '</small></div></li>';
+}
+$('rFilt').addEventListener('click', e => { const b = e.target.closest('button[data-f]'); if (!b || !I.rimb) return; I.rf = b.getAttribute('data-f'); paintRimb(I.rimb); });
+$('rList').addEventListener('click', e => { const b = e.target.closest('button[data-r]'); if (b && I.rimb) rimbForm(I.rimb.list.find(x => x.id === b.getAttribute('data-r')), b); });
+$('rAdd').addEventListener('click', () => rimbForm(null, $('rAdd')));
+function rimbForm(x, from) {
+  const soci = (I.rimb && I.rimb.soci) || SOCI, to = x ? x.to : soci.indexOf(ME.name) >= 0 ? ME.name : '', paid = !!(x && x.paid);
+  const seg = (id, items, cur) => '<div class="who' + (items.length === 3 ? ' w3' : '') + '" id="' + id + '">' + items.map(i => '<button type="button" data-w="' + esc(i[0]) + '" aria-pressed="' + (i[0] === cur) + '">' + esc(i[1]) + '</button>').join('') + '</div>';
+  openSheet(head(x ? 'Rimborso spese' : 'Nuovo rimborso spese', x ? esc('Inserito da ' + x.by + (x.at ? ', aggiornato il ' + x.at : '')) : 'Una spesa anticipata da uno di voi che la proprietà deve restituire.')
+    + '<label class="field"><span>Data della spesa</span><input id="rDate" type="date" value="' + esc(x ? x.d : ME.today) + '"></label>'
+    + '<label class="field"><span>Causale</span><input id="rWhy" maxlength="120" autocomplete="off" value="' + esc(x ? x.why : '') + '" placeholder="es. ghiaccio e limoni"></label>'
+    + '<label class="field"><span>Importo</span><span class="money-in"><input id="rAmt" inputmode="decimal" autocomplete="off" placeholder="0,00" value="' + esc(x ? inEur(x.amt) : '') + '"><em>€</em></span></label>'
+    + '<div class="field"><span>A chi spetta</span>' + seg('rTo', soci.concat(to && soci.indexOf(to) < 0 ? [to] : []).map(s => [s, s]), to) + '</div>'
+    + '<div class="field"><span>Stato</span>' + seg('rSt', [['owed', 'Da rimborsare'], ['paid', 'Rimborsato']], paid ? 'paid' : 'owed') + '</div>'
+    + '<label class="field" id="rOnF"' + (paid ? '' : ' hidden') + '><span>Rimborsato il</span><input id="rOn" type="date" value="' + esc(x && x.on ? x.on : ME.today) + '"></label>'
+    + '<label class="field"><span>Note (facoltative)</span><input id="rNote" maxlength="300" value="' + esc(x ? x.note : '') + '"></label>'
+    + '<button class="btn" type="button" id="rSave">' + (x ? 'Salva il rimborso' : 'Aggiungi il rimborso') + '</button>' + (x ? '<button class="btn danger" type="button" id="rDel">Togli il rimborso</button>' : ''), from);
+  ['rTo', 'rSt'].forEach(id => $(id).addEventListener('click', e => {
+    const b = e.target.closest('button[data-w]'); if (!b) return;
+    $(id).querySelectorAll('button').forEach(y => y.setAttribute('aria-pressed', y === b ? 'true' : 'false'));
+    if (id === 'rSt') $('rOnF').hidden = b.getAttribute('data-w') !== 'paid';
+  }));
+  $('rSave').addEventListener('click', () => {
+    const d = $('rDate').value, why = $('rWhy').value.trim(), amt = parseEur($('rAmt').value), who = $('rTo').querySelector('[aria-pressed=true]');
+    const isPaid = $('rSt').querySelector('[aria-pressed=true]').getAttribute('data-w') === 'paid', on = $('rOn').value;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) { toast('Scegli la data della spesa', true); $('rDate').focus(); return; }
+    if (!why) { toast('Scrivi la causale', true); $('rWhy').focus(); return; }
+    if (amt == null || isNaN(amt) || amt <= 0) { toast('Scrivi un importo valido', true); $('rAmt').focus(); return; }
+    if (!who) { toast('Scegli a chi spetta il rimborso', true); return; }
+    if (isPaid && !/^\d{4}-\d{2}-\d{2}$/.test(on)) { toast('Scegli la data del rimborso', true); $('rOn').focus(); return; }
+    $('rSave').disabled = true;
+    call('soci', 'saveRimborso', [{ id: x ? x.id : '', d: d, why: why, amt: amt, to: who.getAttribute('data-w'), paid: isPaid, on: isPaid ? on : '', note: $('rNote').value.trim() }])
+      .then(r => { toast(!x ? 'Rimborso aggiunto' : isPaid && !x.paid ? 'Segnato come rimborsato' : 'Rimborso aggiornato'); I.tot = null; closeSheet(); paintRimb(r); })
+      .catch(e => { if ($('rSave')) $('rSave').disabled = false; fail(e); });
+  });
+  if (x) $('rDel').addEventListener('click', () => armOnce($('rDel'), 'Tocca di nuovo per togliere', () => {
+    call('soci', 'delRimborso', [x.id]).then(r => { toast('Rimborso tolto'); I.tot = null; closeSheet(); paintRimb(r); }).catch(fail);
+  }));
+  if (!x) $('rWhy').focus();
+}
+
 /* --- format --- */
 function loadFmts() { call('soci', 'formats').then(paintFmts).catch(fail); }
 function paintFmts(r) {
@@ -1456,6 +1531,10 @@ function paintTot(r) {
   if (r.pend.length) w += '<p class="alert">Accordo da impostare per ' + esc(r.pend.join(', ')) + ': nel conto della proprietà il loro compenso conta 0 € finché non lo inserite in Format.</p>';
   if (r.noPp) w += '<p class="alert">' + (r.noPp === 1 ? '1 serata ha' : r.noPp + ' serate hanno') + ' l\'incasso ma nessuna percentuale della proprietà valida per quella data.</p>';
   $('tWarn').innerHTML = w;
+  const rb = r.rimb, hasR = !!(rb && rb.tot && rb.tot.n);
+  $('tRimb').hidden = !hasR;
+  if (hasR) $('tRimbL').innerHTML = r.soci.map(s => { const b = rb.by[s] || { owed: 0, paid: 0 }; return '<li><div><b>' + esc(s) + '</b><small>' + (b.paid ? eur(b.paid) + ' già rimborsati' : 'Nessun rimborso ricevuto') + '</small></div><div class="r"><b>' + eur(b.owed) + '</b><small>da avere</small></div></li>'; }).join('')
+    + '<li class="tot"><div><b>Totale da rimborsare</b></div><div class="r"><b>' + eur(rb.tot.owed) + '</b></div></li>';
   const catMax = Math.max(1, ...r.cats.map(c => c.noi + c.prop));
   $('tCats').innerHTML = r.cats.length ? r.cats.map(c => '<li><div><b>' + esc(c.cat) + '</b><small>' + [c.noi ? eur(c.noi) + ' vostri' : '', c.prop ? eur(c.prop) + ' della proprietà' : ''].filter(Boolean).join(', ')
     + (c.once ? ', ' + eur(c.once) + ' una tantum' : '') + '</small><span class="hbars" style="display:block;margin-top:6px"><span class="b" style="display:flex"><i style="width:' + (c.noi / catMax * 100).toFixed(1) + '%"></i><i class="a" style="width:' + (c.prop / catMax * 100).toFixed(1) + '%"></i></span></span></div><div class="r"><b>' + eur(c.noi + c.prop) + '</b></div></li>').join('')
