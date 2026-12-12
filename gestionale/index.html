@@ -45,6 +45,7 @@ a{color:inherit}
 .mtop .who{font-size:13px;color:rgba(244,234,214,.7)}
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--night);padding-bottom:env(safe-area-inset-bottom,0px)}
 .bar .wrap{display:grid;grid-template-columns:repeat(5,1fr);padding:0}
+body.oper .bar .wrap{grid-template-columns:repeat(3,1fr)}   /* operatore: Serata, Ingresso, Altro */
 .bar a{min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:600;letter-spacing:.01em;color:rgba(244,234,214,.58);text-decoration:none;border-top:2px solid transparent}
 .bar a[aria-current=page]{color:var(--ivory);border-top-color:var(--sky)}
 .bar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
@@ -294,7 +295,7 @@ body.locked{display:block}
 .tabs2{display:flex;gap:4px;overflow-x:auto;padding:4px;background:var(--soft);border-radius:999px;margin-top:4px;scrollbar-width:none}
 .tabs2 a{flex:1;min-width:max-content;text-align:center;padding:11px 16px;border-radius:999px;font-weight:700;text-decoration:none;color:var(--mut)}
 .tabs2 a[aria-current=page]{background:var(--petrol);color:var(--ivory)}
-@media (max-width:480px){.tabs2{gap:2px}.tabs2 a{padding:10px 7px;font-size:14px}}   /* cinque schede in una riga dai 360 px in su */
+@media (max-width:480px){.tabs2{gap:2px}.tabs2 a{padding:10px 7px;font-size:14px}}   /* le schede degli incassi in una riga anche sui telefoni stretti */
 .fm{border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin-top:8px;background:var(--card)}
 .fmh{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 8px}
 .fmh b{font-weight:700;overflow-wrap:anywhere}
@@ -422,15 +423,16 @@ h3.sec2{margin:22px 0 0;font-size:17px;font-weight:800;font-stretch:112%}
 <aside class="rail" id="rail" hidden>
  <a class="mark" href="#home">Bamboo<small>Gestionale del Lounge</small></a>
  <nav aria-label="Sezioni">
-  <a href="#home" data-v="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>Stasera</a>
+  <a href="#home" data-v="home" data-full><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>Stasera</a>
   <a href="#serata" data-v="serata"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Serata</a>
   <a href="#porta" data-v="porta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 12h8"/></svg>Ingresso</a>
-  <a href="#cal" data-v="cal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v13H4zM4 11h16M8 3v4M16 3v4"/></svg>Calendario</a>
-  <a href="#nuova" data-v="nuova"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8.5v7M8.5 12h7"/></svg>Nuova prenotazione</a>
+  <a href="#cal" data-v="cal" data-full><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v13H4zM4 11h16M8 3v4M16 3v4"/></svg>Calendario</a>
+  <a href="#nuova" data-v="nuova" data-full><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8.5v7M8.5 12h7"/></svg>Nuova prenotazione</a>
   <a href="#incassi" data-v="incassi" data-socio><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 6.5A7 7 0 1 0 17 17.5M4 10.5h9M4 13.5h9"/></svg>Incassi</a>
-  <span class="sep"></span>
-  <a href="#pagine" data-v="pagine"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.2 2.3 3.3 5 3.3 8s-1.1 5.7-3.3 8c-2.2-2.3-3.3-5-3.3-8S9.8 6.3 12 4z"/></svg>Pagine pubbliche</a>
-  <a href="#fogli" data-v="fogli"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M4 9.5h16M4 14.5h16M10 9.5V20"/></svg>Fogli Google</a>
+  <a href="#rimborsi" data-v="rimborsi" data-full><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-2.4-1.6-2.4 1.6-2.4-1.6-2.4 1.6L6 20.5zM9 8h6M9 11.5h6M9 15h3.5"/></svg>Rimborsi</a>
+  <span class="sep" data-full></span>
+  <a href="#pagine" data-v="pagine" data-full><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.2 2.3 3.3 5 3.3 8s-1.1 5.7-3.3 8c-2.2-2.3-3.3-5-3.3-8S9.8 6.3 12 4z"/></svg>Pagine pubbliche</a>
+  <a href="#fogli" data-v="fogli" data-full><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M4 9.5h16M4 14.5h16M10 9.5V20"/></svg>Fogli Google</a>
  </nav>
  <div class="foot"><b id="railWho"></b><span id="railRole"></span><br><button type="button" id="railOff">Disattiva questo dispositivo</button></div>
 </aside>
@@ -486,7 +488,7 @@ h3.sec2{margin:22px 0 0;font-size:17px;font-weight:800;font-stretch:112%}
   <div class="seg" id="sKind"><button data-k="table" aria-pressed="true">Tavoli</button><button data-k="list" aria-pressed="false">Lista</button></div>
   <ul class="rows" id="sRows"><li class="empty">Carico la serata…</li></ul>
   <p class="sub"><button class="linkbtn" id="sToday" hidden>Torna a stasera</button></p>
-  <a class="btn ghost" href="#nuova">Nuova prenotazione</a>
+  <a class="btn ghost" href="#nuova" data-full>Nuova prenotazione</a>
  </div></section>
 
  <!-- PORTA -->
@@ -525,7 +527,7 @@ h3.sec2{margin:22px 0 0;font-size:17px;font-weight:800;font-stretch:112%}
  <!-- INCASSI -->
  <section id="v-incassi" hidden><div class="wrap">
   <div class="head"><h1 class="disp">Incassi</h1></div>
-  <nav class="tabs2" aria-label="Incassi"><a href="#incassi/serate" data-t="serate">Serate</a><a href="#incassi/costi" data-t="costi">Costi</a><a href="#incassi/rimborsi" data-t="rimborsi">Rimborsi</a><a href="#incassi/format" data-t="format">Format</a><a href="#incassi/totali" data-t="totali">Totali</a></nav>
+  <nav class="tabs2" aria-label="Incassi"><a href="#incassi/serate" data-t="serate">Serate</a><a href="#incassi/costi" data-t="costi">Costi</a><a href="#incassi/format" data-t="format">Format</a><a href="#incassi/totali" data-t="totali">Totali</a></nav>
   <!-- serate -->
   <div id="i-serate">
    <div class="navd"><button class="round" id="iPrev" aria-label="Mese precedente">‹</button><h1 class="disp" id="iTitle">Mese</h1><button class="round" id="iNext" aria-label="Mese successivo">›</button></div>
@@ -540,14 +542,6 @@ h3.sec2{margin:22px 0 0;font-size:17px;font-weight:800;font-stretch:112%}
    <p class="sub">Costi una tantum: attrezzatura, lavori, allestimenti. Quelli di una serata si mettono nella serata.</p>
    <button class="btn" type="button" id="kAdd">Aggiungi un costo una tantum</button>
    <ul class="plist" id="kList"></ul>
-  </div>
-  <!-- rimborsi spese -->
-  <div id="i-rimborsi" hidden>
-   <p class="sub" style="text-align:left;margin-top:16px">Spese che avete anticipato voi e che la proprietà vi deve restituire.</p>
-   <div class="kpis" id="rKpi" style="margin:14px 0 18px"></div>
-   <button class="btn" type="button" id="rAdd">Aggiungi un rimborso</button>
-   <div class="who w3" id="rFilt" role="group" aria-label="Quali rimborsi mostrare" style="margin-top:18px"><button type="button" data-f="owed" aria-pressed="true">Da rimborsare</button><button type="button" data-f="paid" aria-pressed="false">Rimborsati</button><button type="button" data-f="all" aria-pressed="false">Tutti</button></div>
-   <ul class="plist" id="rList"><li><div><small>Carico i rimborsi…</small></div></li></ul>
   </div>
   <!-- format -->
   <div id="i-format" hidden>
@@ -568,13 +562,22 @@ h3.sec2{margin:22px 0 0;font-size:17px;font-weight:800;font-stretch:112%}
    </div>
    <div class="money" id="tMoney"></div>
    <div id="tWarn"></div>
-   <div class="sec" id="tRimb" hidden><h2 class="sech">Rimborsi spese</h2><p class="lead">Quello che la proprietà vi deve ancora restituire. È un conto aperto, non legato alla stagione.</p><ul class="plist" id="tRimbL"></ul><p style="margin:12px 0 0"><a class="linkbtn" href="#incassi/rimborsi">Apri i rimborsi</a></p></div>
+   <div class="sec" id="tRimb" hidden><h2 class="sech">Rimborsi spese</h2><p class="lead">Quello che la proprietà vi deve ancora restituire. È un conto aperto, non legato alla stagione.</p><ul class="plist" id="tRimbL"></ul><p style="margin:12px 0 0"><a class="linkbtn" href="#rimborsi">Apri i rimborsi</a></p></div>
    <div class="sec"><h2 class="sech">Costi per voce</h2><p class="lead">Per serata e una tantum, a carico vostro o della proprietà.</p><ul class="plist" id="tCats"></ul></div>
    <div class="sec"><h2 class="sech">Per mese</h2><ul class="plist" id="tMonths"></ul></div>
    <div class="sec"><h2 class="sech">Per format</h2><p class="lead">I compensi li paga la proprietà.</p><ul class="plist" id="tFmts"></ul></div>
    <a class="btn ghost" id="tCsv" target="_blank" rel="noopener" hidden>Scarica per Excel</a>
    <p class="hint" id="tCsvHint" hidden>File CSV con serate e costi della stagione: si apre con Excel o Numbers.</p>
   </div>
+ </div></section>
+
+ <!-- RIMBORSI -->
+ <section id="v-rimborsi" hidden><div class="wrap">
+  <div class="head"><h1 class="disp">Rimborsi</h1><p id="rSub">Spese che i soci hanno anticipato e che la proprietà deve restituire.</p></div>
+  <div class="kpis" id="rKpi" style="margin:14px 0 18px"></div>
+  <button class="btn" type="button" id="rAdd">Aggiungi un rimborso</button>
+  <div class="who w3" id="rFilt" role="group" aria-label="Quali rimborsi mostrare" style="margin-top:18px"><button type="button" data-f="owed" aria-pressed="true">Da rimborsare</button><button type="button" data-f="paid" aria-pressed="false">Rimborsati</button><button type="button" data-f="all" aria-pressed="false">Tutti</button></div>
+  <ul class="plist" id="rList"><li><div><small>Carico i rimborsi…</small></div></li></ul>
  </div></section>
 
  <!-- PAGINE -->
@@ -591,11 +594,11 @@ h3.sec2{margin:22px 0 0;font-size:17px;font-weight:800;font-stretch:112%}
 </main>
 
 <nav class="bar" id="bar" hidden aria-label="Sezioni"><div class="wrap">
- <a href="#home" data-v="home"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>Stasera</a>
+ <a href="#home" data-v="home" data-full><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>Stasera</a>
  <a href="#serata" data-v="serata"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Serata</a>
  <a href="#porta" data-v="porta"><svg viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 12h8"/></svg>Ingresso</a>
  <a href="#incassi" data-v="incassi" data-socio><svg viewBox="0 0 24 24"><path d="M17 6.5A7 7 0 1 0 17 17.5M4 10.5h9M4 13.5h9"/></svg>Incassi</a>
- <a href="#cal" data-v="cal" data-staff><svg viewBox="0 0 24 24"><path d="M4 7h16v13H4zM4 11h16M8 3v4M16 3v4"/></svg>Calendario</a>
+ <a href="#cal" data-v="cal" data-staff data-full><svg viewBox="0 0 24 24"><path d="M4 7h16v13H4zM4 11h16M8 3v4M16 3v4"/></svg>Calendario</a>
  <a href="#altro" data-v="altro"><svg viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg>Altro</a>
 </div></nav>
 
@@ -610,7 +613,7 @@ const API = {
   soci: 'https://script.google.com/macros/s/AKfycbx4Lj5kHsn4rm6hZqg_GaAKIlV_0k-zR4TVTzR_iq1F_T7AOVEOS-nPtQ-Uvp8kegnt/exec'
 };
 const LINKS = {
-  prenota: 'https://bamboolounge.github.io/prenota/', drink: 'https://bamboolounge.github.io/', privacy: 'https://bamboolounge.github.io/prenota/privacy.html',
+  prenota: 'https://bamboobologna.it/prenota/', drink: 'https://bamboobologna.it/', privacy: 'https://bamboobologna.it/prenota/privacy.html',
   sociSheet: 'https://docs.google.com/spreadsheets/d/1aeIM0JTs1nMPRVCm7iU5mhbFBocRb0dZI8uGVNnsU1Y/edit'
 };
 const KEY = 'bamboo_gest', SOCI = ['Matteo', 'Davide', 'Raffaele'];
@@ -695,6 +698,8 @@ let TOK = '', ME = null;
   TOK = store.get(KEY);
 })();
 const socio = () => ME && ME.role === 'socio';
+const oper = () => ME && ME.role === 'oper';   /* operatore all'ingresso: solo Ingresso e Serata in lettura */
+const roleTxt = () => socio() ? 'socio' : oper() ? 'operatore all\'ingresso' : 'collaboratore';
 function lockOut(kind) {
   ['main', 'rail', 'mtop', 'bar'].forEach(id => { $(id).hidden = true; });
   document.body.classList.add('locked');
@@ -715,11 +720,13 @@ function showApp() {
   ['main', 'rail', 'mtop', 'bar'].forEach(id => { $(id).hidden = false; });
 }
 function applyRole() {
-  const s = socio();
+  const s = socio(), o = oper();
   document.querySelectorAll('[data-socio]').forEach(el => { el.hidden = !s; });
   document.querySelectorAll('.bar [data-staff]').forEach(el => { el.hidden = s; });
+  document.querySelectorAll('[data-full]').forEach(el => { if (o) el.hidden = true; else if (!el.hasAttribute('data-staff') || !s) el.hidden = false; });
+  document.body.classList.toggle('oper', o);
   $('railWho').textContent = ME.name;
-  $('railRole').textContent = s ? 'Socio' : 'Staff, senza incassi';
+  $('railRole').textContent = s ? 'Socio' : o ? 'Ingresso e prenotazioni in lettura' : 'Collaboratore, senza incassi';
   $('mWho').textContent = ME.name;
 }
 function signOut() {
@@ -781,14 +788,15 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet()
 const head = (title, meta) => '<div class="shead"><h2 id="shTitle">' + esc(title) + '</h2><button class="x" id="shClose" type="button" aria-label="Chiudi">×</button></div>' + (meta ? '<p class="meta">' + meta + '</p>' : '');
 
 /* ====================== navigazione ====================== */
-const VIEWS = ['home', 'serata', 'porta', 'cal', 'nuova', 'incassi', 'pagine', 'fogli'];
+const VIEWS = ['home', 'serata', 'porta', 'cal', 'nuova', 'incassi', 'rimborsi', 'pagine', 'fogli'];
 let VIEW = '';
 function route() {
   if (!ME) return;
   const h = decodeURIComponent(location.hash.replace(/^#/, '')), parts = h.split('/');
-  let v = parts[0] || 'home', arg = parts[1] || '';
+  let v = parts[0] || (oper() ? 'porta' : 'home'), arg = parts[1] || '';
   if (v === 'altro') { openMenu(); history.replaceState(null, '', '#' + (VIEW || 'home')); return; }
-  if (VIEWS.indexOf(v) < 0) v = 'home';
+  if (VIEWS.indexOf(v) < 0) v = oper() ? 'porta' : 'home';
+  if (oper() && v !== 'porta' && v !== 'serata') v = 'porta';   /* l'operatore non vede altro, neanche scrivendo l'indirizzo */
   if (v === 'incassi' && !socio()) v = 'home';
   closeSheet();
   const changed = v !== VIEW;
@@ -798,13 +806,14 @@ function route() {
   if (changed) window.scrollTo(0, 0);
   ({ home: loadHome, serata: () => loadNight(/^\d{4}-\d{2}-\d{2}$/.test(arg) ? arg : (S.date || ME.today)),
     porta: () => openPorta(arg), cal: () => loadCal(/^\d{4}-\d{2}$/.test(arg) ? arg : (C.ym || ME.today.slice(0, 7))), nuova: openNuova,
-    incassi: () => openIncassi(arg), pagine: paintPagine, fogli: paintFogli })[v]();
+    incassi: () => openIncassi(arg), rimborsi: loadRimb, pagine: paintPagine, fogli: paintFogli })[v]();
 }
 window.addEventListener('hashchange', route);
 function openMenu() {
-  const items = [['#cal', 'Calendario'], ['#nuova', 'Nuova prenotazione'], ['#pagine', 'Pagine pubbliche'], ['#fogli', 'Fogli Google']];
+  let items = [['#cal', 'Calendario'], ['#nuova', 'Nuova prenotazione'], ['#rimborsi', 'Rimborsi'], ['#pagine', 'Pagine pubbliche'], ['#fogli', 'Fogli Google']];
   if (socio()) items.unshift(['#incassi/totali', 'Totali e costi']);
-  openSheet(head('Altro', esc(ME.name) + (socio() ? ', socio' : ', staff')) + '<ul class="menu">' + items.map(x => '<li><a href="' + x[0] + '">' + esc(x[1]) + '</a></li>').join('')
+  if (oper()) items = [];
+  openSheet(head('Altro', esc(ME.name + ', ' + roleTxt())) + '<ul class="menu">' + items.map(x => '<li><a href="' + x[0] + '">' + esc(x[1]) + '</a></li>').join('')
     + '<li><button type="button" id="mOff">Disattiva questo telefono</button></li></ul>', document.querySelector('.bar [data-v=altro]'));
   $('shBody').querySelectorAll('.menu a').forEach(a => a.addEventListener('click', () => closeSheet()));
   $('mOff').addEventListener('click', () => armOnce($('mOff'), 'Tocca di nuovo per disattivare', signOut));
@@ -1006,14 +1015,15 @@ function openBooking(b, from) {
   const ph = String(b.phone || '').replace(/[^0-9+]/g, ''), ok = TICKET.indexOf(b.status) >= 0;
   const gl = (b.guests || []).map(g => g.name + (g.phone ? ', ' + g.phone : '') + (g.email ? ', ' + g.email : ''));
   const note = [gl.length ? 'Con:\n' + gl.join('\n') : '', b.notes ? 'Cliente: ' + b.notes : '', b.staff ? 'Staff: ' + b.staff : ''].filter(Boolean).join('\n\n');
-  const a = ACT[b.kind];
+  const a = ACT[b.kind], ro = oper();
   openSheet(head(b.name, esc(cap(nice(b.date)) + ', ' + (b.kind === 'table' ? 'ore ' + b.time : 'lista') + ', ' + people(b.people) + '. Codice ') + '<span class="nw">' + esc(b.id) + '</span>' + esc('. Stato: ' + (b.status || 'nessuno')))
-    + '<div class="contact">' + (ok && b.wa ? '<a class="tk" href="' + esc(b.wa) + '" target="_blank" rel="noopener">Manda il biglietto su WhatsApp</a>' : '')
-    + (ph ? '<a href="tel:' + esc(ph) + '">Chiama</a>' : '') + (ph && b.wa && !ok ? '<a href="' + esc(b.wa) + '" target="_blank" rel="noopener">WhatsApp</a>' : '')
+    + '<div class="contact">' + (ok && b.wa && !ro ? '<a class="tk" href="' + esc(b.wa) + '" target="_blank" rel="noopener">Manda il biglietto su WhatsApp</a>' : '')
+    + (ph ? '<a href="tel:' + esc(ph) + '">Chiama</a>' : '') + (ph && b.wa && !ok && !ro ? '<a href="' + esc(b.wa) + '" target="_blank" rel="noopener">WhatsApp</a>' : '')
     + (ok ? '<a class="' + (ph ? '' : 'full') + '" href="' + esc(b.tk) + '" target="_blank" rel="noopener">Apri il biglietto</a>' : '') + '</div>'
     + (note ? '<div class="note">' + esc(note) + '</div>' : '')
-    + '<div class="acts" id="bActs">' + [a.main].concat(a.more).map((s, i) => '<button type="button" data-s="' + esc(s) + '"' + (i === 0 ? ' class="main"' : '') + (b.status === s ? ' aria-current="true"' : '') + '>' + esc(s) + '</button>').join('') + '</div>', from);
+    + (ro ? '<p class="hint">Sola lettura: gli ingressi si segnano dalla pagina Ingresso.</p>' : '<div class="acts" id="bActs">' + [a.main].concat(a.more).map((s, i) => '<button type="button" data-s="' + esc(s) + '"' + (i === 0 ? ' class="main"' : '') + (b.status === s ? ' aria-current="true"' : '') + '>' + esc(s) + '</button>').join('') + '</div>'), from);
   SH = { kind: 'booking', b: b };
+  if (ro) return;
   $('bActs').addEventListener('click', e => {
     const btn = e.target.closest('button[data-s]'); if (!btn) return;
     const s = btn.getAttribute('data-s');
@@ -1054,7 +1064,7 @@ function find() {
         + (b.guests && b.guests.length ? '<p>Con ' + esc(b.guests.map(g => g.name).join(', ')) + '</p>' : '')
         + '<p><span class="st ' + (KIND[b.status] || 'wait') + '">' + esc(b.status || 'Senza stato') + '</span></p>'
         + (already ? '' : '<button class="btn' + (off || !b.tonight ? ' ghost' : '') + '" type="button" data-in="' + i + '">Segna ' + done.toLowerCase() + '</button>')
-        + (already || b.status === 'No-show' ? '' : '<button class="btn ghost" type="button" data-ns="' + i + '">No-show</button>') + '</div>';
+        + (already || b.status === 'No-show' || oper() ? '' : '<button class="btn ghost" type="button" data-ns="' + i + '">No-show</button>') + '</div>';
     }).join('');
   }).catch(fail);
 }
@@ -1153,16 +1163,15 @@ $('nSave').addEventListener('click', () => saveNew(false));
 /* ====================== INCASSI ====================== */
 const I = { tab: 'serate', ym: null, month: null, fmts: null, tot: null, season: null, costs: null, cseason: null, night: null, rimb: null, rf: 'owed' };
 function openIncassi(arg) {
-  const tab = ['serate', 'costi', 'rimborsi', 'format', 'totali'].indexOf(arg) >= 0 ? arg : I.tab;
+  const tab = ['serate', 'costi', 'format', 'totali'].indexOf(arg) >= 0 ? arg : I.tab;
   I.tab = tab;
   document.querySelectorAll('.tabs2 a').forEach(a => { if (a.getAttribute('data-t') === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-  ['serate', 'costi', 'rimborsi', 'format', 'totali'].forEach(x => { $('i-' + x).hidden = x !== tab; });
+  ['serate', 'costi', 'format', 'totali'].forEach(x => { $('i-' + x).hidden = x !== tab; });
   if (location.hash !== '#incassi/' + tab) history.replaceState(null, '', '#incassi/' + tab);
   const nav = document.querySelector('.tabs2'), on = nav.querySelector('a[aria-current=page]');   // sui telefoni stretti la scheda scelta resta in vista
   if (on && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = Math.max(0, on.offsetLeft - (nav.clientWidth - on.offsetWidth) / 2);
   if (tab === 'serate') loadIMonth(I.ym || ME.today.slice(0, 7));
   if (tab === 'costi') loadCosts(I.cseason);
-  if (tab === 'rimborsi') loadRimb();
   if (tab === 'format') loadFmts();
   if (tab === 'totali') loadTot(I.season);
 }
@@ -1413,14 +1422,16 @@ const eurC = c => (c < 0 ? '−' : '') + thou(Math.floor(Math.abs(c) / 100)) + '
 function loadRimb() { call('soci', 'rimborsi').then(paintRimb).catch(fail); }
 function paintRimb(r) {
   I.rimb = r;
-  const t = r.tot;
+  const t = r.tot, ed = r.canEdit !== false;
+  $('rAdd').hidden = !ed;
+  $('rSub').textContent = ed ? 'Spese che i soci hanno anticipato e che la proprietà deve restituire.' : 'Spese che i soci hanno anticipato e che la proprietà deve restituire. Le inseriscono i soci: qui le vedi in sola lettura.';
   $('rKpi').innerHTML = '<div class="kpi"><b>' + eurC(t.owed) + '</b><small>Da rimborsare in tutto<br>' + voci(t.nOwed) + '</small></div>'
     + r.soci.map(s => { const b = r.by[s] || { owed: 0, nOwed: 0 }; return '<div class="kpi"><b>' + eurC(b.owed) + '</b><small>A ' + esc(s) + '<br>' + voci(b.nOwed) + '</small></div>'; }).join('');
   $('rFilt').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.getAttribute('data-f') === I.rf ? 'true' : 'false'));
   const list = r.list.filter(x => I.rf === 'all' || (I.rf === 'paid' ? x.paid : !x.paid)), tot = list.reduce((a, x) => a + x.amt, 0);
   const empty = I.rf === 'paid' ? 'Nessun rimborso ricevuto ancora.' : I.rf === 'owed' && r.list.length ? 'Niente da rimborsare: la proprietà vi ha restituito tutto.' : 'Nessun rimborso ancora: aggiungi la prima spesa anticipata.';
-  $('rList').innerHTML = list.length ? list.map(x => '<li><button class="rowb" type="button" data-r="' + esc(x.id) + '"><div><b>' + esc(x.why) + '</b><small>' + esc(niceY(x.d)) + ', spetta a ' + esc(x.to) + (x.note ? '. ' + esc(x.note) : '') + '</small></div>'
-      + '<div class="r"><b>' + eur(x.amt) + '</b>' + (x.paid ? '<small>rimborsato il ' + dmy(x.on) + '</small>' : '<span class="st wait">da rimborsare</span>') + '</div></button></li>').join('')
+  $('rList').innerHTML = list.length ? list.map(x => '<li>' + (ed ? '<button class="rowb" type="button" data-r="' + esc(x.id) + '">' : '') + '<div><b>' + esc(x.why) + '</b><small>' + esc(niceY(x.d)) + ', spetta a ' + esc(x.to) + (x.note ? '. ' + esc(x.note) : '') + '</small></div>'
+      + '<div class="r"><b>' + eur(x.amt) + '</b>' + (x.paid ? '<small>rimborsato il ' + dmy(x.on) + '</small>' : '<span class="st wait">da rimborsare</span>') + '</div>' + (ed ? '</button>' : '') + '</li>').join('')
       + (list.length > 1 ? '<li class="tot"><div><b>Totale</b></div><div class="r"><b>' + eur(tot) + '</b></div></li>' : '')
     : '<li><div><small>' + empty + '</small></div></li>';
 }
@@ -1606,10 +1617,10 @@ function boot() {
   if (cachedMe) { try { ME = JSON.parse(cachedMe); } catch (e) { ME = null; } }
   if (ME) { showApp(); applyRole(); route(); }
   call('book', 'me').then(me => {
-    const first = !ME;
+    const first = !ME, was = ME && ME.role;
     ME = me; store.set('bamboo_gest_me', JSON.stringify(me));
     showApp(); applyRole();
-    if (first) route();
+    if (first || was !== me.role) route();   /* ruolo cambiato dall'ultima volta: si rifà la pagina coi permessi nuovi */
   }).catch(e => {
     if (e.denied) return;
     if (!ME) { lockOut('none'); $('lockT').textContent = 'Il gestionale non risponde'; $('lockP').innerHTML = esc(e.message) + ' <button class="linkbtn" type="button" onclick="location.reload()" style="color:var(--ivory)">Riprova</button>'; }
