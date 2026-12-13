@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0E4552">
 <meta name="description" content="Drink list del Bamboo Lounge Bistrot, Via Alfredo Testoni 5/A, Bologna.">
 <meta property="og:title" content="Bamboo Lounge Bistrot · Drink list">
-<meta property="og:description" content="Cocktail, vini, birre e analcolici. Via Alfredo Testoni 5/A, Bologna.">
+<meta property="og:description" content="Cocktail, vini, birre e bottiglie. Via Alfredo Testoni 5/A, Bologna.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230E4552'/%3E%3Ctext x='32' y='47' text-anchor='middle' font-family='Arial Black,Arial' font-weight='900' font-size='42' fill='%23F4EAD6'%3EB%3C/text%3E%3C/svg%3E">
 <title>Bamboo Lounge · Drink list</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -75,14 +75,15 @@ li{padding:15px 0;border-bottom:1px solid var(--line)}
 .n{font-weight:700;font-size:17px;flex:1;text-transform:uppercase;letter-spacing:.04em}
 .p{white-space:nowrap;font-weight:700;color:var(--azz);font-variant-numeric:tabular-nums}
 .d{color:var(--mut);margin:3px 0 0;font-size:15px}
+.row2{display:flex;gap:12px;align-items:baseline}
+.row2 .d{flex:1}
+.pc{white-space:nowrap;font-weight:700;color:var(--azz);font-variant-numeric:tabular-nums;font-size:15px;margin-top:3px}
+.p small,.pc small{font-size:12px;font-weight:600;color:var(--mut);letter-spacing:.02em}
 .m{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:6px;font-size:13px;color:var(--mut)}
 .na{color:var(--azz);font-weight:700}
 .empty{color:var(--mut);padding:16px 0;font-size:15px}
 </style>
 <main>
-<div class="tools">
-<p class="note" id="upd"></p>
-</div>
 <p class="note" id="sample"></p>
 <div id="menu"></div>
 </main>
@@ -105,8 +106,8 @@ ol{columns:2 14em;margin:0 0 14px;padding-left:22px;font-size:15px}
 
 <script>
 {
-/* ===== DRINK LIST: modifica qui. Prezzi in euro. a = numeri allergeni (legenda sotto), na = analcolico ===== */
-const UPDATED = '2026-12-03';
+/* ===== DRINK LIST: modifica qui. Prezzi in euro: p = prezzo (nei vini: bottiglia), pc = calice. a = numeri allergeni (legenda sotto), na = analcolico.
+   Nelle sezioni con lab:true i prezzi hanno la scritta bottiglia / calice. Un vino solo al calice ha pc e niente p. ===== */
 const SAMPLE = false; /* metti false quando inserisci la lista vera */
 const MENU = [
  {id:'long', it:"Long drink", en:"Long drinks", items:[
@@ -134,7 +135,42 @@ const MENU = [
   {it:["Margarita", "Tequila, triple sec, lime, bordo di sale"], en:["Margarita", "Tequila, triple sec, lime, salt rim"], p:10, a:[]},
   {it:["Spicy Margarita", "Tequila, triple sec, lime, peperoncino"], en:["Spicy Margarita", "Tequila, triple sec, lime, chili"], p:10, a:[]},
   {it:["Paloma", "Tequila, soda al pompelmo rosa, lime"], en:["Paloma", "Tequila, pink grapefruit soda, lime"], p:10, a:[]},
-  {it:["Long Island", "Vodka, gin, rum, tequila, triple sec, limone, cola"], en:["Long Island Iced Tea", "Vodka, gin, rum, tequila, triple sec, lemon, cola"], p:10, a:[]}
+  {it:["Long Island", "Vodka, gin, rum, tequila, triple sec, limone, cola"], en:["Long Island Iced Tea", "Vodka, gin, rum, tequila, triple sec, lemon, cola"], p:10, a:[]},
+  {it:["Penicillin", "Blended Scotch whisky, succo di limone, sciroppo di miele e zenzero, torbato di Islay"], en:["Penicillin", "Blended Scotch whisky, lemon juice, honey and ginger syrup, Islay single malt float"], p:12, a:[]},
+  {it:["Bloody Mary", "Vodka, succo di pomodoro, succo di limone, salsa Worcestershire, Tabasco, sale al sedano, pepe nero"], en:["Bloody Mary", "Vodka, tomato juice, lemon juice, Worcestershire sauce, Tabasco, celery salt, black pepper"], p:10, a:[1,4,9]},
+  {it:["Gin Basil Smash", "Gin, succo di limone, zucchero, basilico fresco"], en:["Gin Basil Smash", "Gin, lemon juice, sugar, fresh basil"], p:10, a:[]},
+  {it:["Mojito", "Rum bianco, lime, zucchero di canna, menta, soda"], en:["Mojito", "White rum, lime, cane sugar, mint, soda water"], p:10, a:[]},
+  {it:["Mojito Maracuja", "Rum bianco, maracuja, lime, zucchero di canna, menta, soda"], en:["Passion Fruit Mojito", "White rum, passion fruit, lime, cane sugar, mint, soda water"], p:12, a:[]}
+ ]},
+ {id:'bollicine', it:"Bollicine", en:"Sparkling", lab:true, items:[
+  {it:["Franciacorta Terre d'Aenòr", "Franciacorta DOCG, metodo classico"], en:["Franciacorta Terre d'Aenòr", "Franciacorta DOCG, traditional method"], p:40, pc:10, a:[12]},
+  {it:["Bollinger", "Champagne, Francia"], en:["Bollinger", "Champagne, France"], p:180, a:[12]},
+  {it:["Veuve Clicquot", "Champagne, Francia"], en:["Veuve Clicquot", "Champagne, France"], p:200, a:[12]}
+ ]},
+ {id:'bianchi', it:"Bianchi", en:"White wines", lab:true, items:[
+  {it:["Ribolla Gialla", "Vitigno del Friuli"], en:["Ribolla Gialla", "Grape from Friuli"], p:30, pc:6, a:[12]},
+  {it:["Gewürztraminer René Meyer", "Bianco aromatico, Alsazia"], en:["Gewürztraminer René Meyer", "Aromatic white, Alsace"], p:40, a:[12]},
+  {it:["Passerina", "Bianco di Marche e Abruzzo"], en:["Passerina", "White from Marche and Abruzzo"], p:28, a:[12]},
+  {it:["Pinot Grigio", "Bianco secco"], en:["Pinot Grigio", "Dry white"], p:28, a:[12]}
+ ]},
+ {id:'rossi', it:"Rossi", en:"Red wines", lab:true, items:[
+  {it:["Sangiovese", "Rosso, solo al calice"], en:["Sangiovese", "Red, by the glass only"], pc:6, a:[12]},
+  {it:["Chianti", "Toscana, DOCG"], en:["Chianti", "Tuscany, DOCG"], p:35, pc:6, a:[12]},
+  {it:["Amarone della Valpolicella", "Veneto, DOCG"], en:["Amarone della Valpolicella", "Veneto, DOCG"], p:80, a:[12]}
+ ]},
+ {id:'birre', it:"Birre", en:"Beers", items:[
+  {it:["Raffo", "Birra chiara, Taranto"], en:["Raffo", "Lager from Taranto"], p:8, a:[1]},
+  {it:["Saint Benoît Blanche", "Birra di frumento belga"], en:["Saint Benoît Blanche", "Belgian wheat beer"], p:8, a:[1]}
+ ]},
+ {id:'bottiglie', it:"Bottiglie", en:"Bottles", items:[
+  {it:["Moskovskaya", "Vodka"], en:["Moskovskaya", "Vodka"], p:120, a:[]},
+  {it:["42 Below", "Vodka"], en:["42 Below", "Vodka"], p:80, a:[]},
+  {it:["Gin Mare", "Gin"], en:["Gin Mare", "Gin"], p:120, a:[]},
+  {it:["Bombay", "Gin"], en:["Bombay", "Gin"], p:80, a:[]},
+  {it:["Malfy", "Gin"], en:["Malfy", "Gin"], p:120, a:[]},
+  {it:["Patrón", "Tequila"], en:["Patrón", "Tequila"], p:150, a:[]},
+  {it:["Ferrari", "Trento DOC, metodo classico"], en:["Ferrari", "Trento DOC, traditional method"], p:50, a:[12]},
+  {it:["Ferrari Black", "Trento DOC, metodo classico"], en:["Ferrari Black", "Trento DOC, traditional method"], p:80, a:[12]}
  ]}
 ];
 const ALLERGENS = {
@@ -142,8 +178,8 @@ const ALLERGENS = {
  en:['Cereals containing gluten','Crustaceans','Eggs','Fish','Peanuts','Soybeans','Milk and lactose','Tree nuts','Celery','Mustard','Sesame seeds','Sulphur dioxide and sulphites','Lupin','Molluscs']
 };
 const T = {
- it:{na:'Solo analcolici',naMark:'Analcolico',alg:'Allergeni',none:'Nessun analcolico in questa sezione.',all:'Legenda allergeni (Reg. UE 1169/2011)',info:'Per allergie o intolleranze chiedi al personale prima di ordinare.',resp:'Bevi responsabilmente. Non serviamo alcolici ai minori di 18 anni.',upd:'Aggiornata il',sample:'Lista di esempio: drink, prezzi e allergeni sono segnaposto da sostituire.',locale:'it-IT'},
- en:{na:'Alcohol-free only',naMark:'Alcohol-free',alg:'Allergens',none:'No alcohol-free drinks in this section.',all:'Allergen key (EU Reg. 1169/2011)',info:'If you have allergies or intolerances, please ask our staff before ordering.',resp:'Please drink responsibly. No alcohol served to anyone under 18.',upd:'Updated',sample:'Sample list: drinks, prices and allergens are placeholders.',locale:'en-GB'}
+ it:{na:'Solo analcolici',naMark:'Analcolico',alg:'Allergeni',none:'Nessun analcolico in questa sezione.',all:'Legenda allergeni (Reg. UE 1169/2011)',info:'Per allergie o intolleranze chiedi al personale prima di ordinare.',resp:'Bevi responsabilmente. Non serviamo alcolici ai minori di 18 anni.',pb:'bottiglia',pc:'calice',sample:'Lista di esempio: drink, prezzi e allergeni sono segnaposto da sostituire.',locale:'it-IT'},
+ en:{na:'Alcohol-free only',naMark:'Alcohol-free',alg:'Allergens',none:'No alcohol-free drinks in this section.',all:'Allergen key (EU Reg. 1169/2011)',info:'If you have allergies or intolerances, please ask our staff before ordering.',resp:'Please drink responsibly. No alcohol served to anyone under 18.',pb:'bottle',pc:'glass',sample:'Sample list: drinks, prices and allergens are placeholders.',locale:'en-GB'}
 };
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
@@ -175,16 +211,16 @@ function render(){
  $('t-resp').textContent = t.resp;
  $('sample').textContent = SAMPLE ? t.sample : '';
  $('sample').hidden = !SAMPLE;
- const [y,m,d] = UPDATED.split('-').map(Number);
- $('upd').textContent = t.upd + ' ' + new Date(y, m-1, d).toLocaleDateString(t.locale, {day:'numeric', month:'long', year:'numeric'});
  $('cats').innerHTML = MENU.map(c => `<a href="#${c.id}" data-id="${c.id}">${esc(c[lang])}</a>`).join('');
  $('menu').innerHTML = MENU.map(c => {
   const items = c.items.filter(i => !naOnly || i.na);
+  const pr = (v, cls, lbl) => `<span class="${cls}">${c.lab ? `<small>${lbl}</small> ` : ''}${price(v, lang)}</span>`;
   const lis = items.map(i => {
    const [n, d] = i[lang];
    const al = i.a.length ? `<span>${t.alg}: ${i.a.join(', ')}</span>` : '';
    const na = i.na ? `<span class="na">${t.naMark}</span>` : '';
-   return `<li><div class="row"><span class="n">${esc(n)}</span><span class="p">${price(i.p, lang)}</span></div><p class="d">${esc(d)}</p>${(al||na) ? `<div class="m">${na}${al}</div>` : ''}</li>`;
+   const main = i.p != null ? pr(i.p, 'p', t.pb) : pr(i.pc, 'p', t.pc), glass = i.p != null && i.pc != null ? pr(i.pc, 'pc', t.pc) : '';
+   return `<li><div class="row"><span class="n">${esc(n)}</span>${main}</div><div class="row2"><p class="d">${esc(d)}</p>${glass}</div>${(al||na) ? `<div class="m">${na}${al}</div>` : ''}</li>`;
   }).join('');
   const note = c.note ? `<p class="cnote">${esc(c.note[lang])}</p>` : '';
   return `<section id="${c.id}"><h2>${esc(c[lang])}</h2>${note}<ul>${lis || `<li class="empty">${t.none}</li>`}</ul></section>`;
