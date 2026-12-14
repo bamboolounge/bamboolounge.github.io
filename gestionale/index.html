@@ -489,6 +489,7 @@ h3.sec2{margin:22px 0 0;font-size:17px;font-weight:800;font-stretch:112%}
   <ul class="rows" id="sRows"><li class="empty">Carico la serata…</li></ul>
   <p class="sub"><button class="linkbtn" id="sToday" hidden>Torna a stasera</button></p>
   <a class="btn ghost" href="#nuova" data-full>Nuova prenotazione</a>
+  <button class="btn ghost" type="button" id="sLim" data-full>Posti e stato della serata</button>
  </div></section>
 
  <!-- PORTA -->
@@ -535,6 +536,7 @@ h3.sec2{margin:22px 0 0;font-size:17px;font-weight:800;font-stretch:112%}
    <p class="alert" id="iNoProp" hidden>Manca la percentuale della proprietà: senza, il ricavo non si calcola. <a class="linkbtn" href="#incassi/totali" id="iGoProp">Impostala</a></p>
    <div class="kpis" id="iKpi" style="margin:18px 0 4px"></div>
    <ul class="rows" id="iRows"><li class="empty">Carico le serate…</li></ul>
+   <button class="btn ghost" type="button" id="iPriv">Aggiungi un evento privato</button>
   </div>
   <!-- costi una tantum -->
   <div id="i-costi" hidden>
@@ -982,9 +984,11 @@ function paintNight(n) {
   $('sToday').hidden = n.date === n.today;
   $('sT').querySelector('b').innerHTML = n.peak + ' <i>/ ' + n.cfg.cap + '</i>';
   $('sN').querySelector('b').innerHTML = n.nightPax + ' <i>/ ' + n.cfg.max + '</i>';
-  $('sL').querySelector('b').innerHTML = n.listPax + ' <i>pers.</i>';
+  const lst = n.cfg.lst == null ? null : n.cfg.lst;   /* limite della lista, se impostato per la serata */
+  $('sL').querySelector('b').innerHTML = n.listPax + (lst == null ? ' <i>pers.</i>' : ' <i>/ ' + lst + '</i>');
   $('sT').className = 'stat' + (n.peak >= n.cfg.cap ? ' full' : '');
   $('sN').className = 'stat' + (n.nightPax >= n.cfg.max ? ' full' : '');
+  $('sL').className = 'stat' + (lst != null && n.listPax >= lst ? ' full' : '');
   const kb = document.querySelectorAll('#sKind button');
   kb[0].textContent = 'Tavoli ' + n.tables.filter(b => OFF.indexOf(b.status) < 0).length;
   kb[1].textContent = 'Lista ' + n.list.filter(b => OFF.indexOf(b.status) < 0).length;
@@ -1008,6 +1012,16 @@ $('sRows').addEventListener('click', e => { const b = e.target.closest('.row'); 
 $('sPrev').addEventListener('click', () => loadNight(addDays(S.date, -1)));
 $('sNext').addEventListener('click', () => loadNight(addDays(S.date, 1)));
 $('sToday').addEventListener('click', () => loadNight(ME.today));
+/* posti e stato della serata: lo stesso editor del calendario, aperto sulla serata che si sta guardando */
+$('sLim').addEventListener('click', () => {
+  const d = S.date; if (!d) return;
+  const btn = $('sLim');
+  call('book', 'month', [d.slice(0, 7)]).then(m => {
+    C.month = m; C.ym = m.ym; C.after = () => loadNight(d);
+    const day = m.days.filter(x => x.d === d)[0];
+    if (day) openDayEditor(day, btn);
+  }).catch(fail);
+});
 setInterval(() => { if (VIEW === 'serata' && !document.hidden && $('sheet').hidden && pending <= 0 && S.date && Date.now() - nightT > 55000) loadNight(S.date); }, 15000);
 
 /* scheda prenotazione: contatti e stati */
@@ -1086,7 +1100,7 @@ $('pFound').addEventListener('click', e => {
 function statusFound(x, s) { call('book', 'setStatus', [x.id, s]).then(() => { toast(x.name + ': ' + s.toLowerCase()); homeT = 0; find(); }).catch(fail); }
 
 /* ====================== CALENDARIO ====================== */
-const C = { ym: null, month: null, sel: null };
+const C = { ym: null, month: null, sel: null, after: null };
 function loadCal(ym) { C.ym = ym; history.replaceState(null, '', '#cal/' + ym); call('book', 'month', [ym]).then(paintCal).catch(fail); }
 function paintCal(m) {
   C.month = m; C.ym = m.ym;
@@ -1107,16 +1121,22 @@ $('cNext').addEventListener('click', () => { C.sel = null; loadCal(addMonth(C.ym
 function openDayEditor(d, from) {
   const def = ME.closedWd.indexOf(d.wd) >= 0 ? 'chiusa' : 'aperta, tavoli e lista';
   let st = d.s || '';
-  openSheet(head(cap(nice(d.d)), esc((d.ext ? 'Serata di altri organizzatori nel calendario eventi: senza impostazioni resta chiusa. ' : 'Senza impostazioni: ' + def + '. ') + (d.pax ? 'Già dentro: ' + people(d.pax) + '.' : '')))
+  const inList = d.lpax != null ? ', in lista ' + d.lpax : '';
+  const evCal = d.evCal || (d.ev && !d.evSet ? d.ev : '');
+  openSheet(head(cap(nice(d.d)), esc((d.ext ? 'Serata di altri organizzatori nel calendario eventi: senza impostazioni resta chiusa. ' : 'Senza impostazioni: ' + def + '. ') + (d.pax ? 'Già dentro: ' + people(d.pax) + inList + '.' : '')))
     + '<div class="seg" id="eState" style="margin-top:14px">' + ['Aperta', 'Solo tavoli', 'Solo lista', 'Chiusa'].map(s => '<button type="button" data-s="' + s + '" aria-pressed="' + (s === st) + '">' + s + '</button>').join('') + '</div>'
-    + '<label class="field"><span>Evento</span><input id="eEv" maxlength="60" value="' + esc(d.evSet || '') + '" placeholder="' + esc(d.ev && !d.evSet ? d.ev + ' (dal calendario eventi)' : 'Nome della serata') + '"></label>'
+    + '<label class="field"><span>Evento</span><input id="eEv" maxlength="60" value="' + esc(d.evSet || '') + '" placeholder="' + esc(evCal ? evCal + ' (dal calendario eventi)' : 'Nome della serata') + '"></label>'
+    + '<p class="hint">Vale l\'ultima modifica: se dopo cambiate il nome nel calendario eventi, si vede quello del calendario.</p>'
     + '<div class="two"><label class="field"><span>Coperti ai tavoli</span><input id="eCap" type="number" inputmode="numeric" min="0" max="1000" value="' + (d.capSet == null ? '' : d.capSet) + '" placeholder="' + ME.cap + '"></label>'
-    + '<label class="field"><span>Tetto serata</span><input id="eMax" type="number" inputmode="numeric" min="0" max="1000" value="' + (d.maxSet == null ? '' : d.maxSet) + '" placeholder="' + ME.max + '"></label></div>'
+    + '<label class="field"><span>Posti in lista</span><input id="eLst" type="number" inputmode="numeric" min="0" max="1000" value="' + (d.lstSet == null ? '' : d.lstSet) + '" placeholder="senza limite"></label></div>'
+    + '<label class="field"><span>Tetto serata, tavoli e lista insieme</span><input id="eMax" type="number" inputmode="numeric" min="0" max="1000" value="' + (d.maxSet == null ? '' : d.maxSet) + '" placeholder="' + ME.max + '"></label>'
+    + '<p class="hint">Coperti: persone ai tavoli nello stesso momento. Posti in lista: persone in lista dopo cena nella serata; vuoto vuol dire che conta solo il tetto.</p>'
     + '<button class="btn" type="button" id="eSave">Salva serata</button><button class="btn ghost" type="button" id="eReset">Ripristina predefinito</button>', from);
   $('eState').addEventListener('click', e => { const b = e.target.closest('button[data-s]'); if (!b) return; const s = b.getAttribute('data-s'); st = st === s ? '' : s; $('eState').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.getAttribute('data-s') === st ? 'true' : 'false')); });
+  const after = C.after; C.after = null;
   const save = reset => {
-    const o = reset ? { date: d.d } : { date: d.d, s: st, ev: $('eEv').value.trim(), cap: $('eCap').value.trim(), max: $('eMax').value.trim() };
-    call('book', 'saveDay', [o]).then(m => { toast(reset ? 'Serata riportata al predefinito' : 'Serata salvata'); closeSheet(); paintCal(m); homeT = 0; }).catch(fail);
+    const o = reset ? { date: d.d } : { date: d.d, s: st, ev: $('eEv').value.trim(), cap: $('eCap').value.trim(), max: $('eMax').value.trim(), lst: $('eLst').value.trim() };
+    call('book', 'saveDay', [o]).then(m => { toast(reset ? 'Serata riportata al predefinito' : 'Serata salvata'); closeSheet(); paintCal(m); homeT = 0; if (after) after(); }).catch(fail);
   };
   $('eSave').addEventListener('click', () => save(false));
   $('eReset').addEventListener('click', () => save(true));
@@ -1141,7 +1161,8 @@ function paintNew() {
   const i = N.info, bits = [];
   if (i.event) bits.push(i.event);
   if (i.closed) bits.push('serata chiusa'); else { if (i.tables === false) bits.push('niente tavoli'); if (i.list === false) bits.push('niente lista'); }
-  if (i.listFree != null) bits.push(i.listFree > 0 ? 'nella serata restano ' + i.listFree + ' posti su ' + i.listMax : 'serata sold out');
+  if (N.kind === 'list' && i.listFree != null) bits.push(i.listFree > 0 ? (i.lst != null ? 'in lista restano ' : 'nella serata restano ') + i.listFree + ' posti su ' + i.listMax : (i.lst != null && i.nightFree > 0 ? 'lista piena' : 'serata sold out'));
+  else if (i.listFree != null) { const nf = i.nightFree != null ? i.nightFree : i.listFree, nm = i.nightMax != null ? i.nightMax : i.listMax; bits.push(nf > 0 ? 'nella serata restano ' + nf + ' posti su ' + nm : 'serata sold out'); }
   $('nInfo').textContent = bits.map(cap).join('. ');
 }
 function loadInfo() { const d = $('nDate').value; if (!d) return; call('book', 'info', [d]).then(r => { N.info = r || {}; paintNew(); }).catch(fail); }
@@ -1181,7 +1202,7 @@ function dirtyMoney() { I.fmts = null; I.tot = null; MONEY = null; homeT = 0; }
 function loadIMonth(ym) { call('soci', 'month', [ym]).then(paintIMonth).catch(fail); }
 function numsLine(x) {
   const n = x.nums;
-  if (!n.tot && !n.ent) return x.future || x.tonight ? 'Nessuna prenotazione per ora' : 'Nessuna prenotazione nel gestionale';
+  if (!n.tot && !n.ent) return x.closed ? 'Chiusa al pubblico' : x.future || x.tonight ? 'Nessuna prenotazione per ora' : 'Nessuna prenotazione nel gestionale';
   const a = ['tavoli ' + n.tav.pax, 'lista ' + n.lst.pax, n.tot + '/' + n.max];
   if (!x.future && n.ent) a.push('entrati ' + n.ent);
   return cap(a.join(', '));
@@ -1222,6 +1243,28 @@ $('iRows').addEventListener('click', e => { const b = e.target.closest('.row'); 
 $('iPrev').addEventListener('click', () => loadIMonth(addMonth(I.ym, -1)));
 $('iNext').addEventListener('click', () => loadIMonth(addMonth(I.ym, 1)));
 $('iGoProp').addEventListener('click', () => { I.wantProp = true; });
+/* evento privato: una serata qualsiasi dall'inizio dell'accordo, anche chiusa al pubblico e senza prenotazioni */
+$('iPriv').addEventListener('click', () => {
+  const min = (I.month && I.month.opening) || '', max = ME.today;
+  openSheet(head('Evento privato', 'Saggi, feste private, serate chiuse al pubblico: anche se sul sito delle prenotazioni non compaiono, l\'incasso si inserisce da qui.')
+    + '<label class="field"><span>Data</span><input id="pvDate" type="date" value="' + esc(max) + '" max="' + esc(max) + '"' + (min ? ' min="' + esc(min) + '"' : '') + '></label>'
+    + '<label class="field"><span>Nome dell\'evento</span><input id="pvName" maxlength="60" value="Evento privato" autocomplete="off"></label>'
+    + '<p class="hint">Se nel calendario eventi la serata ha già un format, resta quello e il nome qui non serve.</p>'
+    + '<button class="btn" type="button" id="pvGo">Inserisci l\'incasso</button>', $('iPriv'));
+  $('pvGo').addEventListener('click', () => {
+    const d = $('pvDate').value, name = $('pvName').value.trim() || 'Evento privato';
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || d > max || (min && d < min)) { toast(min ? 'Scegli una data dal ' + (+min.slice(8)) + '/' + (+min.slice(5, 7)) + ' a stasera' : 'Data non valida', true); $('pvDate').focus(); return; }
+    $('pvGo').disabled = true;
+    call('soci', 'night', [d]).then(n => {
+      const keep = n.saved || n.fm.length ? null : { fm: [{ n: name, f: 0, p: 0, src: 'man' }], exclTouched: false, inc: inEur(n.inc), note: n.note, excl: n.excl };
+      if (keep) {   /* se il nome è un format con un accordo salvato, prende quell'accordo */
+        const dd = (n.known || []).filter(x => x.n.toLowerCase() === name.toLowerCase())[0];
+        if (dd && dd.set) { keep.fm[0].f = dd.f; keep.fm[0].p = dd.p; keep.fm[0].src = 'fmt'; }
+      }
+      paintINight(n, null, keep);
+    }).catch(e => { if ($('pvGo')) $('pvGo').disabled = false; fail(e); });
+  });
+});
 
 /* --- scheda della serata: incasso, format, costi --- */
 let E = null;
