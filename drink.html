@@ -10,16 +10,16 @@
 <link rel="canonical" href="https://bamboobologna.it/drink">
 <meta property="og:title" content="Bamboo Lounge · Drink list">
 <meta property="og:description" content="Cocktail, vini, birre e bottiglie. Via Alfredo Testoni 5/A, Bologna.">
-<meta property="og:image" content="https://bamboobologna.it/assets/img/og.jpg">
+<meta property="og:image" content="https://bamboobologna.it/assets/img/og.jpg?v=291fad0c">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
-<link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png?v=796f4ce3">
+<link rel="preload" href="/assets/fonts/archivo-latin.woff2?v=258a93fe" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css?v=cdc1a748">
 <style>
 html{text-transform:lowercase}button{text-transform:inherit}input,textarea,select,.fmt,.keep{text-transform:none}
 /* Drink list di Bamboo (indirizzo fisso dei QR sui tavoli: bamboobologna.it/drink).
    Stessi colori del sito: verde bosco, avorio, oliva chiaro per asterisco, prezzi e categoria attiva.
-   I drink stanno in /assets/drinks.js: si cambiano lì e valgono anche per la home. */
+   I drink stanno in /assets/drinks.js?v=f09ef0f9: si cambiano lì e valgono anche per la home. */
 :root{color-scheme:dark;--bg:#551417;--deep:#2C0D0E;--ink:#F4EAD6;--mut:rgba(244,234,214,.72);--line:rgba(244,234,214,.16);--line2:rgba(244,234,214,.4);--azz:#E8B46C;--chip:rgba(244,234,214,.09);--f:"Archivo","Helvetica Neue",Helvetica,Arial,system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:76px;background:var(--bg);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
@@ -52,7 +52,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 .dl svg{width:.62em;height:.62em;fill:var(--azz);animation:spin 16s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .addr{margin:12px 0 0;font-size:14px;color:var(--mut)}
-.bam{position:absolute;right:0;bottom:0;top:0;width:min(62vw,560px);pointer-events:none;z-index:0;background:url(/assets/img/bar.webp) 72% 50%/cover no-repeat;opacity:.55;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 55%),linear-gradient(0deg,transparent 0%,#000 30%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0%,#000 55%),linear-gradient(0deg,transparent 0%,#000 30%);mask-composite:intersect}
+.bam{position:absolute;right:0;bottom:0;top:0;width:min(62vw,560px);pointer-events:none;z-index:0;background:url(/assets/img/bar.webp?v=b74a2fb2) 72% 50%/cover no-repeat;opacity:.55;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 55%),linear-gradient(0deg,transparent 0%,#000 30%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0%,#000 55%),linear-gradient(0deg,transparent 0%,#000 30%);mask-composite:intersect}
 </style>
 <header class="hero">
  <div class="bam" id="bam" aria-hidden="true"></div>
@@ -128,7 +128,7 @@ ol{columns:2 14em;margin:0 0 14px;padding-left:22px;font-size:15px}
  <p><span class="fmt">Bamboo Lounge Bistrot</span> · Via Alfredo Testoni 5/A, 40123 Bologna<br><span class="keep">BESTIA S.r.l. · P.IVA 03804601205</span></p>
 </div></footer>
 
-<script src="/assets/drinks.js"></script>
+<script src="/assets/drinks.js?v=f09ef0f9"></script>
 <script>
 {
 const D = window.BAMBOO_DRINKS || {menu: [], allergens: {it: [], en: []}};
