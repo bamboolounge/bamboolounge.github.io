@@ -40,7 +40,7 @@ const T = {
   from: 'da', nItems: n => n === 1 ? '1 drink' : n + ' drink', bottle: 'bottiglia', glass: 'calice',
   kPlace: '', tPlace: "Inside", placeLead: "Bologna's loudest living room.",
   placeP: 'Bamboo, amber light and vinyl on the decks. Come for the aperitivo, stay for the set. Wednesday to Sunday, Via Testoni 5/A.',
-  f1: 'serate a settimana, da mercoledì a domenica', f2: 'si aprono i tavoli, ultimo arrivo a mezzanotte', f3: "il tavolo è vostro per un'ora e mezza",
+  f1: 'serate a settimana, da mercoledì a domenica', f2: 'si aprono i tavoli, ultimo arrivo a mezzanotte', f3: "il tavolo è tuo per un'ora e mezza",
   altSofa: 'Il divano in velluto rosso sotto la parete illuminata', altCorner: 'Un tavolino tra le piante, con la lampada accesa', reelLbl: 'Una serata a Bamboo', sndOn: 'alza il volume', sndOff: 'togli l\'audio',
   kHow: 'Tavoli e lista', tHow: 'Prenota',
   s1t: 'Scegli la serata', s1p: 'Tavoli dalle 19, ultimo arrivo a mezzanotte.',
