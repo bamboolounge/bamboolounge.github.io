@@ -5,14 +5,15 @@
 function rnd(seed){ let s = seed >>> 0; return () => { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 const f1 = x => x.toFixed(1);
 const LEAF = (L, w) => `M0 0C${f1(w)} ${f1(-L * .16)} ${f1(w * .82)} ${f1(-L * .6)} 0 ${f1(-L)}C${f1(-w * .82)} ${f1(-L * .6)} ${f1(-w)} ${f1(-L * .16)} 0 0Z`;
-function bamboo(seed, n){
- const r = rnd(seed), W = 420, H = 1000;
+/* o: W larghezza del disegno, xs posizioni delle canne (0..1), top quanto salgono (negativo = oltre il bordo alto), sw spessore, lf foglie */
+function bamboo(seed, n, o = {}){
+ const r = rnd(seed), W = o.W || 420, H = 1000, SW = o.sw || 1, LF = o.lf || 1;
  let out = '';
  const leaf = (x, y, ang, L, w) => `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(ang)})"><path class="lf" d="${LEAF(L, w)}"/><path class="mr" d="M0 -4L0 ${f1(-L * .78)}"/></g>`;
  for (let k = 0; k < n; k++) {
-  const x0 = W * (.2 + .6 * (n === 1 ? .5 : k / (n - 1)) + (r() - .5) * .12);
-  const top = H * (.03 + r() * .22), lean = (r() - .5) * 110, x1 = x0 + lean, cx = x0 + lean * .25, cy = (H + top) / 2;
-  const sw = 8 + r() * 5, seg = 74 + r() * 44, gap = 3;
+  const x0 = o.xs ? W * o.xs[k] : W * (.2 + .6 * (n === 1 ? .5 : k / (n - 1)) + (r() - .5) * .12);
+  const top = o.top != null ? H * (o.top + r() * .2) : H * (.03 + r() * .22), lean = (r() - .5) * 110, x1 = x0 + lean, cx = x0 + lean * .25, cy = (H + top) / 2;
+  const sw = (8 + r() * 5) * SW, seg = (74 + r() * 44) * (o.seg || 1), gap = 3;
   const P = []; let len = 0, prev = null;
   for (let i = 0; i <= 90; i++) {
    const t = i / 90, a = (1 - t) * (1 - t), b = 2 * (1 - t) * t, c = t * t, p = [a * x0 + b * cx + c * x1, a * H + b * cy + c * top];
@@ -22,7 +23,7 @@ function bamboo(seed, n){
   const at = s => { for (let i = 1; i < P.length; i++) if (P[i][2] >= s) { const q = P[i - 1], z = P[i], f = (s - q[2]) / ((z[2] - q[2]) || 1); return [q[0] + (z[0] - q[0]) * f, q[1] + (z[1] - q[1]) * f]; } return P[P.length - 1]; };
   let lv = '', side = r() < .5 ? -1 : 1;
   for (let s = seg * 3; s < len - 30; s += seg + gap) {
-   if (r() > .12 + .5 * (s / len)) continue;
+   if (r() > (.12 + .5 * (s / len)) * LF) continue;
    const [nx, ny] = at(s - gap / 2);
    side = -side;
    const bl = 20 + r() * 34, ba = side * (38 + r() * 26) * Math.PI / 180;
@@ -38,7 +39,7 @@ function bamboo(seed, n){
   for (let j = 0; j < 3; j++) lv += leaf(tx, ty, (j === 1 ? 1 : -1) * (16 + j * 22 + r() * 12), 40 + r() * 28, 6.5 + r() * 3.5);
   out += `<g class="st" style="transform-origin:${f1(x0)}px ${H}px;animation-delay:${(-r() * 8).toFixed(2)}s;animation-duration:${(6 + r() * 3).toFixed(2)}s"><path class="cn" d="M${f1(x0)} ${H}Q${f1(cx)} ${f1(cy)} ${f1(x1)} ${f1(top)}" stroke-width="${f1(sw)}" stroke-dasharray="${f1(seg)} ${gap}"/>${lv}</g>`;
  }
- return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">${out}</svg>`;
+ return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="${o.par || 'xMidYMax meet'}" aria-hidden="true" focusable="false">${out}</svg>`;
 }
 
 /* ---------- bicchieri della drink list ---------- */
