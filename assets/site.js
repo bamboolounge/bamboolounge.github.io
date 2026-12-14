@@ -29,7 +29,7 @@ const SHOW_NIGHTS = 10;
 
 const T = {
  it: {
-  skip: 'Vai al contenuto', nNights: 'Eventi', nDrinks: 'Drink', nPlace: 'Dentro', nFind: 'Dove', book: 'Prenota', menu: 'Menu',
+  skip: 'Vai al contenuto', nNights: 'Eventi', nDrinks: 'Drink', nPlace: 'Inside', nFind: 'Dove', book: 'Prenota', menu: 'Menu',
   hSub: 'Drinks, food & vinyl', hAddr: 'Via Alfredo Testoni 5/A, Bologna', hDays: 'Mer–dom, dalle 19',
   ctaBook: 'Prenota un tavolo', ctaDrinks: 'Drink list', scroll: 'Scorri', next: 'Prossima serata', tonight: 'Stasera', tomorrow: 'Domani',
   man: 'Dove lounge e clubbing si incontrano.',
@@ -38,8 +38,8 @@ const T = {
   cBook: 'Prenota', cList: 'Lista', cListOnly: 'Entra in lista', soldout: 'Sold out', tablesOut: 'Tavoli finiti', onlyList: 'Solo lista', onlyTables: 'Solo tavoli', noEvent: 'Bamboo Lounge',
   kDrinks: 'Bar', tDrinks: 'Drink', drinksLead: 'Classici, signature e bottiglie.', openDrinks: 'Tutta la drink list',
   from: 'da', nItems: n => n === 1 ? '1 drink' : n + ' drink', bottle: 'bottiglia', glass: 'calice',
-  kPlace: '', tPlace: 'Dentro', placeLead: 'Il salotto più rumoroso di Bologna.',
-  placeP: "Bambù, luce ambra e vinili sul piatto. Si arriva per l'aperitivo, si resta per il set. Mercoledì–domenica, Via Testoni 5/A.",
+  kPlace: '', tPlace: "Inside", placeLead: "Bologna's loudest living room.",
+  placeP: 'Bamboo, amber light and vinyl on the decks. Come for the aperitivo, stay for the set. Wednesday to Sunday, Via Testoni 5/A.',
   f1: 'serate a settimana, da mercoledì a domenica', f2: 'si aprono i tavoli, ultimo arrivo a mezzanotte', f3: "il tavolo è vostro per un'ora e mezza",
   artAlt: 'Illustrazione: la consolle di Bamboo tra i bambù',
   kHow: 'Tavoli e lista', tHow: 'Prenota',
