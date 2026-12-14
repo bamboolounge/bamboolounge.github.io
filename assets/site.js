@@ -41,7 +41,7 @@ const T = {
   kPlace: '', tPlace: "Inside", placeLead: "Bologna's loudest living room.",
   placeP: 'Bamboo, amber light and vinyl on the decks. Come for the aperitivo, stay for the set. Wednesday to Sunday, Via Testoni 5/A.',
   f1: 'serate a settimana, da mercoledì a domenica', f2: 'si aprono i tavoli, ultimo arrivo a mezzanotte', f3: "il tavolo è vostro per un'ora e mezza",
-  artAlt: 'Illustrazione: la consolle di Bamboo tra i bambù',
+  artAlt: 'Video: una serata al Bamboo',
   kHow: 'Tavoli e lista', tHow: 'Prenota',
   s1t: 'Scegli la serata', s1p: 'Tavoli dalle 19, ultimo arrivo a mezzanotte.',
   s2t: 'Quanti siete, a che ora', s2p: "Il tavolo è tuo per un'ora e mezza.",
@@ -67,7 +67,7 @@ const T = {
   kPlace: '', tPlace: 'Inside', placeLead: "Bologna's loudest living room.",
   placeP: 'Bamboo, amber light and vinyl on the decks. Come for the aperitivo, stay for the set. Wednesday to Sunday, Via Testoni 5/A.',
   f1: 'nights a week, Wednesday to Sunday', f2: 'tables open, last arrival at midnight', f3: 'your table for an hour and a half',
-  artAlt: 'Illustration: the Bamboo DJ booth among bamboo plants',
+  artAlt: 'Video: a night at Bamboo',
   kHow: 'Tables and list', tHow: 'Book',
   s1t: 'Pick your night', s1p: 'Tables from 7 pm, last arrival at midnight.',
   s2t: 'How many, what time', s2p: 'The table is yours for an hour and a half.',
@@ -87,67 +87,16 @@ if (!T[lang]) lang = 'it';
 
 
 /* ---------- il bosco: file di bambù a profondità diverse, ci cammini in mezzo scorrendo ---------- */
-const FOREST = [   /* dalla fila più lontana alla più vicina: profondità, opacità, canne, sentiero libero al centro. Tutte avorio con dettagli verdi */
- {z: 3.2, a: .26, n: 30, gap: 0,   sw: .66, seed: 3, far: 1},
- {z: 2.7, a: .34, n: 26, gap: 0,   sw: .72, seed: 5, far: 1},
- {z: 2.25, a: .44, n: 22, gap: .02, sw: .8, seed: 11},
- {z: 1.85, a: .56, n: 18, gap: .04, sw: .9, seed: 17},
- {z: 1.52, a: .7, n: 14, gap: .08, sw: 1,  seed: 29},
- {z: 1.26, a: .85, n: 11, gap: .13, sw: 1.12, seed: 41},
- {z: 1.0, a: 1, n: 8,  gap: .19, sw: 1.32, seed: 53}
-];
-/* stile dentro il disegno: ogni fila diventa un'immagine sola, che il browser sposta senza ridisegnarla (niente scatti) */
-const SVG_CSS = '<style>.cn{fill:none;stroke:#EEE8D2}.br{fill:none;stroke:#EEE8D2;stroke-width:3;stroke-linecap:round}.lf{fill:#EEE8D2}.lh{display:none}.mr{fill:none;stroke:#4E6B34;stroke-width:1.5;stroke-linecap:round}'
- + '.sh{fill:none;stroke:#6B8443;opacity:.28}.sh2{fill:none;stroke:#3F6334;opacity:.5}.hl,.sp{display:none}.nd{fill:none;stroke:#6B8443;opacity:.7;stroke-linecap:round}.nd2{fill:none;stroke:#2E5233;opacity:.55;stroke-linecap:round}</style>';
-const forest = $('#forest');
-let forestW = 0, layers = [];
-function buildForest(){
- const art = window.BambooArt;
- if (!art || !forest) return;
- const vw = innerWidth, fh = forest.clientHeight || innerHeight;
- if (Math.abs(vw - forestW) < 60 && layers.length) return;
- forestW = vw;
- layers.forEach(l => l.el.remove());
- const mob = vw < 700, dpr = Math.min(window.devicePixelRatio || 1, mob ? 2 : 1.5);
- const Wv = Math.round(1000 * vw / fh);          /* larghezza dello schermo in unità del disegno (altezza = 1000) */
- layers = FOREST.filter(L => !(mob && L.far)).map(L => {
-  /* ogni fila è un riquadro z volte più grande dello schermo: rimpicciolito di 1/z lo copre tutto e le canne sembrano lontane */
-  const z0 = L.z, bw = vw * z0, bh = fh * z0;
-  const r = (k => () => (k = (k * 16807) % 2147483647) / 2147483647)(L.seed * 7919 + 1);
-  const gapK = (mob ? Math.min(.3, L.gap * 1.3) : L.gap) / z0, nK = Math.max(4, Math.round(L.n * z0 * (mob ? .5 : .75)));
-  const xs = []; let guard = 0;
-  while (xs.length < nK && guard++ < 600) {
-   const x = r();
-   if (Math.abs(x - .5) < gapK) continue;
-   if (xs.some(v => Math.abs(v - x) < .42 / nK)) continue;
-   xs.push(x);
-  }
-  let svg = art.bamboo(L.seed, xs.length, {W: Math.round(Wv * z0), H: Math.round(1000 * z0), xs, top: -.05, sw: L.sw * (mob ? 1.3 : 1.15), seg: 1.5, lf: 1.9, par: 'none', px: 1});
-  svg = svg.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ').replace(/<g class="st" style="[^"]*">/g, '<g>').replace(/(<svg[^>]*>)/, '$1' + SVG_CSS);
-  const cv = document.createElement('canvas');
-  cv.className = 'fl';
-  const q = dpr * clamp(1.35 / z0, .55, 1);     /* le file lontane sono velate: bastano meno pixel */
-  cv.width = Math.round(vw * q); cv.height = Math.round(fh * q);
-  cv.style.cssText = `width:${bw}px;height:${bh}px;left:${(vw - bw) / 2}px;top:${fh * .4 - bh * .4}px`;
-  const img = new Image();
-  const url = URL.createObjectURL(new Blob([svg], {type: 'image/svg+xml'}));
-  img.onload = () => { cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height); URL.revokeObjectURL(url); };
-  img.src = url;
-  forest.insertBefore(cv, $('#dim'));
-  return {el: cv, ...L, ph: L.seed * .7};
- });
- lastY = -1;
-}
+/* sfondo: la bottigliera. Scrollando ci avanzi dentro (zoom verso gli archi), il mouse la sposta appena */
+const forest = $('#forest'), bar = $('#bar');
+if (bar) { const on = () => forest.classList.add('on'); bar.complete ? on() : bar.addEventListener('load', on, {once: true}); }
+function buildForest(){}
 let swayT = 0;
 function forestTick(p, mx){
- layers.forEach((L, i) => {
-  const z = L.z - p * 1.15;
-  const s = 1 / Math.max(z, .12);
-  const fade = clamp((z - .18) / .3, 0, 1);
-  const sx = (mx || 0) * (i + 1) * 6 + (reduce ? 0 : Math.sin(swayT * .45 + L.ph) * (1 + i * .5));
-  L.el.style.transform = `translate3d(${sx.toFixed(1)}px,0,0) scale(${s.toFixed(4)})`;
-  L.el.style.opacity = (fade * L.a).toFixed(3);
- });
+ if (!bar) return;
+ const s = 1.06 + p * .6 + (reduce ? 0 : Math.sin(swayT * .35) * .006);
+ const tx = (mx || 0) * -14;
+ bar.style.transform = `translate3d(${tx.toFixed(1)}px,${(-p * 2).toFixed(2)}%,0) scale(${s.toFixed(4)})`;
 }
 
 /* ---------- testi e lingua ---------- */
@@ -479,6 +428,11 @@ burger.addEventListener('click', () => menu.hidden ? openMenu() : closeMenu());
 /* ---------- avvio ---------- */
 buildForest();
 if (reduce) forestTick(0, 0);
+/* video Inside: parte solo quando è a schermo, si ferma quando esce; con "riduci movimento" resta la copertina */
+const vid = $('#insideVid');
+if (vid && !reduce && 'IntersectionObserver' in window) {
+ new IntersectionObserver(([en]) => { if (en.isIntersecting) { vid.play().catch(() => {}); } else vid.pause(); }, {threshold: .25}).observe(vid);
+}
 applyLang();
 watchReveal();
 measure();

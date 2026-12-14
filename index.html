@@ -67,7 +67,7 @@
  </div>
 </div>
 
-<div id="forest" aria-hidden="true"><div class="dim" id="dim"></div></div>
+<div id="forest" aria-hidden="true"><picture><source media="(max-aspect-ratio: 1/1)" srcset="/assets/img/bar-m.webp"><img id="bar" src="/assets/img/bar.webp" alt="" decoding="async" fetchpriority="high"></picture><div class="dim" id="dim"></div></div>
 
 <main id="main">
 <section class="hero" id="hero">
@@ -119,7 +119,7 @@
 
 <section class="band grain locale" id="locale" aria-labelledby="t-place">
  <div class="wrap locale-grid">
-  <figure class="art" data-r><img src="/assets/img/console.webp" width="980" height="689" loading="lazy" decoding="async" alt="Illustrazione: la consolle di Bamboo tra i bambù" data-tt="artAlt"></figure>
+  <figure class="art" data-r><video id="insideVid" src="/assets/img/inside.mp4" poster="/assets/img/inside.webp" width="720" height="900" muted loop playsinline preload="metadata" aria-label="Una serata al Bamboo" data-ta="artAlt"></video></figure>
   <div class="locale-txt">
    <h2 class="ttl" id="t-place" data-t="tPlace">Inside</h2>
    <p class="lead" data-r data-t="placeLead">Bologna's loudest living room.</p>
@@ -200,7 +200,6 @@
 
 <script src="/assets/drinks.js" defer></script>
 <script src="/assets/lenis.min.js" defer></script>
-<script src="/assets/art.js" defer></script>
 <script src="/assets/site.js" defer></script>
 </body>
 </html>
