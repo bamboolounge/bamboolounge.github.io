@@ -38,11 +38,11 @@ function bamboo(seed, n, o = {}){
   const [tx, ty] = at(len - 2);
   for (let j = 0; j < 3; j++) lv += leaf(tx, ty, (j === 1 ? 1 : -1) * (16 + j * 22 + r() * 12), 40 + r() * 28, 6.5 + r() * 3.5);
   const Q = (dx, cls, w, extra = '') => `<path class="${cls}" d="M${f1(x0 + dx)} ${H}Q${f1(cx + dx)} ${f1(cy)} ${f1(x1 + dx * .7)} ${f1(top)}" stroke-width="${f1(w)}"${extra}/>`;
-  let rings = '';
-  for (let s2 = seg; s2 < len - 4; s2 += seg + gap) { const [rx, ry] = at(s2 + gap / 2); rings += `M${f1(rx - sw * .62)} ${f1(ry)}h${f1(sw * 1.24)}`; }
+  let rings = '', rd = '';
+  for (let s2 = seg; s2 < len - 4; s2 += seg + gap) { const [rx, ry] = at(s2 + gap / 2); rings += `M${f1(rx - sw * .6)} ${f1(ry)}h${f1(sw * 1.2)}`; rd += `M${f1(rx - sw * .5)} ${f1(ry + sw * .32)}h${f1(sw)}`; }
   out += `<g class="st" style="transform-origin:${f1(x0)}px ${H}px;animation-delay:${(-r() * 8).toFixed(2)}s;animation-duration:${(6 + r() * 3).toFixed(2)}s">`
-   + Q(0, 'cn', sw, ` stroke-dasharray="${f1(seg)} ${gap}"`) + Q(sw * .3, 'sh', sw * .36, ` stroke-dasharray="${f1(seg)} ${gap}"`) + Q(-sw * .24, 'hl', sw * .2, ` stroke-dasharray="${f1(seg)} ${gap}"`)
-   + `<path class="nd" d="${rings}" stroke-width="${f1(Math.max(2, sw * .28))}"/>${lv}</g>`;
+   + [Q(0, 'cn', sw, ` stroke-dasharray="${f1(seg)} ${gap}"`),Q(sw * .22, 'sh', sw * .52, ` stroke-dasharray="${f1(seg)} ${gap}"`),Q(sw * .4, 'sh2', sw * .2, ` stroke-dasharray="${f1(seg)} ${gap}"`),Q(-sw * .2, 'hl', sw * .26, ` stroke-dasharray="${f1(seg)} ${gap}"`),Q(-sw * .27, 'sp', sw * .08, ` stroke-dasharray="${f1(seg)} ${gap}"`)].join('')
+   + `<path class="nd" d="${rings}" stroke-width="${f1(Math.max(2, sw * .26))}"/><path class="nd2" d="${rd}" stroke-width="${f1(Math.max(1.2, sw * .14))}"/>${lv}</g>`;
  }
  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="${o.par || 'xMidYMax meet'}" aria-hidden="true" focusable="false">${out}</svg>`;
 }

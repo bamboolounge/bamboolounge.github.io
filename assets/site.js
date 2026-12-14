@@ -30,9 +30,9 @@ const SHOW_NIGHTS = 10;
 const T = {
  it: {
   skip: 'Vai al contenuto', nNights: 'Serate', nDrinks: 'Drink', nPlace: 'Il locale', nFind: 'Dove', book: 'Prenota', menu: 'Menu',
-  hSub: 'Drink, vinili e notti lunghe.', hAddr: 'Via Alfredo Testoni 5/A, Bologna', hDays: 'Mer–dom, dalle 19',
+  hSub: 'Drinks, food & vinyl', hAddr: 'Via Alfredo Testoni 5/A, Bologna', hDays: 'Mer–dom, dalle 19',
   ctaBook: 'Prenota un tavolo', ctaDrinks: 'Drink list', scroll: 'Scorri', next: 'Prossima serata', tonight: 'Stasera', tomorrow: 'Domani',
-  man: 'Passi per un drink. Poi parte la musica e non te ne vai più.',
+  man: 'Dove lounge e clubbing si incontrano.',
   kNights: 'Calendario', tNights: 'Serate', nightsLead: 'Scegli la serata, blocca il tavolo o entra in lista dopo cena.',
   allDates: 'Tutte le date', prev: 'Serate precedenti', nextN: 'Serate successive', drag: 'Trascina',
   cBook: 'Prenota', cList: 'Lista', cListOnly: 'Entra in lista', soldout: 'Sold out', tablesOut: 'Tavoli finiti', onlyList: 'Solo lista', onlyTables: 'Solo tavoli', noEvent: 'Bamboo Lounge',
@@ -56,9 +56,9 @@ const T = {
  },
  en: {
   skip: 'Skip to content', nNights: 'Nights', nDrinks: 'Drinks', nPlace: 'The place', nFind: 'Find us', book: 'Book', menu: 'Menu',
-  hSub: 'Drinks, vinyl and late nights.', hAddr: 'Via Alfredo Testoni 5/A, Bologna', hDays: 'Wed–Sun, from 7 pm',
+  hSub: 'Drinks, food & vinyl', hAddr: 'Via Alfredo Testoni 5/A, Bologna', hDays: 'Wed–Sun, from 7 pm',
   ctaBook: 'Book a table', ctaDrinks: 'Drink list', scroll: 'Scroll', next: 'Next night', tonight: 'Tonight', tomorrow: 'Tomorrow',
-  man: 'You come for one drink. Then the music starts and you never leave.',
+  man: 'Where lounge meets clubbing.',
   kNights: 'Calendar', tNights: 'Nights', nightsLead: 'Pick your night, lock in a table or get on the after-dinner list.',
   allDates: 'All dates', prev: 'Earlier nights', nextN: 'Later nights', drag: 'Drag',
   cBook: 'Book', cList: 'List', cListOnly: 'Get on the list', soldout: 'Sold out', tablesOut: 'Tables gone', onlyList: 'List only', onlyTables: 'Tables only', noEvent: 'Bamboo Lounge',
@@ -88,12 +88,13 @@ if (!T[lang]) lang = 'it';
 
 /* ---------- il bosco: file di bambù a profondità diverse, ci cammini in mezzo scorrendo ---------- */
 const FOREST = [   /* dalla fila più lontana alla più vicina: profondità, colore pieno, canne, sentiero libero al centro */
- {z: 2.8, c: '#203D26', n: 26, gap: 0,   sw: .7, seed: 5},
- {z: 2.3, c: '#2E5233', n: 22, gap: .02, sw: .78, seed: 11},
- {z: 1.9, c: '#41653A', n: 18, gap: .04, sw: .88, seed: 17},
- {z: 1.55, c: '#5E7D3D', n: 15, gap: .08, sw: 1,  seed: 29},
- {z: 1.28, c: '#90A256', n: 11, gap: .13, sw: 1.1, seed: 41},
- {z: 1.0, c: '#EEE8D2', n: 8,  gap: .19, sw: 1.3, seed: 53}
+ {z: 3.2, c: '#1C3823', n: 32, gap: 0,   sw: .66, seed: 3},
+ {z: 2.7, c: '#254629', n: 28, gap: 0,   sw: .72, seed: 5},
+ {z: 2.25, c: '#33573A', n: 24, gap: .02, sw: .8, seed: 11},
+ {z: 1.85, c: '#46693B', n: 19, gap: .04, sw: .9, seed: 17},
+ {z: 1.52, c: '#62813F', n: 15, gap: .08, sw: 1,  seed: 29},
+ {z: 1.26, c: '#93A659', n: 11, gap: .13, sw: 1.12, seed: 41},
+ {z: 1.0, c: '#EEE8D2', n: 8,  gap: .19, sw: 1.32, seed: 53}
 ];
 const forest = $('#forest');
 let forestW = 0, layers = [];
