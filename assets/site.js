@@ -41,7 +41,7 @@ const T = {
   kPlace: '', tPlace: "Inside", placeLead: "Bologna's loudest living room.",
   placeP: 'Bamboo, amber light and vinyl on the decks. Come for the aperitivo, stay for the set. Wednesday to Sunday, Via Testoni 5/A.',
   f1: 'serate a settimana, da mercoledì a domenica', f2: 'si aprono i tavoli, ultimo arrivo a mezzanotte', f3: "il tavolo è vostro per un'ora e mezza",
-  artAlt: 'Video: una serata al Bamboo',
+  altSofa: 'Il divano in velluto rosso sotto la parete illuminata', altCorner: 'Un tavolino tra le piante, con la lampada accesa', reelLbl: 'Una serata a Bamboo', sndOn: 'alza il volume', sndOff: 'togli l\'audio',
   kHow: 'Tavoli e lista', tHow: 'Prenota',
   s1t: 'Scegli la serata', s1p: 'Tavoli dalle 19, ultimo arrivo a mezzanotte.',
   s2t: 'Quanti siete, a che ora', s2p: "Il tavolo è tuo per un'ora e mezza.",
@@ -67,7 +67,7 @@ const T = {
   kPlace: '', tPlace: 'Inside', placeLead: "Bologna's loudest living room.",
   placeP: 'Bamboo, amber light and vinyl on the decks. Come for the aperitivo, stay for the set. Wednesday to Sunday, Via Testoni 5/A.',
   f1: 'nights a week, Wednesday to Sunday', f2: 'tables open, last arrival at midnight', f3: 'your table for an hour and a half',
-  artAlt: 'Video: a night at Bamboo',
+  altSofa: 'The red velvet sofa under the lit wall', altCorner: 'A small table among the plants, lamp on', reelLbl: 'A night at Bamboo', sndOn: 'turn it up', sndOff: 'mute',
   kHow: 'Tables and list', tHow: 'Book',
   s1t: 'Pick your night', s1p: 'Tables from 7 pm, last arrival at midnight.',
   s2t: 'How many, what time', s2p: 'The table is yours for an hour and a half.',
@@ -120,7 +120,7 @@ function applyLang(){
  $$('[data-t]').forEach(el => { const v = t[el.dataset.t]; if (typeof v === 'string' && el.id !== 'man') el.textContent = v; });
  $$('[data-ta]').forEach(el => { const v = t[el.dataset.ta]; if (typeof v === 'string') el.setAttribute('aria-label', v); });
  $$('[data-tt]').forEach(el => { const v = t[el.dataset.tt]; if (typeof v === 'string') el.setAttribute(el.tagName === 'IMG' ? 'alt' : 'title', v); });
- splitMan(); renderMarq(); renderNights(); renderDrinks();
+ splitMan(); renderMarq(); renderNights(); renderDrinks(); sndLabel();
 }
 $$('[data-lang]').forEach(b => b.addEventListener('click', () => {
  lang = b.dataset.lang;
@@ -289,6 +289,7 @@ function scrollTick(){
  const y = window.scrollY;
  if (y === lastY && !manDirty) return;
  lastY = y; manDirty = false;
+ parTick();
  const span = Math.max(1, heroH + manH - vh);
  const p = clamp(y / span, 0, 1);
  if (!reduce) {
@@ -428,10 +429,22 @@ burger.addEventListener('click', () => menu.hidden ? openMenu() : closeMenu());
 /* ---------- avvio ---------- */
 buildForest();
 if (reduce) forestTick(0, 0);
-/* video Inside: parte solo quando è a schermo, si ferma quando esce; con "riduci movimento" resta la copertina */
-const vid = $('#insideVid');
-if (vid && !reduce && 'IntersectionObserver' in window) {
- new IntersectionObserver(([en]) => { if (en.isIntersecting) { vid.play().catch(() => {}); } else vid.pause(); }, {threshold: .25}).observe(vid);
+/* video: parte solo quando è a schermo e si ferma quando esce; con "riduci movimento" resta la copertina */
+const vid = $('#reelVid'), snd = $('#reelSnd');
+if (vid && 'IntersectionObserver' in window) {
+ new IntersectionObserver(([en]) => {
+  if (en.isIntersecting) { if (!reduce || !vid.muted) vid.play().catch(() => {}); }
+  else vid.pause();
+ }, {threshold: .35}).observe(vid);
+}
+function sndLabel(){ const snd = document.getElementById('reelSnd'), vid = document.getElementById('reelVid'); if (snd && vid) { const on = !vid.muted; snd.setAttribute('aria-pressed', String(on)); snd.classList.toggle('is-on', on); $('span', snd).textContent = T[lang][on ? 'sndOff' : 'sndOn']; } }
+if (snd && vid) snd.addEventListener('click', () => { vid.muted = !vid.muted; if (!vid.muted) vid.play().catch(() => {}); sndLabel(); });
+/* foto del locale: la piccola scorre un filo più veloce della grande */
+var PARS = null;
+function parTick(){
+ if (reduce) return;
+ (PARS = PARS || $$('[data-par]')).forEach(el => { const r = el.getBoundingClientRect(); if (r.bottom < -100 || r.top > vh + 100) return;
+  const k = +el.dataset.par, c = clamp(r.top + r.height / 2 - vh / 2, -vh * .7, vh * .7); el.style.transform = `translate3d(0,${(-c * k).toFixed(1)}px,0) scale(1.14)`; });
 }
 applyLang();
 watchReveal();
