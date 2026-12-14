@@ -30,7 +30,7 @@ const SHOW_NIGHTS = 10;
 const T = {
  it: {
   skip: 'Vai al contenuto', nNights: 'Eventi', nDrinks: 'Drink', nPlace: 'Inside', nFind: 'Dove', book: 'Prenota', menu: 'Menu',
-  hSub: 'Drinks, food & vinyl', hAddr: 'Via Alfredo Testoni 5/A, Bologna', hDays: 'Mer–dom, dalle 19',
+  hSub: 'drinks, food & vinyl', hAddr: 'Via Alfredo Testoni 5/A, Bologna', hDays: 'Mer–dom, dalle 19',
   ctaBook: 'Prenota un tavolo', ctaDrinks: 'Drink list', scroll: 'Scorri', next: 'Prossima serata', tonight: 'Stasera', tomorrow: 'Domani',
   man: 'Dove lounge e clubbing si incontrano.',
   kNights: 'Calendario', tNights: 'Eventi', nightsLead: 'Scegli la serata, blocca il tavolo o entra in lista dopo cena.',
@@ -56,7 +56,7 @@ const T = {
  },
  en: {
   skip: 'Skip to content', nNights: 'Events', nDrinks: 'Drinks', nPlace: 'Inside', nFind: 'Find us', book: 'Book', menu: 'Menu',
-  hSub: 'Drinks, food & vinyl', hAddr: 'Via Alfredo Testoni 5/A, Bologna', hDays: 'Wed–Sun, from 7 pm',
+  hSub: 'drinks, food & vinyl', hAddr: 'Via Alfredo Testoni 5/A, Bologna', hDays: 'Wed–Sun, from 7 pm',
   ctaBook: 'Book a table', ctaDrinks: 'Drink list', scroll: 'Scroll', next: 'Next night', tonight: 'Tonight', tomorrow: 'Tomorrow',
   man: 'Where lounge meets clubbing.',
   kNights: 'Calendar', tNights: 'Events', nightsLead: 'Pick your night, lock in a table or get on the after-dinner list.',
@@ -87,52 +87,66 @@ if (!T[lang]) lang = 'it';
 
 
 /* ---------- il bosco: file di bambù a profondità diverse, ci cammini in mezzo scorrendo ---------- */
-const FOREST = [   /* dalla fila più lontana alla più vicina: profondità, colore pieno, canne, sentiero libero al centro */
- {z: 3.2, c: '#1C3823', n: 32, gap: 0,   sw: .66, seed: 3},
- {z: 2.7, c: '#254629', n: 28, gap: 0,   sw: .72, seed: 5},
- {z: 2.25, c: '#33573A', n: 24, gap: .02, sw: .8, seed: 11},
- {z: 1.85, c: '#46693B', n: 19, gap: .04, sw: .9, seed: 17},
- {z: 1.52, c: '#62813F', n: 15, gap: .08, sw: 1,  seed: 29},
- {z: 1.26, c: '#93A659', n: 11, gap: .13, sw: 1.12, seed: 41},
- {z: 1.0, c: '#EEE8D2', n: 8,  gap: .19, sw: 1.32, seed: 53}
+const FOREST = [   /* dalla fila più lontana alla più vicina: profondità, opacità, canne, sentiero libero al centro. Tutte avorio con dettagli verdi */
+ {z: 3.2, a: .26, n: 30, gap: 0,   sw: .66, seed: 3, far: 1},
+ {z: 2.7, a: .34, n: 26, gap: 0,   sw: .72, seed: 5, far: 1},
+ {z: 2.25, a: .44, n: 22, gap: .02, sw: .8, seed: 11},
+ {z: 1.85, a: .56, n: 18, gap: .04, sw: .9, seed: 17},
+ {z: 1.52, a: .7, n: 14, gap: .08, sw: 1,  seed: 29},
+ {z: 1.26, a: .85, n: 11, gap: .13, sw: 1.12, seed: 41},
+ {z: 1.0, a: 1, n: 8,  gap: .19, sw: 1.32, seed: 53}
 ];
+/* stile dentro il disegno: ogni fila diventa un'immagine sola, che il browser sposta senza ridisegnarla (niente scatti) */
+const SVG_CSS = '<style>.cn{fill:none;stroke:#EEE8D2}.br{fill:none;stroke:#EEE8D2;stroke-width:3;stroke-linecap:round}.lf{fill:#EEE8D2}.lh{display:none}.mr{fill:none;stroke:#4E6B34;stroke-width:1.5;stroke-linecap:round}'
+ + '.sh{fill:none;stroke:#6B8443;opacity:.28}.sh2{fill:none;stroke:#3F6334;opacity:.5}.hl,.sp{display:none}.nd{fill:none;stroke:#6B8443;opacity:.7;stroke-linecap:round}.nd2{fill:none;stroke:#2E5233;opacity:.55;stroke-linecap:round}</style>';
 const forest = $('#forest');
 let forestW = 0, layers = [];
 function buildForest(){
  const art = window.BambooArt;
  if (!art || !forest) return;
- const W = Math.round(clamp(1000 * innerWidth / innerHeight, 460, 2600));
- if (Math.abs(W - forestW) < 60 && layers.length) return;
- forestW = W;
+ const vw = innerWidth, fh = forest.clientHeight || innerHeight;
+ if (Math.abs(vw - forestW) < 60 && layers.length) return;
+ forestW = vw;
  layers.forEach(l => l.el.remove());
- layers = FOREST.map((L, i) => {
+ const mob = vw < 700, dpr = Math.min(window.devicePixelRatio || 1, mob ? 2 : 1.5);
+ const Wv = Math.round(1000 * vw / fh);          /* larghezza dello schermo in unità del disegno (altezza = 1000) */
+ layers = FOREST.filter(L => !(mob && L.far)).map(L => {
+  /* ogni fila è un riquadro z volte più grande dello schermo: rimpicciolito di 1/z lo copre tutto e le canne sembrano lontane */
+  const z0 = L.z, bw = vw * z0, bh = fh * z0;
   const r = (k => () => (k = (k * 16807) % 2147483647) / 2147483647)(L.seed * 7919 + 1);
-  const mob = W < 700, gapK = mob ? Math.min(.3, L.gap * 1.3) : L.gap, nK = mob ? Math.max(4, Math.round(L.n * .7)) : L.n;
+  const gapK = (mob ? Math.min(.3, L.gap * 1.3) : L.gap) / z0, nK = Math.max(4, Math.round(L.n * z0 * (mob ? .5 : .75)));
   const xs = []; let guard = 0;
-  while (xs.length < nK && guard++ < 300) {
+  while (xs.length < nK && guard++ < 600) {
    const x = r();
    if (Math.abs(x - .5) < gapK) continue;
    if (xs.some(v => Math.abs(v - x) < .42 / nK)) continue;
    xs.push(x);
   }
-  const el = document.createElement('div');
-  el.className = 'fl' + (i === FOREST.length - 1 ? ' ivo' : '');
-  el.style.color = L.c;
-  el.style.setProperty('--mr', i < 4 ? 'rgba(11,26,16,.5)' : '#0B1A10');
-  el.innerHTML = art.bamboo(L.seed, xs.length, {W, xs, top: -1.6, sw: L.sw * (W < 700 ? 1.3 : 1.15), seg: 1.5, lf: 1.9, par: 'xMidYMax slice'});
-  forest.insertBefore(el, $('#dim'));
-  return {el, ...L};
+  let svg = art.bamboo(L.seed, xs.length, {W: Math.round(Wv * z0), H: Math.round(1000 * z0), xs, top: -.05, sw: L.sw * (mob ? 1.3 : 1.15), seg: 1.5, lf: 1.9, par: 'none', px: 1});
+  svg = svg.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ').replace(/<g class="st" style="[^"]*">/g, '<g>').replace(/(<svg[^>]*>)/, '$1' + SVG_CSS);
+  const cv = document.createElement('canvas');
+  cv.className = 'fl';
+  const q = dpr * clamp(1.35 / z0, .55, 1);     /* le file lontane sono velate: bastano meno pixel */
+  cv.width = Math.round(vw * q); cv.height = Math.round(fh * q);
+  cv.style.cssText = `width:${bw}px;height:${bh}px;left:${(vw - bw) / 2}px;top:${fh * .4 - bh * .4}px`;
+  const img = new Image();
+  const url = URL.createObjectURL(new Blob([svg], {type: 'image/svg+xml'}));
+  img.onload = () => { cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height); URL.revokeObjectURL(url); };
+  img.src = url;
+  forest.insertBefore(cv, $('#dim'));
+  return {el: cv, ...L, ph: L.seed * .7};
  });
  lastY = -1;
 }
+let swayT = 0;
 function forestTick(p, mx){
  layers.forEach((L, i) => {
   const z = L.z - p * 1.15;
   const s = 1 / Math.max(z, .12);
   const fade = clamp((z - .18) / .3, 0, 1);
-  const sx = (mx || 0) * (i + 1) * 6;
+  const sx = (mx || 0) * (i + 1) * 6 + (reduce ? 0 : Math.sin(swayT * .45 + L.ph) * (1 + i * .5));
   L.el.style.transform = `translate3d(${sx.toFixed(1)}px,0,0) scale(${s.toFixed(4)})`;
-  L.el.style.opacity = fade.toFixed(3);
+  L.el.style.opacity = (fade * L.a).toFixed(3);
  });
 }
 
@@ -329,7 +343,7 @@ function scrollTick(){
  const span = Math.max(1, heroH + manH - vh);
  const p = clamp(y / span, 0, 1);
  if (!reduce) {
-  forestTick(p, mouseX);
+  lastP = p; forestTick(p, mouseX);
   $('#dim').style.opacity = clamp((p - .35) / .35, 0, 1) * .72;
   const hp = clamp(y / (heroH * .7), 0, 1);
   heroIn.style.transform = hp ? `translate3d(0,${(-hp * 110).toFixed(1)}px,0)` : '';
@@ -344,8 +358,10 @@ function scrollTick(){
  const off = y > manTop + manH + 4;
  if (off !== stageOff) { stageOff = off; root.classList.toggle('stage-off', off); }
 }
+let lastP = 0, lastSway = 0;
 function loop(t){
  if (lenis) lenis.raf(t);
+ if (!reduce && !stageOff && t - lastSway > 33) { lastSway = t; swayT = t / 1000; forestTick(lastP, mouseX); }
  if (Math.abs(mouseT - mouseX) > .002) { mouseX += (mouseT - mouseX) * .06; lastY = -1; }
  scrollTick();
  requestAnimationFrame(loop);

@@ -7,7 +7,7 @@ const f1 = x => x.toFixed(1);
 const LEAF = (L, w) => `M0 0C${f1(w)} ${f1(-L * .16)} ${f1(w * .82)} ${f1(-L * .6)} 0 ${f1(-L)}C${f1(-w * .82)} ${f1(-L * .6)} ${f1(-w)} ${f1(-L * .16)} 0 0Z`;
 /* o: W larghezza del disegno, xs posizioni delle canne (0..1), top quanto salgono (negativo = oltre il bordo alto), sw spessore, lf foglie */
 function bamboo(seed, n, o = {}){
- const r = rnd(seed), W = o.W || 420, H = 1000, SW = o.sw || 1, LF = o.lf || 1;
+ const r = rnd(seed), W = o.W || 420, H = o.H || 1000, SW = o.sw || 1, LF = o.lf || 1;
  let out = '';
  const leaf = (x, y, ang, L, w) => `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(ang)})"><path class="lf" d="${LEAF(L, w)}"/><path class="lh" d="M0 0C${f1(w)} ${f1(-L * .16)} ${f1(w * .82)} ${f1(-L * .6)} 0 ${f1(-L)}Z"/><path class="mr" d="M0 -4L0 ${f1(-L * .78)}"/></g>`;
  for (let k = 0; k < n; k++) {
@@ -44,7 +44,7 @@ function bamboo(seed, n, o = {}){
    + [Q(0, 'cn', sw, ` stroke-dasharray="${f1(seg)} ${gap}"`),Q(sw * .22, 'sh', sw * .52, ` stroke-dasharray="${f1(seg)} ${gap}"`),Q(sw * .4, 'sh2', sw * .2, ` stroke-dasharray="${f1(seg)} ${gap}"`),Q(-sw * .2, 'hl', sw * .26, ` stroke-dasharray="${f1(seg)} ${gap}"`),Q(-sw * .27, 'sp', sw * .08, ` stroke-dasharray="${f1(seg)} ${gap}"`)].join('')
    + `<path class="nd" d="${rings}" stroke-width="${f1(Math.max(2, sw * .26))}"/><path class="nd2" d="${rd}" stroke-width="${f1(Math.max(1.2, sw * .14))}"/>${lv}</g>`;
  }
- return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="${o.par || 'xMidYMax meet'}" aria-hidden="true" focusable="false">${out}</svg>`;
+ return `<svg viewBox="0 0 ${W} ${H}"${o.px ? ` width="${W}" height="${H}"` : ''} preserveAspectRatio="${o.par || 'xMidYMax meet'}" aria-hidden="true" focusable="false">${out}</svg>`;
 }
 
 /* ---------- bicchieri della drink list ---------- */
