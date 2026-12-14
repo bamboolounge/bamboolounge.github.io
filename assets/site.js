@@ -243,14 +243,14 @@ function renderNights(){
   else act = `<a class="c-go" href="${bookHref(n.v, 1)}" data-book draggable="false" aria-label="${esc(t.cListOnly + ': ' + label)}">${esc(t.cListOnly)}${ARR}</a>`;
   return `<article class="card${today ? ' today' : ''}${full ? ' full' : ''}"><div class="c-top"><span>${esc(wd)}</span>${rel ? `<span class="c-rel">${esc(rel)}</span>` : ''}</div>`
    + `<p class="c-day">${n.d.getDate()}</p><p class="c-mon">${esc(mon)}</p><div class="c-cut" aria-hidden="true"></div>`
-   + `<h3 class="c-ev${name ? '' : ' none'}">${esc(name || t.noEvent)}</h3>${note ? `<p class="c-note">${esc(note)}</p>` : ''}`
+   + `<h3 class="c-ev${name ? '' : ' none'}${e && e.name ? ' fmt' : ''}">${esc(name || t.noEvent)}</h3>${note ? `<p class="c-note">${esc(note)}</p>` : ''}`
    + `${st || full ? `<p class="c-st">${esc(full ? t.soldout : st)}</p>` : ''}<div class="c-act">${act}</div></article>`;
  }).join('');
  const first = ns[0], nx = $('#next');
  if (first) {
   const e = evOf(first.v), rel = relLabel(first.d);
   const when = rel || cap(first.d.toLocaleDateString(t.locale, {weekday: 'long', day: 'numeric', month: 'short'}));
-  $('#nextTxt').textContent = `${when} · ${(e && (e.name || e.note)) || t.noEvent}`;
+  $('#nextTxt').innerHTML = `${esc(when)} · ${e && e.name ? `<span class="fmt">${esc(e.name)}</span>` : esc((e && e.note) || t.noEvent)}`;
   nx.href = first.table ? bookHref(first.v) : first.list ? bookHref(first.v, 1) : BOOK;
   nx.hidden = false;
  } else nx.hidden = true;

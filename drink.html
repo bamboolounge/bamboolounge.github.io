@@ -16,6 +16,7 @@
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css">
 <style>
+html{text-transform:lowercase}button{text-transform:inherit}input,textarea,select,.fmt,.keep{text-transform:none}
 /* Drink list di Bamboo (indirizzo fisso dei QR sui tavoli: bamboobologna.it/drink).
    Stessi colori del sito: verde bosco, avorio, oliva chiaro per asterisco, prezzi e categoria attiva.
    I drink stanno in /assets/drinks.js: si cambiano lì e valgono anche per la home. */
@@ -94,7 +95,7 @@ h2{flex:1;margin:0;font-size:clamp(28px,5.4vw,42px);font-weight:800;font-stretch
 ul{list-style:none;margin:0;padding:0}
 li{padding:15px 0;border-bottom:1px solid var(--line)}
 .row,.row2{display:flex;gap:12px;align-items:baseline}
-.n{flex:1;font-size:17px;font-weight:700;font-stretch:104%;letter-spacing:.04em;text-transform:uppercase}
+.n{flex:1;font-size:17px;font-weight:700;font-stretch:104%;letter-spacing:.04em;}
 .p,.pc{white-space:nowrap;font-weight:700;color:var(--azz);font-variant-numeric:tabular-nums}
 .pc{font-size:15px;margin-top:3px}
 .p small,.pc small{font-size:12px;font-weight:600;color:var(--mut);letter-spacing:.02em}
@@ -128,7 +129,7 @@ ol{columns:2 14em;margin:0 0 14px;padding-left:22px;font-size:15px}
  <p id="t-info">Per allergie o intolleranze chiedi al personale prima di ordinare.</p>
  <p class="warn" id="t-resp">Bevi responsabilmente. Non serviamo alcolici ai minori di 18 anni.</p>
  <div class="links"><a href="/prenota/" id="t-book">Prenota un tavolo</a><a href="/" id="t-site">Il sito</a><a href="https://www.instagram.com/bamboo.bologna/" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="17.4" cy="6.6" r="1.25" fill="currentColor"/></svg>Instagram</a><a href="https://wa.me/393716609596" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3 1 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg>WhatsApp</a></div>
- <p>Bamboo Lounge Bistrot · Via Alfredo Testoni 5/A, 40123 Bologna<br>BESTIA S.r.l. · P.IVA 03804601205</p>
+ <p>Bamboo Lounge Bistrot · Via Alfredo Testoni 5/A, 40123 Bologna<br><span class="keep">BESTIA S.r.l. · P.IVA 03804601205</span></p>
 </div></footer>
 
 <script src="/assets/drinks.js"></script>

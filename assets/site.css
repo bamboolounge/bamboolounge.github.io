@@ -1,3 +1,5 @@
+/* tutto minuscolo, tranne i nomi dei format (.fmt) e i dati legali (.keep) */
+html{text-transform:lowercase}button{text-transform:inherit}input,textarea,select,.fmt,.keep{text-transform:none}
 /* Bamboo Lounge · sito. Verde bosco, oliva e avorio, pistacchio pastello come accento.
    Un carattere solo, Archivo, usato a larghezze diverse: titoli larghissimi e pesanti, testo a larghezza normale.
    La copertina è un bosco di bambù disegnati a tratto pieno (assets/art.js), a file di profondità diverse. */
