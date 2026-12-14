@@ -29,7 +29,7 @@ const SHOW_NIGHTS = 10;
 
 const T = {
  it: {
-  skip: 'Vai al contenuto', nNights: 'Eventi', nDrinks: 'Drink', nPlace: 'Il locale', nFind: 'Dove', book: 'Prenota', menu: 'Menu',
+  skip: 'Vai al contenuto', nNights: 'Eventi', nDrinks: 'Drink', nPlace: 'Dentro', nFind: 'Dove', book: 'Prenota', menu: 'Menu',
   hSub: 'Drinks, food & vinyl', hAddr: 'Via Alfredo Testoni 5/A, Bologna', hDays: 'Mer–dom, dalle 19',
   ctaBook: 'Prenota un tavolo', ctaDrinks: 'Drink list', scroll: 'Scorri', next: 'Prossima serata', tonight: 'Stasera', tomorrow: 'Domani',
   man: 'Dove lounge e clubbing si incontrano.',
@@ -38,8 +38,8 @@ const T = {
   cBook: 'Prenota', cList: 'Lista', cListOnly: 'Entra in lista', soldout: 'Sold out', tablesOut: 'Tavoli finiti', onlyList: 'Solo lista', onlyTables: 'Solo tavoli', noEvent: 'Bamboo Lounge',
   kDrinks: 'Bar', tDrinks: 'Drink', drinksLead: 'Classici, signature e bottiglie.', openDrinks: 'Tutta la drink list',
   from: 'da', nItems: n => n === 1 ? '1 drink' : n + ' drink', bottle: 'bottiglia', glass: 'calice',
-  kPlace: '', tPlace: 'Il posto', placeLead: 'Bambù ovunque, luci basse, consolle al centro.',
-  placeP: "Dalle 19 si parte chill al tavolo. Dopo cena si abbassano le luci e si alza il volume. Aperti da mercoledì a domenica, il tavolo è tuo per un'ora e mezza.",
+  kPlace: '', tPlace: 'Dentro', placeLead: 'Un lounge che dopo cena diventa club.',
+  placeP: 'Si inizia al tavolo, con un drink e la musica giusta per parlare. Poi la consolle prende il comando, le luci scendono e si balla tra i bambù. Da mercoledì a domenica.',
   f1: 'serate a settimana, da mercoledì a domenica', f2: 'si aprono i tavoli, ultimo arrivo a mezzanotte', f3: "il tavolo è vostro per un'ora e mezza",
   artAlt: 'Illustrazione: la consolle di Bamboo tra i bambù',
   kHow: 'Tavoli e lista', tHow: 'Prenota',
@@ -55,7 +55,7 @@ const T = {
   title: 'Bamboo Lounge · Bologna', locale: 'it-IT'
  },
  en: {
-  skip: 'Skip to content', nNights: 'Events', nDrinks: 'Drinks', nPlace: 'The place', nFind: 'Find us', book: 'Book', menu: 'Menu',
+  skip: 'Skip to content', nNights: 'Events', nDrinks: 'Drinks', nPlace: 'Inside', nFind: 'Find us', book: 'Book', menu: 'Menu',
   hSub: 'Drinks, food & vinyl', hAddr: 'Via Alfredo Testoni 5/A, Bologna', hDays: 'Wed–Sun, from 7 pm',
   ctaBook: 'Book a table', ctaDrinks: 'Drink list', scroll: 'Scroll', next: 'Next night', tonight: 'Tonight', tomorrow: 'Tomorrow',
   man: 'Where lounge meets clubbing.',
@@ -64,8 +64,8 @@ const T = {
   cBook: 'Book', cList: 'List', cListOnly: 'Get on the list', soldout: 'Sold out', tablesOut: 'Tables gone', onlyList: 'List only', onlyTables: 'Tables only', noEvent: 'Bamboo Lounge',
   kDrinks: 'Bar', tDrinks: 'Drinks', drinksLead: 'Classics, signatures and bottles.', openDrinks: 'Full drink list',
   from: 'from', nItems: n => n === 1 ? '1 drink' : n + ' drinks', bottle: 'bottle', glass: 'glass',
-  kPlace: '', tPlace: 'The spot', placeLead: 'Bamboo everywhere, low lights, DJ booth in the middle.',
-  placeP: 'From 7 pm it is chill drinks at the table. After dinner the lights go down and the volume goes up. Open Wednesday to Sunday, the table is yours for an hour and a half.',
+  kPlace: '', tPlace: 'Inside', placeLead: 'A lounge that turns into a club after dinner.',
+  placeP: 'It starts at the table, with a drink and music you can still talk over. Then the DJ booth takes over, the lights go down and you dance among the bamboo. Wednesday to Sunday.',
   f1: 'nights a week, Wednesday to Sunday', f2: 'tables open, last arrival at midnight', f3: 'your table for an hour and a half',
   artAlt: 'Illustration: the Bamboo DJ booth among bamboo plants',
   kHow: 'Tables and list', tHow: 'Book',
