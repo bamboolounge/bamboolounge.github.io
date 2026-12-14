@@ -49,6 +49,8 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 
 /* ---------- testata ---------- */
 .top{position:fixed;inset:0 0 auto 0;z-index:40;display:flex;align-items:center;gap:24px;padding:calc(14px + env(safe-area-inset-top,0px)) var(--pad) 14px;transition:background .4s,box-shadow .4s,-webkit-backdrop-filter .4s,backdrop-filter .4s}
+.top::before{content:"";position:absolute;inset:0 0 -40px;z-index:-1;pointer-events:none;background:linear-gradient(rgba(11,26,16,.78),rgba(11,26,16,0));transition:opacity .4s}
+.top.solid::before{opacity:0}
 .top.solid{background:rgba(11,26,16,.74);-webkit-backdrop-filter:blur(16px) saturate(1.15);backdrop-filter:blur(16px) saturate(1.15);box-shadow:0 1px 0 var(--line)}
 .brand{flex:none;color:var(--ivory);line-height:0;transition:opacity .4s}
 .brand svg{width:92px;height:auto;fill:currentColor}
@@ -84,6 +86,9 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 .fl svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .fl .cn{fill:none;stroke:currentColor}.fl .br{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}.fl .lf{fill:currentColor}
 .fl .mr{fill:none;stroke:var(--mr);stroke-width:1.4;stroke-linecap:round}
+.fl .sh{fill:none;stroke:#0B1A10;opacity:.22}.fl .hl{fill:none;stroke:#fff;opacity:.2}.fl .nd{fill:none;stroke:#fff;opacity:.3;stroke-linecap:round}
+.fl .lh{fill:#fff;opacity:.12}
+.fl.ivo .hl,.fl.ivo .lh{opacity:0}.fl.ivo .sh{opacity:.16}.fl.ivo .nd{stroke:#6B8443;opacity:.55}
 .fl .st{transform-box:view-box;animation:sway 7s ease-in-out infinite alternate}
 @keyframes sway{from{transform:rotate(-.8deg)}to{transform:rotate(1deg)}}
 .js:not(.rm) .fl{opacity:0}

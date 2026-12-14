@@ -30,7 +30,7 @@ const SHOW_NIGHTS = 10;
 const T = {
  it: {
   skip: 'Vai al contenuto', nNights: 'Serate', nDrinks: 'Drink', nPlace: 'Il locale', nFind: 'Dove', book: 'Prenota', menu: 'Menu',
-  hSub: 'Drink fatti bene, musica alta, zero sbatti.', hAddr: 'Via Alfredo Testoni 5/A, Bologna', hDays: 'Mer–dom, dalle 19',
+  hSub: 'Drink, vinili e notti lunghe.', hAddr: 'Via Alfredo Testoni 5/A, Bologna', hDays: 'Mer–dom, dalle 19',
   ctaBook: 'Prenota un tavolo', ctaDrinks: 'Drink list', scroll: 'Scorri', next: 'Prossima serata', tonight: 'Stasera', tomorrow: 'Domani',
   man: 'Passi per un drink. Poi parte la musica e non te ne vai più.',
   kNights: 'Calendario', tNights: 'Serate', nightsLead: 'Scegli la serata, blocca il tavolo o entra in lista dopo cena.',
@@ -56,7 +56,7 @@ const T = {
  },
  en: {
   skip: 'Skip to content', nNights: 'Nights', nDrinks: 'Drinks', nPlace: 'The place', nFind: 'Find us', book: 'Book', menu: 'Menu',
-  hSub: 'Good drinks, loud music, no stress.', hAddr: 'Via Alfredo Testoni 5/A, Bologna', hDays: 'Wed–Sun, from 7 pm',
+  hSub: 'Drinks, vinyl and late nights.', hAddr: 'Via Alfredo Testoni 5/A, Bologna', hDays: 'Wed–Sun, from 7 pm',
   ctaBook: 'Book a table', ctaDrinks: 'Drink list', scroll: 'Scroll', next: 'Next night', tonight: 'Tonight', tomorrow: 'Tomorrow',
   man: 'You come for one drink. Then the music starts and you never leave.',
   kNights: 'Calendar', tNights: 'Nights', nightsLead: 'Pick your night, lock in a table or get on the after-dinner list.',
@@ -88,12 +88,12 @@ if (!T[lang]) lang = 'it';
 
 /* ---------- il bosco: file di bambù a profondità diverse, ci cammini in mezzo scorrendo ---------- */
 const FOREST = [   /* dalla fila più lontana alla più vicina: profondità, colore pieno, canne, sentiero libero al centro */
- {z: 2.6, c: '#24432A', n: 20, gap: 0,   sw: .75, seed: 5},
- {z: 2.15, c: '#335536', n: 17, gap: .02, sw: .8, seed: 11},
- {z: 1.8, c: '#45683A', n: 14, gap: .05, sw: .9, seed: 17},
- {z: 1.5, c: '#6B8443', n: 12, gap: .09, sw: 1,  seed: 29},
- {z: 1.25, c: '#A9B26A', n: 9, gap: .14, sw: 1.1, seed: 41},
- {z: 1.0, c: '#EEE8D2', n: 7,  gap: .2,  sw: 1.25, seed: 53}
+ {z: 2.8, c: '#203D26', n: 26, gap: 0,   sw: .7, seed: 5},
+ {z: 2.3, c: '#2E5233', n: 22, gap: .02, sw: .78, seed: 11},
+ {z: 1.9, c: '#41653A', n: 18, gap: .04, sw: .88, seed: 17},
+ {z: 1.55, c: '#5E7D3D', n: 15, gap: .08, sw: 1,  seed: 29},
+ {z: 1.28, c: '#90A256', n: 11, gap: .13, sw: 1.1, seed: 41},
+ {z: 1.0, c: '#EEE8D2', n: 8,  gap: .19, sw: 1.3, seed: 53}
 ];
 const forest = $('#forest');
 let forestW = 0, layers = [];
@@ -115,10 +115,10 @@ function buildForest(){
    xs.push(x);
   }
   const el = document.createElement('div');
-  el.className = 'fl';
+  el.className = 'fl' + (i === FOREST.length - 1 ? ' ivo' : '');
   el.style.color = L.c;
   el.style.setProperty('--mr', i < 4 ? 'rgba(11,26,16,.5)' : '#0B1A10');
-  el.innerHTML = art.bamboo(L.seed, xs.length, {W, xs, top: -1.6, sw: L.sw * (W < 700 ? 1.3 : 1), seg: 1.6, lf: 1.7, par: 'xMidYMax slice'});
+  el.innerHTML = art.bamboo(L.seed, xs.length, {W, xs, top: -1.6, sw: L.sw * (W < 700 ? 1.3 : 1.15), seg: 1.5, lf: 1.9, par: 'xMidYMax slice'});
   forest.insertBefore(el, $('#dim'));
   return {el, ...L};
  });

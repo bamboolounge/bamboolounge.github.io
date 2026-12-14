@@ -9,7 +9,7 @@ const LEAF = (L, w) => `M0 0C${f1(w)} ${f1(-L * .16)} ${f1(w * .82)} ${f1(-L * .
 function bamboo(seed, n, o = {}){
  const r = rnd(seed), W = o.W || 420, H = 1000, SW = o.sw || 1, LF = o.lf || 1;
  let out = '';
- const leaf = (x, y, ang, L, w) => `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(ang)})"><path class="lf" d="${LEAF(L, w)}"/><path class="mr" d="M0 -4L0 ${f1(-L * .78)}"/></g>`;
+ const leaf = (x, y, ang, L, w) => `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(ang)})"><path class="lf" d="${LEAF(L, w)}"/><path class="lh" d="M0 0C${f1(w)} ${f1(-L * .16)} ${f1(w * .82)} ${f1(-L * .6)} 0 ${f1(-L)}Z"/><path class="mr" d="M0 -4L0 ${f1(-L * .78)}"/></g>`;
  for (let k = 0; k < n; k++) {
   const x0 = o.xs ? W * o.xs[k] : W * (.2 + .6 * (n === 1 ? .5 : k / (n - 1)) + (r() - .5) * .12);
   const top = o.top != null ? H * (o.top + r() * .2) : H * (.03 + r() * .22), lean = (r() - .5) * 110, x1 = x0 + lean, cx = x0 + lean * .25, cy = (H + top) / 2;
@@ -29,15 +29,20 @@ function bamboo(seed, n, o = {}){
    const bl = 20 + r() * 34, ba = side * (38 + r() * 26) * Math.PI / 180;
    const bx = nx + Math.sin(ba) * bl, by = ny - Math.cos(ba) * bl;
    lv += `<path class="br" d="M${f1(nx)} ${f1(ny)}L${f1(bx)} ${f1(by)}"/>`;
-   const cnt = 2 + (r() * 3 | 0);
+   const cnt = 3 + (r() * 4 | 0);
    for (let j = 0; j < cnt; j++) {
     const t = .5 + r() * .5;
-    lv += leaf(nx + (bx - nx) * t, ny + (by - ny) * t, side * (96 + j * (58 / cnt) + r() * 16), 44 + r() * 36, 7 + r() * 4);
+    lv += leaf(nx + (bx - nx) * t, ny + (by - ny) * t, side * (88 + j * (70 / cnt) + r() * 18), 38 + r() * 46, 6.5 + r() * 5);
    }
   }
   const [tx, ty] = at(len - 2);
   for (let j = 0; j < 3; j++) lv += leaf(tx, ty, (j === 1 ? 1 : -1) * (16 + j * 22 + r() * 12), 40 + r() * 28, 6.5 + r() * 3.5);
-  out += `<g class="st" style="transform-origin:${f1(x0)}px ${H}px;animation-delay:${(-r() * 8).toFixed(2)}s;animation-duration:${(6 + r() * 3).toFixed(2)}s"><path class="cn" d="M${f1(x0)} ${H}Q${f1(cx)} ${f1(cy)} ${f1(x1)} ${f1(top)}" stroke-width="${f1(sw)}" stroke-dasharray="${f1(seg)} ${gap}"/>${lv}</g>`;
+  const Q = (dx, cls, w, extra = '') => `<path class="${cls}" d="M${f1(x0 + dx)} ${H}Q${f1(cx + dx)} ${f1(cy)} ${f1(x1 + dx * .7)} ${f1(top)}" stroke-width="${f1(w)}"${extra}/>`;
+  let rings = '';
+  for (let s2 = seg; s2 < len - 4; s2 += seg + gap) { const [rx, ry] = at(s2 + gap / 2); rings += `M${f1(rx - sw * .62)} ${f1(ry)}h${f1(sw * 1.24)}`; }
+  out += `<g class="st" style="transform-origin:${f1(x0)}px ${H}px;animation-delay:${(-r() * 8).toFixed(2)}s;animation-duration:${(6 + r() * 3).toFixed(2)}s">`
+   + Q(0, 'cn', sw, ` stroke-dasharray="${f1(seg)} ${gap}"`) + Q(sw * .3, 'sh', sw * .36, ` stroke-dasharray="${f1(seg)} ${gap}"`) + Q(-sw * .24, 'hl', sw * .2, ` stroke-dasharray="${f1(seg)} ${gap}"`)
+   + `<path class="nd" d="${rings}" stroke-width="${f1(Math.max(2, sw * .28))}"/>${lv}</g>`;
  }
  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="${o.par || 'xMidYMax meet'}" aria-hidden="true" focusable="false">${out}</svg>`;
 }
