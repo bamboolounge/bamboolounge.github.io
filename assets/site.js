@@ -29,11 +29,11 @@ const SHOW_NIGHTS = 10;
 
 const T = {
  it: {
-  skip: 'Vai al contenuto', nNights: 'Serate', nDrinks: 'Drink', nPlace: 'Il locale', nFind: 'Dove', book: 'Prenota', menu: 'Menu',
+  skip: 'Vai al contenuto', nNights: 'Eventi', nDrinks: 'Drink', nPlace: 'Il locale', nFind: 'Dove', book: 'Prenota', menu: 'Menu',
   hSub: 'Drinks, food & vinyl', hAddr: 'Via Alfredo Testoni 5/A, Bologna', hDays: 'Mer–dom, dalle 19',
   ctaBook: 'Prenota un tavolo', ctaDrinks: 'Drink list', scroll: 'Scorri', next: 'Prossima serata', tonight: 'Stasera', tomorrow: 'Domani',
   man: 'Dove lounge e clubbing si incontrano.',
-  kNights: 'Calendario', tNights: 'Serate', nightsLead: 'Scegli la serata, blocca il tavolo o entra in lista dopo cena.',
+  kNights: 'Calendario', tNights: 'Eventi', nightsLead: 'Scegli la serata, blocca il tavolo o entra in lista dopo cena.',
   allDates: 'Tutte le date', prev: 'Serate precedenti', nextN: 'Serate successive', drag: 'Trascina',
   cBook: 'Prenota', cList: 'Lista', cListOnly: 'Entra in lista', soldout: 'Sold out', tablesOut: 'Tavoli finiti', onlyList: 'Solo lista', onlyTables: 'Solo tavoli', noEvent: 'Bamboo Lounge',
   kDrinks: 'Bar', tDrinks: 'Drink', drinksLead: 'Classici, signature e bottiglie.', openDrinks: 'Tutta la drink list',
@@ -55,11 +55,11 @@ const T = {
   title: 'Bamboo Lounge · Bologna', locale: 'it-IT'
  },
  en: {
-  skip: 'Skip to content', nNights: 'Nights', nDrinks: 'Drinks', nPlace: 'The place', nFind: 'Find us', book: 'Book', menu: 'Menu',
+  skip: 'Skip to content', nNights: 'Events', nDrinks: 'Drinks', nPlace: 'The place', nFind: 'Find us', book: 'Book', menu: 'Menu',
   hSub: 'Drinks, food & vinyl', hAddr: 'Via Alfredo Testoni 5/A, Bologna', hDays: 'Wed–Sun, from 7 pm',
   ctaBook: 'Book a table', ctaDrinks: 'Drink list', scroll: 'Scroll', next: 'Next night', tonight: 'Tonight', tomorrow: 'Tomorrow',
   man: 'Where lounge meets clubbing.',
-  kNights: 'Calendar', tNights: 'Nights', nightsLead: 'Pick your night, lock in a table or get on the after-dinner list.',
+  kNights: 'Calendar', tNights: 'Events', nightsLead: 'Pick your night, lock in a table or get on the after-dinner list.',
   allDates: 'All dates', prev: 'Earlier nights', nextN: 'Later nights', drag: 'Drag',
   cBook: 'Book', cList: 'List', cListOnly: 'Get on the list', soldout: 'Sold out', tablesOut: 'Tables gone', onlyList: 'List only', onlyTables: 'Tables only', noEvent: 'Bamboo Lounge',
   kDrinks: 'Bar', tDrinks: 'Drinks', drinksLead: 'Classics, signatures and bottles.', openDrinks: 'Full drink list',
