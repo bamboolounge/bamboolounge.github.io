@@ -6,7 +6,6 @@ Sito di Bamboo Lounge (GitHub Pages, dominio in `CNAME`). Le prenotazioni stanno
 |---|---|---|
 | `/` | `index.html` | Il sito: copertina WebGL, serate, drink, locale, prenota, dove |
 | `/drink` | `drink.html` | Drink list dei QR sui tavoli. **Non cambiare nome al file**: i QR stampati puntano qui |
-| `/gestionale/` | `gestionale/index.html` | Strumento interno dei soci: nessun link dal sito, `noindex`, si apre solo col link personale |
 | `/404.html` | `404.html` | Pagina per gli indirizzi che non esistono |
 
 ## Cosa si modifica più spesso
