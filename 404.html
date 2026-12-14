@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0E4552">
+<title>Bamboo Lounge · Pagina non trovata</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/fonts.css">
+<style>
+:root{color-scheme:dark;--bg:#0E4552;--ink:#F4EAD6;--mut:rgba(244,234,214,.72);--line:rgba(244,234,214,.38);--azz:#62B1F6}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:28px;padding:40px max(6vw,20px);background:var(--bg);color:var(--ink);font:400 17px/1.55 "Archivo","Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h1{margin:0;font-size:clamp(96px,26vw,300px);font-weight:900;font-stretch:125%;letter-spacing:-.06em;line-height:.8}
+h1 svg{display:inline-block;width:.28em;height:.28em;fill:var(--azz);vertical-align:.6em;margin-left:.04em}
+p{margin:0;max-width:34ch;font-size:clamp(19px,2.2vw,24px);color:var(--mut)}
+nav{display:flex;flex-wrap:wrap;gap:10px}
+a{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:999px;border:1.5px solid var(--line);color:var(--ink);font-weight:700;text-decoration:none}
+a:first-child{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+a:hover{border-color:var(--ink)}
+a:focus-visible{outline:2px solid var(--azz);outline-offset:3px}
+</style>
+</head>
+<body>
+<h1>404<svg viewBox="0 0 100 100" aria-hidden="true"><path id="p" d="M50 50C45.5 39 41 23 50 5C59 23 54.5 39 50 50Z"/><use href="#p" transform="rotate(45 50 50)"/><use href="#p" transform="rotate(90 50 50)"/><use href="#p" transform="rotate(135 50 50)"/><use href="#p" transform="rotate(180 50 50)"/><use href="#p" transform="rotate(225 50 50)"/><use href="#p" transform="rotate(270 50 50)"/><use href="#p" transform="rotate(315 50 50)"/></svg></h1>
+<p id="msg">Questa pagina non c'è. Forse cercavi una di queste:</p>
+<nav><a href="/" id="l1">Il sito</a><a href="/drink">Drink list</a><a href="/prenota/" id="l3">Prenota un tavolo</a></nav>
+<script>try{if((localStorage.getItem('bamboo-lang')||navigator.language||'it').toLowerCase().indexOf('it')!==0){document.documentElement.lang='en';document.getElementById('msg').textContent="This page doesn't exist. Maybe you were looking for:";document.getElementById('l1').textContent='Website';document.getElementById('l3').textContent='Book a table';document.title='Bamboo Lounge · Page not found'}}catch(e){}</script>
+</body>
+</html>

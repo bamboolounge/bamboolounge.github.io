@@ -1,16 +1,199 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Drink list · Bamboo</title>
-<meta name="robots" content="noindex">
-<link rel="canonical" href="/">
-<!-- Indirizzo fisso dei QR stampati sui tavoli (bamboobologna.it/drink): porta sempre alla drink list.
-     Se un giorno la drink list cambia posto, basta cambiare la destinazione qui sotto, i QR restano validi. -->
-<meta http-equiv="refresh" content="0;url=/">
-<script>location.replace('/' + location.search + location.hash);</script>
-<style>html,body{margin:0;min-height:100%;background:#0E4552}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bamboo Lounge · Drink list</title>
+<meta name="description" content="Drink list del Bamboo Lounge Bistrot, Via Alfredo Testoni 5/A, Bologna: long drink, sour, spritz, cocktail, bollicine, vini, birre e bottiglie.">
+<meta name="theme-color" content="#0E4552">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://bamboobologna.it/drink">
+<meta property="og:title" content="Bamboo Lounge · Drink list">
+<meta property="og:description" content="Cocktail, vini, birre e bottiglie. Via Alfredo Testoni 5/A, Bologna.">
+<meta property="og:image" content="https://bamboobologna.it/assets/img/og.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+<link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css">
+<style>
+/* Drink list di Bamboo (indirizzo fisso dei QR sui tavoli: bamboobologna.it/drink).
+   Stessi colori del cartoncino e del sito: petrolio pieno, inchiostro avorio, azzurro per asterisco, prezzi e categoria attiva.
+   I drink stanno in /assets/drinks.js: si cambiano lì e valgono anche per la home. */
+:root{color-scheme:dark;--bg:#0E4552;--deep:#0B3640;--ink:#F4EAD6;--mut:rgba(244,234,214,.72);--line:rgba(244,234,214,.16);--line2:rgba(244,234,214,.4);--azz:#62B1F6;--chip:rgba(244,234,214,.09);--f:"Archivo","Helvetica Neue",Helvetica,Arial,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;background:var(--bg);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{margin:0;color:var(--ink);background:var(--bg);font:400 16px/1.55 var(--f);font-stretch:100%;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .92 0 0 0 0 .84 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+svg{display:block}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--azz);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
-<body></body>
+<body>
+<svg class="defs" aria-hidden="true" focusable="false">
+ <symbol id="logo" viewBox="0 0 3900 1429"><g style="fill-rule:evenodd"><g transform="matrix(1,0,0,1,-5008.0375,-1982.054583)"><g transform="matrix(1,0,0,1,-0.333333,0)"><g transform="matrix(4.166667,0,0,4.166667,6864.04,1982.054583)"><path d="M0,227.197L47.491,227.197L47.491,0L-12.35,0L-43.765,115.094L-75.18,0L-132.595,0L-132.595,227.197L-85.104,227.197L-85.104,137.633L-67.819,200.957L-19.711,200.957L0,128.744L0,227.197Z"/></g></g><g transform="matrix(1,0,0,1,-0.333333,0)"><g transform="matrix(4.166667,0,0,4.166667,4708.333333,716.097917)"><path d="M160.152,390.454L119.5,390.454L119.5,354.361L160.152,354.361L160.152,390.454ZM119.5,443.382L160.152,443.382L160.152,480.496L119.5,480.496L119.5,443.382ZM191.395,303.83L72.009,303.83L72.009,531.027L191.395,531.027C200.788,531.027 208.404,523.412 208.404,514.018L208.404,437.564L208.402,437.564L208.402,424.332C208.402,420.934 206.26,418.044 203.255,416.918C206.26,415.791 208.402,412.901 208.402,409.503L208.402,397.292L208.404,397.292L208.404,320.838C208.404,311.445 200.788,303.83 191.395,303.83"/></g></g><g transform="matrix(1,0,0,1,-0.333333,0)"><g transform="matrix(4.166667,0,0,4.166667,4708.333333,716.097917)"><path d="M623.794,443.382L664.446,443.382L664.446,480.496L623.794,480.496L623.794,443.382ZM664.446,390.454L623.794,390.454L623.794,354.361L664.446,354.361L664.446,390.454ZM695.689,531.027C705.082,531.027 712.697,523.412 712.697,514.018L712.697,437.564L712.696,437.564L712.696,424.332C712.696,420.934 710.553,418.044 707.548,416.918C710.553,415.791 712.696,412.901 712.696,409.503L712.696,397.292L712.697,397.292L712.697,320.838C712.697,311.445 705.082,303.83 695.689,303.83L576.303,303.83L576.303,531.027L695.689,531.027Z"/></g></g><g transform="matrix(1,0,0,1,-0.333333,0)"><g transform="matrix(4.166667,0,0,4.166667,5977.132083,2389.8275)"><path d="M0,31.466L-19.882,31.466L-9.941,-6.887L0,31.466ZM-33.136,82.6L13.254,82.6L25.366,129.331L72.857,129.331L13.969,-97.865L-33.851,-97.865L-92.74,129.331L-45.249,129.331L-33.136,82.6Z"/></g></g><g transform="matrix(1,0,0,1,-0.333333,0)"><g transform="matrix(4.166667,0,0,4.166667,4708.333333,716.097917)"><path d="M770.301,354.36L811.903,354.36L811.903,480.496L770.301,480.496L770.301,354.36ZM752.747,531.027L831.737,531.027C847.536,531.027 860.344,518.219 860.344,502.42L860.344,332.437C860.344,316.638 847.536,303.83 831.737,303.83L752.747,303.83C736.947,303.83 724.14,316.638 724.14,332.437L724.14,502.42C724.14,518.219 736.947,531.027 752.747,531.027"/></g></g><g transform="matrix(1,0,0,1,-0.333333,0)"><g transform="matrix(4.166667,0,0,4.166667,4708.333333,716.097917)"><path d="M917.948,354.36L959.55,354.36L959.55,480.496L917.948,480.496L917.948,354.36ZM900.394,531.027L979.384,531.027C995.183,531.027 1007.991,518.219 1007.991,502.42L1007.991,332.437C1007.991,316.638 995.183,303.83 979.384,303.83L900.394,303.83C884.594,303.83 871.786,316.638 871.786,332.437L871.786,502.42C871.786,518.219 884.594,531.027 900.394,531.027"/></g></g><g transform="matrix(1,0,0,1,-0.333333,0)"><g transform="matrix(4.169781,0,0,4.089434,5105.71436,3410.204213)"><path d="M0,-111.68L-23.345,-111.68L-23.345,0L43.701,0L43.701,-23.344L0,-23.344L0,-111.68Z"/></g></g><g transform="matrix(1,0,0,1,-0.333333,0)"><g transform="matrix(4.169781,0,0,4.089434,6527.758384,3410.204213)"><path d="M0,-111.68L0,0L67.045,0L67.045,-23.344L23.344,-23.344L23.344,-44.168L58.487,-44.168L58.487,-67.512L23.344,-67.512L23.344,-88.335L67.045,-88.335L67.045,-111.68L0,-111.68Z"/></g></g><g transform="matrix(1,0,0,1,-0.333333,0)"><g transform="matrix(4.169781,0,0,4.089434,6104.33385,3217.932107)"><path d="M0,-17.646L-16.788,-64.663L-45.01,-64.663L-45.01,47.017L-21.666,47.017L-21.666,-12.944L-0.256,47.017L23.345,47.017L23.345,-64.663L0,-64.663L0,-17.646Z"/></g></g><g transform="matrix(1,0,0,1,-0.333333,0)"><g transform="matrix(4.169781,0,0,4.089434,4708.109524,2793.991514)"><path d="M187.82,125.846L167.37,125.846L167.37,63.843L187.82,63.843L187.82,125.846ZM197.57,39.004L158.741,39.004C150.975,39.004 144.68,45.3 144.68,53.066L144.68,136.622C144.68,144.389 150.975,150.684 158.741,150.684L197.57,150.684C205.336,150.684 211.632,144.389 211.632,136.622L211.632,53.066C211.632,45.3 205.336,39.004 197.57,39.004"/></g></g><g transform="matrix(1,0,0,1,-0.333333,0)"><g transform="matrix(4.169781,0,0,4.089434,5793.907449,3308.629213)"><path d="M0,-86.842L0,0L-20.45,0L-20.45,-86.842L-43.141,-86.842L-43.141,10.777C-43.141,18.543 -36.845,24.839 -29.079,24.839L9.75,24.839C17.516,24.839 23.812,18.543 23.812,10.777L23.812,-86.842L0,-86.842Z"/></g></g><g transform="matrix(1,0,0,1,-0.333333,0)"><g transform="matrix(4.169781,0,0,4.089434,6445.669166,3410.203804)"><path d="M0,-111.68L-38.828,-111.68C-46.594,-111.68 -52.89,-105.384 -52.89,-97.618L-52.89,-14.062C-52.89,-6.296 -46.594,0 -38.828,0L0,0C7.766,0 14.062,-6.296 14.062,-14.062L14.062,-57.801L-24.362,-57.801L-24.362,-34.456L-9.749,-34.456L-9.749,-24.838L-30.199,-24.838L-30.199,-86.841L-9.749,-86.841L-9.749,-64.776L14.062,-64.776L14.062,-97.618C14.062,-105.384 7.766,-111.68 0,-111.68"/></g></g><g transform="matrix(1,0,0,1,-0.333333,0)"><g transform="matrix(-4.169781,0,0,4.089434,9904.677668,2793.991514)"><rect x="610.048" y="39.004" width="26.149" height="111.68"/></g></g><g transform="matrix(1,0,0,1,-0.333333,0)"><g transform="matrix(-4.169781,0,0,4.089434,10962.346671,2793.991514)"><rect x="736.874" y="39.004" width="26.148" height="111.68"/></g></g><g transform="matrix(1,0,0,1,-0.333333,0)"><g transform="matrix(-4.169781,0,0,4.089434,12834.0444,2802.452554)"><rect x="961.552" y="39.004" width="25.664" height="109.611"/></g></g><g transform="matrix(1,0,0,1,-0.333333,0)"><g transform="matrix(4.169781,0,0,4.089434,4708.109524,2793.991514)"><path d="M580.765,81.585L560.23,81.585L560.23,63.843L580.765,63.843L580.765,81.585ZM560.23,107.602L580.765,107.602L580.765,125.846L560.23,125.846L560.23,107.602ZM593.843,39.004L536.241,39.004L536.241,150.684L593.843,150.684C600.081,150.684 605.138,145.763 605.138,139.692L605.138,104.742L605.137,104.742L605.137,100.21C605.137,97.53 603.28,95.295 600.759,94.593C603.28,93.891 605.137,91.656 605.137,88.976L605.137,84.946L605.138,84.946L605.138,49.996C605.138,43.925 600.081,39.004 593.843,39.004"/></g></g><g transform="matrix(1,0,0,1,-0.333333,0)"><g transform="matrix(4.169781,0,0,4.089434,4708.109524,2793.991514)"><path d="M912.568,125.846L891.553,125.846L891.553,63.843L912.568,63.843L912.568,125.846ZM922.587,39.004L882.686,39.004C874.706,39.004 868.236,45.3 868.236,53.066L868.236,136.622C868.236,144.388 874.706,150.684 882.686,150.684L922.587,150.684C930.568,150.684 937.037,144.388 937.037,136.622L937.037,53.066C937.037,45.3 930.568,39.004 922.587,39.004"/></g></g><g transform="matrix(1,0,0,1,-0.333333,0)"><g transform="matrix(4.169781,0,0,4.089434,7605.853474,3267.305072)"><path d="M0,-41.793L15.347,-41.793C16.412,-41.793 17.275,-42.647 17.275,-43.7L17.275,-73.838C17.275,-75.439 15.963,-76.737 14.344,-76.737L-43.979,-76.737C-49.098,-76.737 -53.248,-72.586 -53.248,-67.467L-53.248,-11.9C-53.248,-9.884 -51.596,-8.249 -49.558,-8.249L-37.736,-8.249C-37.586,-8.249 -37.443,-8.276 -37.298,-8.293L-3.365,-8.293C-2.574,-8.293 -1.927,-7.646 -1.927,-6.855L-1.927,8.271C-1.927,9.056 -2.564,9.693 -3.35,9.693L-34.046,9.693L-34.046,2.003C-34.046,1.004 -34.865,0.194 -35.875,0.194L-51.42,0.194C-52.43,0.194 -53.248,1.004 -53.248,2.003L-53.248,31.293C-53.248,33.309 -51.596,34.944 -49.558,34.944L8.005,34.944C13.125,34.944 17.275,30.793 17.275,25.674L17.275,-30.645C17.275,-32.246 15.963,-33.544 14.344,-33.544L-32.624,-33.544C-33.409,-33.544 -34.046,-34.18 -34.046,-34.966L-34.046,-50.048C-34.046,-50.842 -33.402,-51.486 -32.608,-51.486L-1.927,-51.486L-1.927,-43.7C-1.927,-42.647 -1.065,-41.793 0,-41.793"/></g></g><g transform="matrix(1,0,0,1,-0.333333,0)"><g transform="matrix(4.169781,0,0,4.089434,4708.109524,2793.991514)"><path d="M837.588,95.432L812.521,95.432L812.521,60.046L837.588,60.046L837.588,95.432ZM853.349,107.871L852.252,107.871L852.252,107.162C858.797,104.923 863.496,98.873 863.496,91.739L863.496,53.396C863.496,45.509 856.926,39.115 848.821,39.115L813.783,39.115L813.783,39.004L787.635,39.004L787.635,150.684L813.783,150.684L813.783,122.267L837.641,122.267L837.641,150.684L863.79,150.684L863.79,118.031C863.79,112.42 859.115,107.871 853.349,107.871"/></g></g><g transform="matrix(1,0,0,1,-0.333333,0)"><g transform="matrix(4.077229,0,0,3.448943,4783.240683,2521.558288)"><rect x="715.707" y="125.238" width="68.482" height="25.446"/></g></g><g transform="matrix(1,0,0,1,-0.333333,0)"><g transform="matrix(4.077229,0,0,3.448943,5710.97787,2522.971044)"><rect x="715.707" y="125.238" width="68.482" height="25.446"/></g></g></g></g></symbol>
+ <symbol id="ast" viewBox="0 0 100 100"><path id="petal" d="M50 50C45.5 39 41 23 50 5C59 23 54.5 39 50 50Z"/><use href="#petal" transform="rotate(45 50 50)"/><use href="#petal" transform="rotate(90 50 50)"/><use href="#petal" transform="rotate(135 50 50)"/><use href="#petal" transform="rotate(180 50 50)"/><use href="#petal" transform="rotate(225 50 50)"/><use href="#petal" transform="rotate(270 50 50)"/><use href="#petal" transform="rotate(315 50 50)"/></symbol>
+</svg>
+
+<style>
+.hero{position:relative;z-index:1;overflow:hidden;padding:calc(18px + env(safe-area-inset-top,0px)) max(5vw,18px) clamp(26px,4vw,44px)}
+.hero-in{position:relative;z-index:1;max-width:900px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:clamp(26px,5vw,48px)}
+.home{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:14px;font-weight:600;color:var(--mut);text-decoration:none}
+.home svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.home:hover{color:var(--ink)}
+.logo{color:var(--ink);line-height:0;max-width:640px}
+.logo svg{width:100%;height:auto;fill:currentColor}
+.dl{display:flex;align-items:center;gap:.22em;margin:16px 0 0;font-size:clamp(34px,7vw,64px);font-weight:800;font-stretch:125%;letter-spacing:-.035em;line-height:1}
+.dl svg{width:.62em;height:.62em;fill:var(--azz);animation:spin 16s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.addr{margin:12px 0 0;font-size:14px;color:var(--mut)}
+.bam{position:absolute;right:-6vw;bottom:0;top:0;width:min(46vw,380px);color:#2C6470;pointer-events:none;z-index:0}
+.bam svg{width:100%;height:100%}
+.bam .cn{fill:none;stroke:currentColor}.bam .br{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}.bam .lf{fill:currentColor}.bam .mr{fill:none;stroke:var(--deep);stroke-width:1.4;stroke-linecap:round}
+.bam .st{transform-box:view-box;animation:sway 7s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-1deg)}to{transform:rotate(1.2deg)}}
+</style>
+<header class="hero">
+ <div class="bam" id="bam" aria-hidden="true"></div>
+ <div class="hero-in">
+  <div class="top">
+   <a class="home" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span id="t-home">Sito di Bamboo</span></a>
+   <div class="lang" role="group" aria-label="Lingua / Language"><button id="b-it" aria-pressed="true">IT</button><button id="b-en" aria-pressed="false">EN</button></div>
+  </div>
+  <h1 class="logo"><span class="sr">Bamboo Lounge Bistrot</span><svg viewBox="0 0 3900 1429" aria-hidden="true"><use href="#logo"/></svg></h1>
+  <p class="dl"><span>Drink list</span><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#ast"/></svg></p>
+  <p class="addr">Via Alfredo Testoni 5/A · Bologna</p>
+ </div>
+</header>
+
+<style>
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.bar{position:sticky;top:0;z-index:5;background:rgba(11,54,64,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-block:1px solid var(--line);padding:8px max(5vw,18px)}
+.cats{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;max-width:900px;margin:0 auto}
+.cats::-webkit-scrollbar{display:none}
+.cats a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:10px 15px;border-radius:999px;background:var(--chip);color:var(--ink);font-size:15px;font-weight:600;text-decoration:none;transition:background .2s,color .2s}
+.cats a.on{background:var(--azz);color:var(--deep)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;flex:none}
+.lang button{min-width:44px;min-height:44px;border:0;background:none;color:var(--mut);font-size:14px;font-weight:700}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+</style>
+<nav class="bar" aria-label="Categorie"><div class="cats" id="cats"></div></nav>
+
+<style>
+main{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:clamp(18px,3vw,34px) max(5vw,18px) 24px}
+.note{margin:0;font-size:13px;color:var(--mut)}
+section{padding-top:34px}
+.ch{display:flex;align-items:center;gap:14px;padding-bottom:14px;border-bottom:1px solid var(--line2)}
+.ch .gi{width:40px;height:40px;flex:none;fill:none;stroke:var(--azz);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ch .gi .fill{fill:var(--azz);stroke:none;opacity:.85}
+h2{flex:1;margin:0;font-size:clamp(28px,5.4vw,42px);font-weight:800;font-stretch:125%;letter-spacing:-.035em;line-height:1}
+.cnt{font-size:13px;color:var(--mut);white-space:nowrap}
+.cnote{margin:8px 0 0;font-size:15px;color:var(--mut)}
+ul{list-style:none;margin:0;padding:0}
+li{padding:15px 0;border-bottom:1px solid var(--line)}
+.row,.row2{display:flex;gap:12px;align-items:baseline}
+.n{flex:1;font-size:17px;font-weight:700;font-stretch:104%;letter-spacing:.04em;text-transform:uppercase}
+.p,.pc{white-space:nowrap;font-weight:700;color:var(--azz);font-variant-numeric:tabular-nums}
+.pc{font-size:15px;margin-top:3px}
+.p small,.pc small{font-size:12px;font-weight:600;color:var(--mut);letter-spacing:.02em}
+.row2 .d{flex:1}
+.d{margin:3px 0 0;font-size:15px;color:var(--mut)}
+.m{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:6px;font-size:13px;color:var(--mut)}
+.na{color:var(--azz);font-weight:700}
+.empty{padding:16px 0;font-size:15px;color:var(--mut)}
+</style>
+<main>
+ <p class="note" id="sample" hidden></p>
+ <div id="menu"></div>
+</main>
+
+<style>
+.foot{position:relative;z-index:1;margin-top:36px;background:var(--deep);border-top:1px solid var(--line)}
+.fi{max-width:900px;margin:0 auto;padding:30px max(5vw,18px) calc(36px + env(safe-area-inset-bottom,0px))}
+details{border:1px solid var(--line);border-radius:12px;padding:0 16px}
+summary{min-height:50px;display:flex;align-items:center;cursor:pointer;font-weight:700}
+ol{columns:2 14em;margin:0 0 14px;padding-left:22px;font-size:15px}
+.fi p{margin:14px 0 0;font-size:15px;color:var(--mut)}
+.fi .warn{color:var(--ink)}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line2);font-size:15px;font-weight:700;text-decoration:none}
+.links a:first-child{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.links a:hover{border-color:var(--ink)}
+</style>
+<footer class="foot"><div class="fi">
+ <details><summary id="t-all">Legenda allergeni (Reg. UE 1169/2011)</summary><ol id="alg"></ol></details>
+ <p id="t-info">Per allergie o intolleranze chiedi al personale prima di ordinare.</p>
+ <p class="warn" id="t-resp">Bevi responsabilmente. Non serviamo alcolici ai minori di 18 anni.</p>
+ <div class="links"><a href="/prenota/" id="t-book">Prenota un tavolo</a><a href="/" id="t-site">Il sito</a><a href="https://www.instagram.com/bamboo.bologna/" target="_blank" rel="noopener">Instagram</a></div>
+ <p>Bamboo Lounge Bistrot · Via Alfredo Testoni 5/A, 40123 Bologna<br>BESTIA S.r.l. · P.IVA 03804601205</p>
+</div></footer>
+
+<script src="/assets/drinks.js"></script>
+<script src="/assets/art.js"></script>
+<script>
+{
+const D = window.BAMBOO_DRINKS || {menu: [], allergens: {it: [], en: []}};
+const ART = window.BambooArt || {bamboo: () => '', GLASS: {}};
+const SAMPLE = false;
+const T = {
+ it:{na:'Analcolico',alg:'Allergeni',none:'Nessun drink in questa sezione.',all:'Legenda allergeni (Reg. UE 1169/2011)',info:'Per allergie o intolleranze chiedi al personale prima di ordinare.',resp:'Bevi responsabilmente. Non serviamo alcolici ai minori di 18 anni.',pb:'bottiglia',pc:'calice',sample:'Lista di esempio: drink, prezzi e allergeni sono segnaposto da sostituire.',home:'Sito di Bamboo',book:'Prenota un tavolo',site:'Il sito',cnt:n=>n===1?'1 drink':n+' drink',locale:'it-IT'},
+ en:{na:'Alcohol-free',alg:'Allergens',none:'No drinks in this section.',all:'Allergen key (EU Reg. 1169/2011)',info:'If you have allergies or intolerances, please ask our staff before ordering.',resp:'Please drink responsibly. No alcohol served to anyone under 18.',pb:'bottle',pc:'glass',sample:'Sample list: drinks, prices and allergens are placeholders.',home:'Bamboo website',book:'Book a table',site:'Website',cnt:n=>n===1?'1 drink':n+' drinks',locale:'en-GB'}
+};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+let lang = 'it';
+try { lang = localStorage.getItem('bamboo-lang') || ((navigator.language||'it').toLowerCase().startsWith('it') ? 'it' : 'en'); } catch(e) {}
+if (!T[lang]) lang = 'it';
+$('bam').innerHTML = ART.bamboo(47, 3);
+const price = (p, l) => new Intl.NumberFormat(T[l].locale, {style:'currency', currency:'EUR', minimumFractionDigits: p % 1 ? 2 : 0}).format(p);
+let io;
+function watch(){
+ if (io) io.disconnect();
+ io = new IntersectionObserver(es => {
+  for (const e of es) if (e.isIntersecting) {
+   for (const a of document.querySelectorAll('.cats a')) {
+    const on = a.dataset.id === e.target.id;
+    a.classList.toggle('on', on);
+    if (on) { const c = $('cats'); c.scrollTo({left: a.offsetLeft - c.offsetLeft - 8, behavior:'smooth'}); }
+   }
+  }
+ }, {rootMargin:'-80px 0px -70% 0px'});
+ for (const s of document.querySelectorAll('#menu section')) io.observe(s);
+}
+function render(){
+ const t = T[lang];
+ document.documentElement.lang = lang;
+ $('b-it').setAttribute('aria-pressed', lang === 'it');
+ $('b-en').setAttribute('aria-pressed', lang === 'en');
+ ['all','info','resp','home','book','site'].forEach(k => { $('t-' + k).textContent = t[k]; });
+ $('sample').textContent = SAMPLE ? t.sample : '';
+ $('sample').hidden = !SAMPLE;
+ $('cats').innerHTML = D.menu.map(c => `<a href="#${c.id}" data-id="${c.id}">${esc(c[lang])}</a>`).join('');
+ $('menu').innerHTML = D.menu.map(c => {
+  const pr = (v, cls, lbl) => `<span class="${cls}">${c.lab ? `<small>${lbl}</small> ` : ''}${price(v, lang)}</span>`;
+  const lis = c.items.map(i => {
+   const [n, d] = i[lang];
+   const al = i.a.length ? `<span>${t.alg}: ${i.a.join(', ')}</span>` : '';
+   const na = i.na ? `<span class="na">${t.na}</span>` : '';
+   const main = i.p != null ? pr(i.p, 'p', t.pb) : pr(i.pc, 'p', t.pc), glass = i.p != null && i.pc != null ? pr(i.pc, 'pc', t.pc) : '';
+   return `<li><div class="row"><span class="n">${esc(n)}</span>${main}</div><div class="row2"><p class="d">${esc(d)}</p>${glass}</div>${(al||na) ? `<div class="m">${na}${al}</div>` : ''}</li>`;
+  }).join('');
+  const note = c.note ? `<p class="cnote">${esc(c.note[lang])}</p>` : '';
+  return `<section id="${c.id}"><div class="ch">${ART.GLASS[c.glass] || ''}<h2>${esc(c[lang])}</h2><span class="cnt">${esc(t.cnt(c.items.length))}</span></div>${note}<ul>${lis || `<li class="empty">${t.none}</li>`}</ul></section>`;
+ }).join('');
+ $('alg').innerHTML = (D.allergens[lang] || []).map(a => `<li>${esc(a)}</li>`).join('');
+ watch();
+}
+function setLang(l){ lang = l; try { localStorage.setItem('bamboo-lang', l); } catch(e) {} render(); }
+$('b-it').addEventListener('click', () => setLang('it'));
+$('b-en').addEventListener('click', () => setLang('en'));
+render();
+try { if (location.hash) { const el = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el) el.scrollIntoView(); } } catch(e) {}
+}
+</script>
+</body>
 </html>
