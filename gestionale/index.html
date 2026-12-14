@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#0B3640">
+<meta name="theme-color" content="#2C0D0E">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Bamboo">
@@ -20,8 +20,8 @@
  * una sola famiglia (Archivo) usata a larghezze diverse, numeri enormi espansi, righe sottili al posto delle card.
  * L'unico gesto forte è la "linea di marea" di stasera: quanto è piena la serata, tavoli e lista.
  */
-:root{--night:#0B3640;--petrol:#0E4552;--petrol2:#155868;--ivory:#F4EAD6;--paper:#F7F1E6;--card:#FFFCF7;--ink:#0E4552;--mut:#5B6E6B;
- --line:rgba(14,69,82,.13);--line2:rgba(14,69,82,.32);--soft:rgba(14,69,82,.05);--sky:#62B1F6;--amber:#C98A1B;--red:#B3261E;--green:#1F6B45;
+:root{--night:#2C0D0E;--petrol:#551417;--petrol2:#7A2228;--ivory:#F4EAD6;--paper:#F3EBDD;--card:#FFFCF7;--ink:#551417;--mut:#6E5650;
+ --line:rgba(85,20,23,.13);--line2:rgba(85,20,23,.32);--soft:rgba(85,20,23,.05);--sky:#E8B46C;--amber:#C98A1B;--red:#B3261E;--green:#1F6B45;
  --f:"Archivo","Helvetica Neue",Helvetica,Arial,sans-serif;--r:14px}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
@@ -374,7 +374,7 @@ body.locked{display:block}
 .links .bt .pill{min-height:42px;padding:0 18px;font-size:14px}
 
 /* ---------- pannello laterale / dal basso ---------- */
-.sheet{position:fixed;inset:0;z-index:50;background:rgba(6,28,34,.5);display:flex;align-items:flex-end;justify-content:center;overscroll-behavior:contain}
+.sheet{position:fixed;inset:0;z-index:50;background:rgba(23,7,7,.5);display:flex;align-items:flex-end;justify-content:center;overscroll-behavior:contain}
 .sheet>div{width:100%;max-width:600px;background:var(--paper);border-radius:22px 22px 0 0;padding:18px 18px calc(26px + env(safe-area-inset-bottom,0px));max-height:92vh;max-height:92dvh;overflow:auto;overscroll-behavior:contain}
 @media (min-width:1024px){.sheet{justify-content:flex-end;align-items:stretch}.sheet>div{max-width:520px;height:100%;max-height:none;border-radius:0;padding:30px 30px 40px}}
 .shead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
@@ -406,7 +406,7 @@ h3.sec2{margin:22px 0 0;font-size:17px;font-weight:800;font-stretch:112%}
 .toast.bad{background:var(--red)}
 .sheet:not([hidden])~.toast{bottom:auto;top:calc(14px + env(safe-area-inset-top,0px))}
 @media (min-width:1024px){.toast{bottom:28px}}
-.skel{color:transparent!important;background:linear-gradient(90deg,var(--soft),rgba(14,69,82,.1),var(--soft));background-size:200% 100%;animation:sk 1.2s ease-in-out infinite;border-radius:8px}
+.skel{color:transparent!important;background:linear-gradient(90deg,var(--soft),rgba(85,20,23,.1),var(--soft));background-size:200% 100%;animation:sk 1.2s ease-in-out infinite;border-radius:8px}
 .hero .skel{background:linear-gradient(90deg,rgba(244,234,214,.06),rgba(244,234,214,.14),rgba(244,234,214,.06));background-size:200% 100%}
 @keyframes sk{from{background-position:100% 0}to{background-position:-100% 0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
