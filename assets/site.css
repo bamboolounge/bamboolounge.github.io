@@ -138,7 +138,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 .slider.drag .card{pointer-events:none}
 .slider::after{content:"";flex:0 0 1px}
 .card{position:relative;flex:none;width:clamp(264px,23vw,330px);min-height:410px;scroll-snap-align:start;display:flex;flex-direction:column;padding:22px 22px 20px;border-radius:22px;background:var(--ivory);color:var(--petrol);transition:transform .6s var(--ease),opacity .6s var(--ease)}
-.card:hover,.js .slider.in .card:not(.skel):hover{transform:translateY(-6px);transition-delay:0s}
+@media (hover:hover) and (pointer:fine){.card:hover,.js .slider.in .card:not(.skel):hover{transform:translateY(-6px);transition-delay:0s}}
 .card.skel{background:rgba(244,234,214,.09);overflow:hidden}
 .card.skel::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(244,234,214,.1) 50%,transparent 70%);background-size:220% 100%;animation:sk 1.4s linear infinite}
 @keyframes sk{from{background-position:120% 0}to{background-position:-120% 0}}
@@ -182,7 +182,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 
 /* ---------- nastro ---------- */
 .marq{position:relative;z-index:2;overflow:hidden;background:var(--flag);color:var(--petrol);padding:18px 0}
-.marq-in{display:flex;align-items:center;gap:30px;width:max-content;font-size:clamp(24px,3.2vw,44px);font-weight:800;font-stretch:125%;letter-spacing:-.025em;white-space:nowrap;animation:marq 42s linear infinite}
+.marq-in{display:flex;align-items:center;gap:30px;width:max-content;will-change:transform;font-size:clamp(24px,3.2vw,44px);font-weight:800;font-stretch:125%;letter-spacing:-.025em;white-space:nowrap;animation:marq 42s linear infinite}
 .marq-in svg{width:.7em;height:.7em;fill:currentColor;flex:none}
 @keyframes marq{to{transform:translateX(-50%)}}
 
@@ -259,7 +259,7 @@ li.open .st-body{grid-template-rows:1fr}
 .dove{background:var(--petrol)}
 .addr-big{margin:clamp(36px,5vw,64px) 0 0;font-style:normal}
 .addr-big a{display:inline-block;text-decoration:none;font-size:clamp(42px,7.2vw,112px);font-weight:800;font-stretch:118%;letter-spacing:-.045em;line-height:.94;text-wrap:balance}
-.addr-big a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:10px}
+@media (hover:hover) and (pointer:fine){.addr-big a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:10px}}
 .addr-big span{display:block;margin-top:.3em;font-size:.36em;letter-spacing:-.015em;color:var(--mut)}
 .dove-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 40px;margin-top:clamp(48px,6vw,80px)}
 .dove-grid>div{border-top:1px solid var(--line2);padding-top:24px}
@@ -343,3 +343,40 @@ li.open .st-body{grid-template-rows:1fr}
  .reel-frame{width:100%;height:100vh;height:100svh;aspect-ratio:auto;border-radius:0;box-shadow:none}
  .reel-snd{bottom:calc(26px + env(safe-area-inset-bottom,0px))}
 }
+
+/* ---------- rifiniture di movimento (dic 2026) ---------- */
+:root{--out:cubic-bezier(.23,1,.32,1);--inout:cubic-bezier(.77,0,.175,1);--drawer:cubic-bezier(.32,.72,0,1)}
+/* risposta al tocco: tutto ciò che si preme si abbassa appena */
+.pill{transition:background .25s,color .25s,border-color .25s,transform .16s var(--out)}
+.round{transition:border-color .2s,background .2s,transform .16s var(--out)}
+.c-go,.drawer-x,.lang button,.burger{transition:transform .16s var(--out),background .2s,color .2s}
+.pill:active,.round:active:not(:disabled),.c-go:active,.drawer-x:active,.lang button:active,.burger:active{transform:scale(.97)}
+.reel-snd{transition:transform .16s var(--out),background .2s}
+.reel-snd:active{transform:translateX(-50%) scale(.97)}
+.st-row{transition:transform .16s var(--out)}
+.st-row:active{transform:scale(.99)}
+/* il logo in copertina sale da sotto una linea, come quello del piede */
+.js:not(.rm) .hero-in>.hero-logo{opacity:1;transform:none}
+.js:not(.rm) .hero-logo svg{clip-path:inset(0 0 100% 0);transform:translateY(18%);transition:clip-path 1.5s var(--inout),transform 1.6s var(--out)}
+.js .hero-in.on .hero-logo svg,.ready .hero-logo svg{clip-path:inset(-2% -2% -2% -2%);transform:none}
+/* foto di inside: una tenda del colore della fascia si ritira verso l'alto */
+.ph-a{position:relative}
+.js:not(.rm) .ph[data-r]:not(.in){opacity:1;transform:none}
+.js:not(.rm) .ph::after{content:"";position:absolute;inset:0;z-index:2;background:var(--art);transform-origin:50% 0;transition:transform 1.25s var(--inout)}
+.js:not(.rm) .ph.in::after,.ready .ph::after{transform:scaleY(0)}
+.js:not(.rm) .ph-b::after{transition-delay:.18s}
+/* nastro: lo muove lo scorrimento (site.js), qui resta il ripiego */
+.js:not(.rm) .marq-in.live{animation:none}
+/* cassetto: entra con calma, esce svelto */
+.drawer-panel{transition:transform .34s var(--drawer)}
+.drawer.on .drawer-panel{transition-duration:.6s}
+.drawer-bg{transition:opacity .3s}
+.drawer.on .drawer-bg{transition-duration:.45s}
+
+/* inside: il tavolino largo dietro, il drink in verticale davanti a destra.
+   la foto del tavolino è già ritagliata con tavolo e sedie sul lato sinistro, che il drink non copre */
+.ph-a{width:86%;aspect-ratio:16/10}
+.ph-a img{object-position:0 100%;transform-origin:0 100%}
+.ph-b{width:38%;aspect-ratio:4/5}
+.duo{padding-bottom:24%}
+@media (max-width:860px){.duo{padding-bottom:30%}.ph-a{width:92%}.ph-b{width:44%}}

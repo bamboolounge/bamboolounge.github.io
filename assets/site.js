@@ -39,9 +39,9 @@ const T = {
   kDrinks: 'Bar', tDrinks: 'Drink', drinksLead: 'Classici, signature e bottiglie.', openDrinks: 'Tutta la drink list',
   from: 'da', nItems: n => n === 1 ? '1 drink' : n + ' drink', bottle: 'bottiglia', glass: 'calice',
   kPlace: '', tPlace: "Inside", placeLead: "Bologna's loudest living room.",
-  placeP: 'Bamboo, amber light and vinyl on the decks. Come for the aperitivo, stay for the set. Wednesday to Sunday, Via Testoni 5/A.',
+  placeP: 'Bamboo, amber light and vinyl on the decks. Come for the aperitivo, stay for the set. Wednesday to Sunday, in the heart of Bologna.',
   f1: 'serate a settimana, da mercoledì a domenica', f2: 'si aprono i tavoli, ultimo arrivo a mezzanotte', f3: "il tavolo è tuo per un'ora e mezza",
-  altSofa: 'Il divano in velluto rosso sotto la parete illuminata', altCorner: 'Un tavolino tra le piante, con la lampada accesa', reelLbl: 'Una serata a Bamboo', sndOn: 'alza il volume', sndOff: 'togli l\'audio',
+  altTable: 'Un tavolino tra le piante, con la lampada accesa', altCorner: 'Un cocktail appena servito sul bancone', reelLbl: 'Una serata a Bamboo', sndOn: 'alza il volume', sndOff: 'togli l\'audio',
   kHow: 'Tavoli e lista', tHow: 'Prenota',
   s1t: 'Scegli la serata', s1p: 'Tavoli dalle 19, ultimo arrivo a mezzanotte.',
   s2t: 'Quanti siete, a che ora', s2p: "Il tavolo è tuo per un'ora e mezza.",
@@ -65,9 +65,9 @@ const T = {
   kDrinks: 'Bar', tDrinks: 'Drinks', drinksLead: 'Classics, signatures and bottles.', openDrinks: 'Full drink list',
   from: 'from', nItems: n => n === 1 ? '1 drink' : n + ' drinks', bottle: 'bottle', glass: 'glass',
   kPlace: '', tPlace: 'Inside', placeLead: "Bologna's loudest living room.",
-  placeP: 'Bamboo, amber light and vinyl on the decks. Come for the aperitivo, stay for the set. Wednesday to Sunday, Via Testoni 5/A.',
+  placeP: 'Bamboo, amber light and vinyl on the decks. Come for the aperitivo, stay for the set. Wednesday to Sunday, in the heart of Bologna.',
   f1: 'nights a week, Wednesday to Sunday', f2: 'tables open, last arrival at midnight', f3: 'your table for an hour and a half',
-  altSofa: 'The red velvet sofa under the lit wall', altCorner: 'A small table among the plants, lamp on', reelLbl: 'A night at Bamboo', sndOn: 'turn it up', sndOff: 'mute',
+  altTable: 'A small table among the plants, lamp on', altCorner: 'A fresh cocktail on the bar', reelLbl: 'A night at Bamboo', sndOn: 'turn it up', sndOff: 'mute',
   kHow: 'Tables and list', tHow: 'Book',
   s1t: 'Pick your night', s1p: 'Tables from 7 pm, last arrival at midnight.',
   s2t: 'How many, what time', s2p: 'The table is yours for an hour and a half.',
@@ -111,6 +111,27 @@ function renderMarq(){
  const ast = '<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#ast"/></svg>';
  const run = T[lang].marq.map(x => `<span>${esc(x)}</span>${ast}`).join('');
  $('#marq').innerHTML = run + run + run + run;
+ marqRun = 0;
+}
+/* nastro: scorre piano da solo, accelera quando scorri la pagina e cambia verso con te */
+const marqEl = $('#marq');
+let marqX = 0, marqRun = 0, marqDir = -1, marqBoost = 0, marqOn = false, marqLastY = window.scrollY, marqLastT = 0;
+if (!reduce && 'IntersectionObserver' in window) {
+ marqEl.classList.add('live');
+ new IntersectionObserver(([en]) => { marqOn = en.isIntersecting; }, {rootMargin: '100px 0px'}).observe(marqEl);
+}
+function marqTick(t){
+ const dt = Math.min(50, t - (marqLastT || t)); marqLastT = t;
+ const y = window.scrollY, dy = y - marqLastY; marqLastY = y;
+ if (!marqOn || !marqEl.classList.contains('live')) return;
+ if (dy) marqDir = dy > 0 ? -1 : 1;
+ marqBoost += (Math.min(Math.abs(dy), 60) * .22 - marqBoost) * .08;
+ if (!marqRun) marqRun = marqEl.scrollWidth / 4;
+ if (!marqRun) return;
+ marqX += marqDir * (.05 + marqBoost * .05) * dt;
+ if (marqX <= -marqRun) marqX += marqRun;
+ if (marqX > 0) marqX -= marqRun;
+ marqEl.style.transform = `translate3d(${marqX.toFixed(1)}px,0,0)`;
 }
 function applyLang(){
  const t = T[lang];
@@ -314,10 +335,11 @@ function loop(t){
  if (!reduce && !stageOff && t - lastSway > 33) { lastSway = t; swayT = t / 1000; forestTick(lastP, mouseX); }
  if (Math.abs(mouseT - mouseX) > .002) { mouseX += (mouseT - mouseX) * .06; lastY = -1; }
  scrollTick();
+ marqTick(t);
  requestAnimationFrame(loop);
 }
 let mouseX = 0, mouseT = 0;
-addEventListener('resize', () => { buildForest(); measure(); sliderState(); }, {passive: true});
+addEventListener('resize', () => { buildForest(); measure(); sliderState(); marqRun = 0; }, {passive: true});
 if (fine && !reduce) addEventListener('pointermove', e => { mouseT = e.clientX / innerWidth * 2 - 1; }, {passive: true});
 
 /* ancore: scorrimento morbido con la testata davanti */
@@ -402,7 +424,7 @@ function openDrawer(href){
 function closeDrawer(){
  if (drawer.hidden) return;
  drawer.classList.remove('on');
- closeT = setTimeout(() => { drawer.hidden = true; }, 650);
+ closeT = setTimeout(() => { drawer.hidden = true; }, 400);
  if (lenis) lenis.start();
  $('#main').inert = false; top.inert = false;
  if (lastFocus) lastFocus.focus({preventScroll: true});
