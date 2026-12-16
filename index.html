@@ -25,7 +25,7 @@
 <link rel="apple-touch-icon" href="/assets/img/icon-180.png?v=796f4ce3">
 <link rel="preconnect" href="https://script.google.com">
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2?v=258a93fe" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=9bd09cab">
+<link rel="stylesheet" href="/assets/site.css?v=82f962cb">
 <script>(function(d){d.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('rm');setTimeout(function(){if(!window.__bamboo)d.classList.add('ready')},3500)})(document.documentElement)</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BarOrPub","name":"Bamboo Lounge Bistrot","alternateName":"Bamboo Lounge","url":"https://bamboobologna.it/","image":"https://bamboobologna.it/assets/img/og.jpg?v=f5a714a5","telephone":"+39 371 660 9596","email":"bambooprenotazioni@gmail.com","address":{"@type":"PostalAddress","streetAddress":"Via Alfredo Testoni 5/A","postalCode":"40123","addressLocality":"Bologna","addressRegion":"BO","addressCountry":"IT"},"acceptsReservations":"https://bamboobologna.it/prenota/","hasMenu":"https://bamboobologna.it/drink","sameAs":["https://www.instagram.com/bamboo.bologna/"]}
@@ -45,13 +45,13 @@
  <nav class="nav" aria-label="Sezioni">
   <a href="#serate" data-t="nNights">Eventi</a>
   <a href="#drink" data-t="nDrinks">Drink</a>
-  <a href="#locale" data-t="nPlace">Inside</a>
-  <a href="#dove" data-t="nFind">Dove</a>
+  <a href="#locale" data-t="nPlace">Il locale</a>
+  <a href="#dove" data-t="nFind">Contatti</a>
  </nav>
  <div class="tools">
   <div class="soc"><a href="https://www.instagram.com/bamboo.bologna/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#ig"/></svg></a><a href="https://wa.me/393716609596" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg></a></div>
   <div class="lang" role="group" aria-label="Lingua / Language"><button type="button" data-lang="it" aria-pressed="true">IT</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
-  <a class="pill ivory book" href="/prenota/" data-book><span data-t="book">Prenota</span></a>
+  <a class="pill ivory book" href="/prenota/" data-book><span data-t="book">Prenota</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
   <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu"><span></span><span></span><b class="sr" data-t="menu">Menu</b></button>
  </div>
 </header>
@@ -60,9 +60,9 @@
  <nav aria-label="Menu">
   <a href="#serate" data-t="nNights">Eventi</a>
   <a href="#drink" data-t="nDrinks">Drink</a>
-  <a href="#locale" data-t="nPlace">Inside</a>
+  <a href="#locale" data-t="nPlace">Il locale</a>
   <a href="#prenota" data-t="book">Prenota</a>
-  <a href="#dove" data-t="nFind">Dove</a>
+  <a href="#dove" data-t="nFind">Contatti</a>
  </nav>
  <div class="menu-foot">
   <div class="lang" role="group" aria-label="Lingua / Language"><button type="button" data-lang="it" aria-pressed="true">IT</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
@@ -71,31 +71,65 @@
  </div>
 </div>
 
-<div id="forest" aria-hidden="true"><picture><source media="(max-width: 600px)" srcset="/assets/img/bar-small.webp"><img width="1451" height="940" id="bar" src="/assets/img/bar.webp?v=7ad49136" alt="" decoding="async" fetchpriority="high"></picture><div class="dim" id="dim"></div></div>
-
 <main id="main">
 <section id="promoNight" hidden aria-labelledby="promoTitle"></section>
-<section class="hero" id="hero">
- <a class="next" id="next" href="/prenota/" data-book hidden><span data-t="next">Prossima serata</span> <b id="nextTxt"></b> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="display:inline-block;vertical-align:-2px" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
- <div class="hero-in" id="heroIn">
-  <h1 class="hero-logo"><span class="sr">Bamboo Lounge Bistrot, Bologna</span><svg viewBox="0 0 3900 1429" aria-hidden="true"><use href="#logo"/></svg></h1>
-  <p class="hero-sub" data-t="hSub">drinks, food &amp; vinyl</p>
-  <p class="hero-meta"><a href="#dove" data-t="hAddr">Via Alfredo Testoni 5/A, Bologna</a><span data-t="hDays">Mer–dom, dalle 19</span></p>
+<section class="hero grain" id="hero">
+ <div class="deck">
+  <div class="hero-in" id="heroIn">
+   <p class="eyebrow"><svg class="shine" viewBox="0 0 100 100" aria-hidden="true" fill="currentColor"><path d="M50 0C54 37 63 45 100 50 63 54 54 63 50 100 46 63 37 54 0 50 37 46 46 37 50 0Z"/></svg> Cocktail bar <i></i> Bologna</p>
+   <h1 class="headline"><span class="sr">Bamboo Lounge Bistrot, Bologna. </span><span class="cut">Drinks,</span> <span class="cut">food <span class="amp">&amp;</span></span> <em><span class="amp-m">&amp; </span>vinyl.<svg class="swash" viewBox="0 0 300 36" aria-hidden="true"><path fill="currentColor" d="M3 27C63 10 208-4 285 6q14 2 12 7c-91-6-213 5-292 21q-5 0-2-7zm54 7C119 17 241 10 271 18Q174 18 57 34Z"/></svg><svg class="shine" viewBox="0 0 100 100" aria-hidden="true" fill="currentColor"><path d="M50 0C54 37 63 45 100 50 63 54 54 63 50 100 46 63 37 54 0 50 37 46 46 37 50 0Z"/></svg><svg class="shine" viewBox="0 0 100 100" aria-hidden="true" fill="currentColor"><path d="M50 0C54 37 63 45 100 50 63 54 54 63 50 100 46 63 37 54 0 50 37 46 46 37 50 0Z"/></svg></em></h1>
+   <p class="hero-meta"><a href="#dove"><svg class="pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><span data-t="hAddr">Via Testoni 5/A</span></a><span data-t="hDays">Mer–dom, dalle 19</span></p>
+  </div>
+  <div class="turntable" id="turntable">
+   <div class="lp" aria-hidden="true">
+    <div class="disc"><div class="label"><svg viewBox="0 0 3900 1429" fill="currentColor" aria-hidden="true"><use href="#logo"/></svg><i></i><span>33 RPM</span></div></div>
+    <div class="sleeve">
+     <picture><source media="(max-width: 1800px)" srcset="/assets/img/bar-small.webp"><img width="1451" height="940" id="bar" src="/assets/img/bar.webp?v=7ad49136" alt="" fetchpriority="high"></picture>
+     <div class="edition"><span>BB — 01</span><span>STEREO</span></div>
+     <div class="lp-brand"><svg viewBox="0 0 3900 1429" fill="currentColor" aria-hidden="true"><use href="#logo"/></svg></div>
+     <span class="barcode"></span>
+    </div>
+    <svg class="seal" viewBox="0 0 160 160" aria-hidden="true">
+ <polygon points="158.0,80.0 150.6,87.9 156.0,97.4 147.0,103.4 150.3,113.8 140.1,117.8 141.0,128.6 130.2,130.2 128.6,141.0 117.8,140.1 113.8,150.3 103.4,147.0 97.4,156.0 87.9,150.6 80.0,158.0 72.1,150.6 62.6,156.0 56.6,147.0 46.2,150.3 42.2,140.1 31.4,141.0 29.8,130.2 19.0,128.6 19.9,117.8 9.7,113.8 13.0,103.4 4.0,97.4 9.4,87.9 2.0,80.0 9.4,72.1 4.0,62.6 13.0,56.6 9.7,46.2 19.9,42.2 19.0,31.4 29.8,29.8 31.4,19.0 42.2,19.9 46.2,9.7 56.6,13.0 62.6,4.0 72.1,9.4 80.0,2.0 87.9,9.4 97.4,4.0 103.4,13.0 113.8,9.7 117.8,19.9 128.6,19.0 130.2,29.8 141.0,31.4 140.1,42.2 150.3,46.2 147.0,56.6 156.0,62.6 150.6,72.1" fill="currentColor"/>
+ <g stroke="#28110f" fill="none" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+ <circle cx="80" cy="80" r="63" stroke-width="1.5"/><path id="ring" d="M80 80m-48 0a48 48 0 1 1 96 0a48 48 0 1 1-96 0" stroke="none"/>
+ <path d="M45 61h70L80 90zM80 90v21m-15 2q15-5 30 0M104 42 79 75"/>
+ <path d="M54 68h52L80 90z" fill="#28110f"/>
+ <ellipse cx="93" cy="55" rx="8" ry="5" transform="rotate(-40 93 55)" fill="#28110f"/>
+ <path d="M64 40v14m-7-7h14m33 38v13m-6-6h13M52 83v8m-4-4h8"/>
+ </g>
+ <text font-family="Arial,sans-serif" font-weight="800" font-size="12" letter-spacing="1.25" fill="#28110f"><textPath href="#ring" textLength="299" lengthAdjust="spacing">BAMBOO LOUNGE • BOLOGNA • VINYL &amp; COCKTAILS • </textPath></text>
+ </svg>
+   </div>
+   <button id="listen" type="button" aria-pressed="false" aria-label="Ascolta Via Testoni" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path class="play" d="M7 4 20 12 7 20Z"/><path class="pause" d="M6 5H10V19H6ZM14 5H18V19H14Z"/></svg>
+    <span data-t="play">Ascolta</span><span class="wave" aria-hidden="true"><i style="--h:5px;--d:-0.00s"></i><i style="--h:12px;--d:-0.13s"></i><i style="--h:17px;--d:-0.26s"></i><i style="--h:8px;--d:-0.39s"></i><i style="--h:14px;--d:-0.52s"></i><i style="--h:22px;--d:-0.65s"></i><i style="--h:12px;--d:-0.78s"></i><i style="--h:6px;--d:-0.91s"></i><i style="--h:9px;--d:-1.04s"></i><i style="--h:16px;--d:-1.17s"></i><i style="--h:19px;--d:-1.30s"></i><i style="--h:10px;--d:-1.43s"></i><i style="--h:6px;--d:-1.56s"></i><i style="--h:12px;--d:-1.69s"></i><i style="--h:5px;--d:-1.82s"></i></span>
+   </button>
+   <audio id="groove" loop preload="none" src="/assets/via-testoni.mp3"></audio>
+   <span id="audioStatus" role="status" class="sr"></span>
+  </div>
   <div class="hero-cta">
-   <a class="pill ivory" href="/prenota/?m=table" data-book><span data-t="ctaBook">Prenota un tavolo</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+   <a class="pill ivory" href="/prenota/?m=table" data-book><span data-t="ctaBook">Prenota un tavolo</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
    <a class="pill line" href="/prenota/?m=lista" data-book><span data-t="lCta">Entra in lista</span></a>
-   <a class="pill line" href="/drink"><span data-t="ctaDrinks">Drink list</span></a>
+   <a class="menu-link" href="/drink"><span data-t="ctaDrinks">Drink list</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  </div>
+ </div>
+ <div class="playbill">
+  <div class="billrow">
+   <a href="#serate" class="bill-caption" data-ta="allDates" aria-label="Tutte le date"><span class="sun" aria-hidden="true"></span><span data-t="next">Prossima serata</span></a>
+   <div id="billDate" class="bill-date"></div>
+   <a id="next" class="next" href="#serate" aria-live="polite"><b id="nextTxt" class="fmt" data-t="loading">Calendario eventi</b><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+   <div class="bill-nav" id="billNav" hidden>
+    <button class="round" type="button" id="bPrev" data-ta="prev" aria-label="Serate precedenti"><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+    <button class="round" type="button" id="bNext" data-ta="nextN" aria-label="Serate successive"><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+   </div>
   </div>
  </div>
 </section>
-
-<section class="manifesto" id="manifesto" aria-label="Bamboo">
- <p class="man" id="man" data-t="man">Dove lounge e clubbing si incontrano.</p>
-</section>
-
 <section class="band grain nights" id="serate" aria-labelledby="t-nights">
  <div class="wrap head">
   <div>
+   <p class="section-tag"><svg class="shine" viewBox="0 0 100 100" aria-hidden="true" fill="currentColor"><path d="M50 0C54 37 63 45 100 50 63 54 54 63 50 100 46 63 37 54 0 50 37 46 46 37 50 0Z"/></svg><span data-t="kNights">Calendario</span></p>
    <h2 class="ttl" id="t-nights" data-t="tNights">Eventi</h2>
   </div>
   <p class="lead" data-r data-t="nightsLead">Le serate sono su guest list: prenota un tavolo o chiedi di entrare in lista.</p>
@@ -116,6 +150,7 @@
 <section class="band paper drinks" id="drink" aria-labelledby="t-drinks">
  <div class="wrap drinks-grid">
   <div class="drinks-side">
+   <p class="section-tag"><svg class="shine" viewBox="0 0 100 100" aria-hidden="true" fill="currentColor"><path d="M50 0C54 37 63 45 100 50 63 54 54 63 50 100 46 63 37 54 0 50 37 46 46 37 50 0Z"/></svg><span data-t="kDrinks">Cocktail bar</span></p>
    <h2 class="ttl" id="t-drinks" data-t="tDrinks">Drink</h2>
    <p class="lead" data-r data-t="drinksLead">Classici, signature e bottiglie.</p>
    <a class="pill petrol" href="/drink" data-r><span data-t="openDrinks">Tutta la drink list</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -126,12 +161,13 @@
 
 <section class="band grain locale" id="locale" aria-labelledby="t-place">
  <div class="wrap locale-grid">
-  <div class="duo">
+  <div class="duo"><span class="photo-mark" aria-hidden="true"><svg class="shine" viewBox="0 0 100 100" aria-hidden="true" fill="currentColor"><path d="M50 0C54 37 63 45 100 50 63 54 54 63 50 100 46 63 37 54 0 50 37 46 46 37 50 0Z"/></svg></span>
    <figure class="ph ph-a" data-r><img data-par=".03" src="/assets/img/corner.webp?v=127ed809" width="1020" height="637" loading="lazy" decoding="async" alt="Un tavolino tra le piante, con la lampada accesa" data-tt="altTable"></figure>
    <figure class="ph ph-b" data-r><img data-par=".06" src="/assets/img/coupe.webp?v=90ade1ee" width="980" height="1225" loading="lazy" decoding="async" alt="Un cocktail appena servito sul bancone" data-tt="altCorner"></figure>
   </div>
   <div class="locale-txt">
-   <h2 class="ttl" id="t-place" data-t="tPlace">Inside</h2>
+   <p class="section-tag"><svg class="shine" viewBox="0 0 100 100" aria-hidden="true" fill="currentColor"><path d="M50 0C54 37 63 45 100 50 63 54 54 63 50 100 46 63 37 54 0 50 37 46 46 37 50 0Z"/></svg><span data-t="kPlace">Via Testoni 5/A</span></p>
+   <h2 class="ttl" id="t-place" data-t="tPlace">Il locale</h2>
    <p class="lead" data-r data-t="placeLead">Dal primo drink al DJ set.</p>
    <p class="body" data-r data-t="placeP">Le luci si abbassano, il vinile gira. Si comincia con un aperitivo in via Testoni e si resta per la musica.</p>
   </div>
@@ -150,7 +186,8 @@
 
 <section class="band ivory how" id="prenota" aria-labelledby="t-how">
  <div class="wrap">
-  <h2 class="ttl" id="t-how" data-t="tHow">Prenota</h2>
+  <p class="section-tag"><svg class="shine" viewBox="0 0 100 100" aria-hidden="true" fill="currentColor"><path d="M50 0C54 37 63 45 100 50 63 54 54 63 50 100 46 63 37 54 0 50 37 46 46 37 50 0Z"/></svg><span data-t="kHow">Tavoli e lista</span></p>
+   <h2 class="ttl" id="t-how" data-t="tHow">Prenota</h2>
   <ol class="steps" id="steps">
    <li style="--i:0"><h3 data-t="s1t">Scegli la serata</h3><p data-t="s1p">Tavoli dalle 19, ultimo arrivo a mezzanotte.</p></li>
    <li style="--i:1"><h3 data-t="s2t">Quanti siete, a che ora</h3><p data-t="s2p">Il tavolo è tuo per un'ora e mezza.</p></li>
@@ -170,7 +207,8 @@
 
 <section class="band grain dove" id="dove" aria-labelledby="t-find">
  <div class="wrap">
-  <h2 class="ttl" id="t-find" data-t="tFind">Ci trovi qui</h2>
+  <p class="section-tag"><svg class="shine" viewBox="0 0 100 100" aria-hidden="true" fill="currentColor"><path d="M50 0C54 37 63 45 100 50 63 54 54 63 50 100 46 63 37 54 0 50 37 46 46 37 50 0Z"/></svg><span data-t="kFind">Bologna</span></p>
+   <h2 class="ttl" id="t-find" data-t="tFind">Ci trovi qui</h2>
   <address class="addr-big" data-r><a href="https://www.google.com/maps/search/?api=1&amp;query=Via+Alfredo+Testoni+5%2FA%2C+40123+Bologna" target="_blank" rel="noopener">Via Alfredo Testoni 5/A<span>40123 Bologna</span></a></address>
   <div class="dove-grid">
    <div data-r>
@@ -221,6 +259,6 @@
 <script src="/assets/bamboo.js?v=e7deaac8" defer></script>
 <script src="/assets/drinks.js?v=b2e5b6e7" defer></script>
 
-<script src="/assets/site.js?v=a24de6ac" defer></script>
+<script src="/assets/site.js?v=45f1a7a6" defer></script>
 </body>
 </html>

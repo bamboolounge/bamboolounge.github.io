@@ -6,7 +6,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const root = document.documentElement;
 const reduce = root.classList.contains('rm');
-const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 const pad = n => String(n).padStart(2, '0');
@@ -22,16 +22,16 @@ const SHOW_NIGHTS = 10;
 
 const T = {
  it: {
-  skip: 'Vai al contenuto', nNights: 'Eventi', nDrinks: 'Drink', nPlace: 'Inside', nFind: 'Dove', book: 'Prenota', menu: 'Menu',
+  skip: 'Vai al contenuto', nNights: 'Eventi', nDrinks: 'Drink', nPlace: 'Il locale', nFind: 'Contatti', book: 'Prenota', menu: 'Menu',
   hSub: 'drinks, food & vinyl', hAddr: 'Via Alfredo Testoni 5/A, Bologna', hDays: 'Mer–dom, dalle 19',
   ctaBook: 'Prenota un tavolo', ctaDrinks: 'Drink list', scroll: 'Scorri', next: 'Prossima serata', tonight: 'Stasera', tomorrow: 'Domani',
   man: 'Dove lounge e clubbing si incontrano.',
   kNights: 'Calendario', tNights: 'Eventi', nightsLead: 'Le serate sono su guest list: prenota un tavolo o chiedi di entrare in lista.',
   allDates: 'Tutte le date', prev: 'Serate precedenti', nextN: 'Serate successive', drag: 'Trascina',
   cBook: 'Prenota', cList: 'Lista', cListOnly: 'Entra in lista', soldout: 'Sold out', tablesOut: 'Tavoli finiti', onlyList: 'Solo lista', onlyTables: 'Solo tavoli', noEvent: 'Bamboo Lounge',
-  kDrinks: 'Bar', tDrinks: 'Drink', drinksLead: 'Classici, signature e bottiglie.', openDrinks: 'Tutta la drink list',
+  kDrinks: 'Cocktail bar', tDrinks: 'Drink', drinksLead: 'Classici, signature e bottiglie.', openDrinks: 'Tutta la drink list',
   from: 'da', nItems: n => n === 1 ? '1 drink' : n + ' drink', bottle: 'bottiglia', glass: 'calice',
-  kPlace: '', tPlace: "Inside", placeLead: "Dal primo drink al DJ set.",
+  kPlace: 'Via Testoni 5/A', tPlace: "Inside", placeLead: "Dal primo drink al DJ set.",
   placeP: 'Le luci si abbassano, il vinile gira. Si comincia con un aperitivo in via Testoni e si resta per la musica.',
   f1: 'serate a settimana, da mercoledì a domenica', f2: 'si aprono i tavoli, ultimo arrivo a mezzanotte', f3: "il tavolo è tuo per un'ora e mezza",
   altTable: 'Un tavolino tra le piante, con la lampada accesa', altCorner: 'Un cocktail appena servito sul bancone', reelLbl: 'Una serata a Bamboo', sndOn: 'alza il volume', sndOff: 'togli l\'audio',
@@ -41,23 +41,23 @@ const T = {
   s3t: 'Invia su WhatsApp', s3p: 'Premi Invia nella chat e attendi la conferma del Bamboo.',
   s4t: 'QR alla porta', s4p: 'Dopo la conferma, mostra il tuo biglietto all’ingresso.',
   lT: 'Niente tavolo? Chiedi la guest list', lP: 'Per il dopo cena. Posti limitati, fino a 5 persone per lista.', lCta: 'Entra in lista',
-  kFind: '', tFind: 'Ci trovi qui', hours: 'Orari', hoursP: 'Mercoledì–domenica, dalle 19.', hoursP2: 'Lunedì e martedì si riposa.',
+  kFind: 'Bologna', tFind: 'Ci trovi qui', hours: 'Orari', hoursP: 'Mercoledì–domenica, dalle 19.', hoursP2: 'Lunedì e martedì si riposa.',
   contacts: 'Scrivici', dir: 'Come arrivi', dirCta: 'Apri la mappa',
   resp: 'Bevi responsabilmente. Alcol solo dai 18 anni in su.', priv: 'Privacy', close: 'Chiudi', bookTitle: 'Tavoli e lista',
   marq: ['Via Testoni 5/A', 'Mer–dom', 'Dalle 19', 'Guest list e tavoli'],
   title: 'Bamboo Lounge · Cocktail bar, musica e serate a Bologna', locale: 'it-IT'
  },
  en: {
-  skip: 'Skip to content', nNights: 'Events', nDrinks: 'Drinks', nPlace: 'Inside', nFind: 'Find us', book: 'Book', menu: 'Menu',
+  skip: 'Skip to content', nNights: 'Events', nDrinks: 'Drinks', nPlace: 'The venue', nFind: 'Find us', book: 'Book', menu: 'Menu',
   hSub: 'drinks, food & vinyl', hAddr: 'Via Alfredo Testoni 5/A, Bologna', hDays: 'Wed–Sun, from 7 pm',
-  ctaBook: 'Book a table', ctaDrinks: 'Drink list', scroll: 'Scroll', next: 'Next night', tonight: 'Tonight', tomorrow: 'Tomorrow',
+  ctaBook: 'Book a table', ctaDrinks: 'Drink list', scroll: 'Scroll', next: 'Up next', tonight: 'Tonight', tomorrow: 'Tomorrow',
   man: 'Where lounge meets clubbing.',
   kNights: 'Calendar', tNights: 'Events', nightsLead: 'Our nights run on a guest list: book a table or ask to get on the list.',
   allDates: 'All dates', prev: 'Earlier nights', nextN: 'Later nights', drag: 'Drag',
   cBook: 'Book', cList: 'List', cListOnly: 'Get on the list', soldout: 'Sold out', tablesOut: 'Tables gone', onlyList: 'List only', onlyTables: 'Tables only', noEvent: 'Bamboo Lounge',
-  kDrinks: 'Bar', tDrinks: 'Drinks', drinksLead: 'Classics, signatures and bottles.', openDrinks: 'Full drink list',
+  kDrinks: 'Cocktail bar', tDrinks: 'Drinks', drinksLead: 'Classics, signatures and bottles.', openDrinks: 'Full drink list',
   from: 'from', nItems: n => n === 1 ? '1 drink' : n + ' drinks', bottle: 'bottle', glass: 'glass',
-  kPlace: '', tPlace: 'Inside', placeLead: "Bologna's loudest living room.",
+  kPlace: 'Via Testoni 5/A', tPlace: 'Il locale', placeLead: "Bologna's loudest living room.",
   placeP: 'Bamboo, amber light and vinyl on the decks. Come for the aperitivo, stay for the set. Wednesday to Sunday, in the heart of Bologna.',
   f1: 'nights a week, Wednesday to Sunday', f2: 'tables open, last arrival at midnight', f3: 'your table for an hour and a half',
   altTable: 'A small table among the plants, lamp on', altCorner: 'A fresh cocktail on the bar', reelLbl: 'A night at Bamboo', sndOn: 'turn it up', sndOff: 'mute',
@@ -67,7 +67,7 @@ const T = {
   s3t: 'Send on WhatsApp', s3p: 'Tap Send in the chat and wait for Bamboo to confirm.',
   s4t: 'QR at the door', s4p: 'Once confirmed, show your ticket at the door.',
   lT: 'No table? Get on the guest list', lP: 'For after dinner. Limited spots, up to 5 people per list.', lCta: 'Get on the list',
-  kFind: '', tFind: 'Find us', hours: 'Hours', hoursP: 'Wednesday to Sunday, from 7 pm.', hoursP2: 'Monday and Tuesday we rest.',
+  kFind: 'Bologna', tFind: 'Find us', hours: 'Hours', hoursP: 'Wednesday to Sunday, from 7 pm.', hoursP2: 'Monday and Tuesday we rest.',
   contacts: 'Hit us up', dir: 'Getting here', dirCta: 'Open the map',
   resp: 'Drink responsibly. Alcohol 18+ only.', priv: 'Privacy', close: 'Close', bookTitle: 'Tables and guest list',
   marq: ['Via Testoni 5/A', 'Wed–Sun', 'From 7 pm', 'Guest list & tables'],
@@ -80,23 +80,67 @@ if (lang !== 'en') lang = 'it';
 
 
 
-/* sfondo: la bottigliera. Scrollando ci avanzi dentro (zoom verso gli archi), il mouse la sposta appena */
-const bar = $('#bar');
-function forestTick(p, mx){
- if (!bar) return;
- const s = 1.06 + p * .6;
- const tx = (mx || 0) * -14;
- bar.style.transform = `translate3d(${tx.toFixed(1)}px,${(-p * 2).toFixed(2)}%,0) scale(${s.toFixed(4)})`;
+/* Il loop è facoltativo. La pagina non richiede audio fino al primo tocco. */
+const disc = $('#turntable'), audio = $('#groove'), listen = $('#listen');
+let audioBusy=false;
+function renderPlayer(){
+ const playing=disc.classList.contains('playing');
+ listen.setAttribute('aria-pressed',String(playing));
+ listen.setAttribute('aria-label',(lang==='it'?'Ascolta':'Play')+' Via Testoni');
+ $('span',listen).textContent=playing?(lang==='it'?'Pausa':'Pause'):T[lang].play;
 }
+function stopMusic(){
+ if (!audio.paused && audio.pause) audio.pause();
+}
+listen.hidden=false;
+listen.addEventListener('click',async()=>{
+ if(!audio.paused || audioBusy){stopMusic(); return}
+ $('#audioStatus').textContent='';
+ audioBusy=true;
+ try{
+  audio.volume=.55;
+  if(vid && !vid.muted){vid.muted=true;sndLabel()}
+  await audio.play();
+ }catch(e){
+  if(e.name!=='AbortError'){
+   $('#audioStatus').textContent=lang==='it'?'Audio non disponibile':'Audio unavailable';
+   $('span',listen).textContent=lang==='it'?'Riprova':'Retry';
+  }
+ }finally{audioBusy=false}
+});
+audio.addEventListener('playing',()=>{disc.classList.add('playing');renderPlayer()});
+audio.addEventListener('pause',()=>{disc.classList.remove('playing');renderPlayer()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden) stopMusic()});
+addEventListener('pagehide',stopMusic);
 
-/* ---------- testi e lingua ---------- */
-let words = [];
-function splitMan(){
- const el = $('#man');
- el.innerHTML = T[lang].man.split(/\s+/).map(w => `<span class="w">${esc(w)}</span>`).join(' ');
- words = $$('.w', el);
- manDirty = true;
+/* La fascia in copertina usa solo le date prenotabili. */
+let bill = [], billIndex = 0;
+function renderBill(){
+ const n=bill[billIndex], t=T[lang], nx=$('#next');
+ $('#billNav').hidden=bill.length<2;
+ const tag=$('.bill-caption span:last-child');
+ tag.textContent=billIndex===0?t.next:t.kNights;
+ if (!n) {
+  $('#billDate').textContent='';
+  $('#nextTxt').textContent=evState==='loading'?t.loading:evState==='err'?(lang==='it'?'Vedi disponibilità':'Check availability'):t.allDates;
+  nx.href='#serate';nx.removeAttribute('data-book');nx.removeAttribute('aria-label');
+  return;
+ }
+ const event=evOf(n.v);
+ const date=n.d.toLocaleDateString(t.locale,{weekday:'short',day:'numeric',month:'short'}).replaceAll('.','');
+ $('#billDate').textContent=(relLabel(n.d)?relLabel(n.d)+' · ':'')+date;
+ $('#nextTxt').textContent=event?.name||event?.note||t.noEvent;
+ nx.href=bookHref(n.v,n.table?0:1);
+ nx.setAttribute('data-book','');
+ nx.setAttribute('aria-label', (n.table?t.ctaBook:t.lCta)+' · '+$('#nextTxt').textContent+' · '+date);
 }
+function turnBill(delta){
+ if(!bill.length)return;
+ billIndex=(billIndex+delta+bill.length)%bill.length;
+ renderBill();decorate();
+}
+$('#bNext').addEventListener('click',()=>turnBill(1));
+$('#bPrev').addEventListener('click',()=>turnBill(-1));
 function renderMarq(){
  const ast = '<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#ast"/></svg>';
  const run = T[lang].marq.map(x => `<span>${esc(x)}</span>${ast}`).join('');
@@ -131,7 +175,7 @@ function applyLang(){
  $$('[data-t]').forEach(el => { const v = t[el.dataset.t]; if (typeof v === 'string' && el.id !== 'man') el.textContent = v; });
  $$('[data-ta]').forEach(el => { const v = t[el.dataset.ta]; if (typeof v === 'string') el.setAttribute('aria-label', v); });
  $$('[data-tt]').forEach(el => { const v = t[el.dataset.tt]; if (typeof v === 'string') el.setAttribute(el.tagName === 'IMG' ? 'alt' : 'title', v); });
- splitMan(); renderMarq(); renderNights(); renderDrinks(); sndLabel();
+ renderPlayer(); renderMarq(); renderNights(); renderDrinks(); sndLabel();
 }
 $$('[data-lang]').forEach(b => b.addEventListener('click', () => {
  lang = b.dataset.lang;
@@ -188,7 +232,7 @@ function relLabel(d){
 }
 const ARR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 function renderNights(){
- if (evState === 'loading') return;
+ if (evState === 'loading') {renderBill(); return;}
  const t = T[lang], ns = evState==='err' ? [] : nightsList(SHOW_NIGHTS);
  const info=$('#calInfo'), en=lang==='en';
  info.hidden=ns.length>0;
@@ -218,14 +262,10 @@ function renderNights(){
    + `<h3 class="c-ev${name ? '' : ' none'}${(e && e.name) || !name ? ' fmt' : ''}">${esc(name || t.noEvent)}</h3>${note ? `<p class="c-note">${esc(note)}</p>` : ''}`
    + `${st || full ? `<p class="c-st">${esc(full ? t.soldout : st)}</p>` : ''}<div class="c-act">${act}</div></article>`;
  }).join('');
- const first = ns.find(n=>n.table||n.list), nx = $('#next');
- if (first) {
-  const e = evOf(first.v), rel = relLabel(first.d);
-  const when = rel || cap(first.d.toLocaleDateString(t.locale, {weekday: 'long', day: 'numeric', month: 'short'}));
-  $('#nextTxt').innerHTML = `${esc(when)} · ${e && e.name ? `<span class="fmt">${esc(e.name)}</span>` : e && e.note ? esc(e.note) : `<span class="fmt">${esc(t.noEvent)}</span>`}`;
-  nx.href = first.table ? bookHref(first.v) : first.list ? bookHref(first.v, 1) : BOOK;
-  nx.hidden = false;
- } else nx.hidden = true;
+ const selected=bill[billIndex]?.v;
+ bill=ns.filter(n=>n.table||n.list);
+ billIndex=Math.max(0,bill.findIndex(n=>n.v===selected));
+ renderBill();
  decorate();
  renderPromo();
  const items=ns.filter(n=>evOf(n.v)?.name).map(n=>({
@@ -313,19 +353,19 @@ const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.
 }), {rootMargin: '0px 0px -12% 0px', threshold: .12}) : null;
 function watchReveal(){ $$('[data-r], .ttl, .stairs, .steps, .foot-logo').forEach(el => io ? io.observe(el) : el.classList.add('in')); }
 
-/* ---------- scroll: copertina, palla, manifesto, testata ---------- */
-const hero = $('#hero'), heroIn = $('#heroIn'), man = $('#manifesto'), manP = $('#man'), top = $('#top');
-let vh = innerHeight, heroH = 1, manTop = 0, manH = 1, textTop = 0, textH = 1, lastY = -1, manDirty = true, stageOff = false;
+/* Layout e aggiornamenti durante lo scorrimento. */
+const top=$('#top');
+let vh=innerHeight, lastY=-1, queued=false;
 /* i titoli grandi stanno sempre su una riga: se la colonna è stretta (o il titolo inglese è più lungo) si rimpiccioliscono */
 const meas = document.createElement('span');
 meas.setAttribute('aria-hidden', 'true');
-meas.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;white-space:nowrap;font-weight:800;font-stretch:125%;letter-spacing:-.045em;font-size:100px;line-height:1';
+meas.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;white-space:nowrap;font-weight:900;font-stretch:89%;letter-spacing:-.068em;text-transform:uppercase;font-size:100px;line-height:1';
 document.body.appendChild(meas);
 function fitTitles(){
  $$('.ttl').forEach(el => {
   el.style.fontSize = '';
   const max = parseFloat(getComputedStyle(el).fontSize);
-  meas.textContent = el.textContent;
+  meas.textContent = el.textContent+'.';
   const w = meas.getBoundingClientRect().width, avail = el.parentElement.clientWidth;
   if (!w || !avail) return;
   const fit = avail / w * 100 * .97;
@@ -335,50 +375,22 @@ function fitTitles(){
 function measure(){
  fitTitles();
  vh = innerHeight;
- heroH = hero.offsetHeight + hero.offsetTop;
- manTop = man.offsetTop; manH = man.offsetHeight;
- textTop = manTop + manP.offsetTop; textH = manP.offsetHeight;
  lastY = -1; scheduleFrame();
 }
-function scrollTick(){
- const y = window.scrollY;
- if (y === lastY && !manDirty) return;
- lastY = y; manDirty = false;
- parTick();
- const span = Math.max(1, heroH + manH - vh);
- const p = clamp(y / span, 0, 1);
- if (!reduce) {
-  forestTick(p, mouseX);
-  $('#dim').style.opacity = clamp((p - .35) / .35, 0, 1) * .72;
-  const hp = clamp(y / (heroH * .7), 0, 1);
-  heroIn.style.transform = hp ? `translate3d(0,${(-hp * 110).toFixed(1)}px,0)` : '';
-  heroIn.style.opacity = hp ? String(clamp(1 - hp * 1.5, 0, 1)) : '';
-  hero.style.setProperty('--scrim', String(clamp(1 - hp * 2.2, 0, 1)));
-  const y0 = textTop - vh * .82, y1 = textTop + textH - vh * .46;   /* da quando il testo entra a quando la sua fine passa a metà schermo */
-  const m = clamp((y - y0) / Math.max(1, y1 - y0), 0, 1);
-  const N = words.length;
-  words.forEach((w, i) => { const o = .14 + .86 * clamp(m * (N + 4) - i, 0, 1); if (w._o !== o) { w._o = o; w.style.opacity = o; } });
- }
- top.classList.toggle('solid', y > vh * .6);
- const off = y > manTop + manH + 4;
- if (off !== stageOff) { stageOff = off; root.classList.toggle('stage-off', off); }
-}
-// A pagina ferma e nastro fuori schermo non avviare altri fotogrammi.
-let queued = false, mouseX = 0, mouseT = 0;
 function scheduleFrame(){
  if (!queued) { queued = true; requestAnimationFrame(loop); }
 }
 function loop(t){
  queued = false;
- const moving = Math.abs(mouseT - mouseX) > .002;
- if (moving) { mouseX += (mouseT - mouseX) * .1; lastY = -1; }
- scrollTick();
- if (marqOn) marqTick(t);
- if (marqOn || moving) scheduleFrame();
+ if (lastY !== window.scrollY){
+  lastY=window.scrollY;
+  top.classList.toggle('solid',lastY>36);
+  parTick();
+ }
+ if (marqOn){marqTick(t);scheduleFrame()}
 }
 addEventListener('scroll', scheduleFrame, {passive:true});
 addEventListener('resize', () => {  measure(); sliderState(); marqRun = 0; }, {passive: true});
-if (fine && !reduce) addEventListener('pointermove', e => { if(!stageOff){mouseT = e.clientX / innerWidth * 2 - 1; scheduleFrame();} }, {passive: true});
 
 /* ancore: scorrimento morbido con la testata davanti */
 document.addEventListener('click', e => {
@@ -448,6 +460,7 @@ document.addEventListener('click', e => {
  openDrawer(a.getAttribute('href'));
 });
 function openDrawer(href){
+ stopMusic();
  const u = new URL(href, location.href);
  u.searchParams.set('embed', '1');
  u.searchParams.set('v','6');
@@ -506,7 +519,7 @@ burger.addEventListener('click', () => menu.hidden ? openMenu() : closeMenu());
 
 /* ---------- avvio ---------- */
 
-if (reduce) forestTick(0, 0);
+
 /* video: parte solo quando è a schermo e si ferma quando esce; con "riduci movimento" resta la copertina */
 const vid = $('#reelVid'), snd = $('#reelSnd');
 if (vid && 'IntersectionObserver' in window) {
@@ -516,7 +529,7 @@ if (vid && 'IntersectionObserver' in window) {
  }, {threshold: .35}).observe(vid);
 }
 function sndLabel(){ const snd = document.getElementById('reelSnd'), vid = document.getElementById('reelVid'); if (snd && vid) { const on = !vid.muted; snd.setAttribute('aria-pressed', String(on)); snd.classList.toggle('is-on', on); $('span', snd).textContent = T[lang][on ? 'sndOff' : 'sndOn']; } }
-if (snd && vid) snd.addEventListener('click', () => { vid.muted = !vid.muted; if (!vid.muted) vid.play().catch(() => {}); sndLabel(); });
+if (snd && vid) snd.addEventListener('click', () => { vid.muted = !vid.muted; if (!vid.muted) { stopMusic(); vid.play().catch(() => {}); } sndLabel(); });
 /* foto del locale: la piccola scorre un filo più veloce della grande */
 var PARS = null;
 function parTick(){
