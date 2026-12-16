@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-CDqNv+/5F0ZDm5XYuB9zDi1pTC+Yj6lx79RP5+NUZo8='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-sdX7jaGaUi5fUo1H6yRhfHS2gzCe8x9bQWMYeE7/oTQ='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
@@ -419,6 +419,18 @@ h3.sec2{margin:22px 0 0;font-size:17px;font-weight:800;font-stretch:112%}
 #promoForm{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:16px;align-items:end;margin:18px 0}
 #promoForm input,#promoForm select{display:block;width:100%;margin-top:5px;padding:10px;border-radius:8px;background:#fff;color:#170707;font:inherit}
 #promoOut{overflow-wrap:anywhere;user-select:all}
+
+.nightTools{margin:12px 0;padding:12px;border:1px solid var(--line2);border-radius:16px;background:var(--card)}
+.nightSearch{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:8px}
+.nightSearch>*{width:100%;padding:10px;border:1px solid var(--line2);border-radius:10px;font:inherit;font-size:16px;background:var(--paper);color:var(--ink);min-height:44px}
+.nightSummary{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;font-size:14px;gap:4px 12px;color:var(--mut)}
+.nightSummary button{font-weight:700;color:var(--ink);min-height:44px}
+#sMatch{font-size:14px;font-weight:650;overflow-wrap:anywhere}
+#sRows .n{white-space:normal;overflow-wrap:anywhere}
+#sRows .row{column-gap:8px}
+#sRows .t{font-size:14px}
+#pFound[aria-busy=true]{opacity:.64}
+@media(max-width:520px){.nightSearch{grid-template-columns:1fr}.nightSummary{font-size:13px}.nightTools{padding:9px}#sRows .row{grid-template-columns:48px 1fr}#sRows .m{grid-column:2}#sRows .st{grid-column:2;justify-self:start}}
 </style></head>
 <body>
 <div class="busy" id="busy" hidden></div>
@@ -465,7 +477,7 @@ h3.sec2{margin:22px 0 0;font-size:17px;font-weight:800;font-stretch:112%}
     <div><small>Arrivati ed entrati</small><b>–</b></div><div><small>Da confermare</small><b>–</b></div>
     <div><small>No-show</small><b>–</b></div><div><small>Picco ai tavoli</small><b>–</b></div>
    </div>
-   <div class="acts2"><a class="pill solid" href="#serata" id="hOpen">Apri la serata</a><a class="pill" href="#porta">Porta</a><a class="pill" href="#nuova">Nuova prenotazione</a></div>
+   <div class="acts2"><a class="pill solid" href="#serata" id="hOpen">Apri la serata</a><a class="pill" id="hReview" href="#serata" hidden>Da verificare</a><a class="pill" href="#porta">Porta</a><a class="pill" href="#nuova">Nuova prenotazione</a></div>
   </div></div>
   <div class="wrap">
    <div class="sec">
@@ -510,7 +522,19 @@ h3.sec2{margin:22px 0 0;font-size:17px;font-weight:800;font-stretch:112%}
    <div class="stat" id="sN"><small>Serata</small><b>–</b></div>
    <div class="stat" id="sL"><small>Lista</small><b>–</b></div>
   </div>
-  <div class="seg" id="sKind"><button data-k="table" aria-pressed="true">Tavoli</button><button data-k="list" aria-pressed="false">Lista</button></div>
+  <div class="seg" id="sKind"><button data-k="table" aria-pressed="true">Tavoli</button><button data-k="list" aria-pressed="false">Lista</button><button data-k="all" aria-pressed="false">Tutti</button></div>
+  <div class="nightTools">
+   <div class="nightSearch">
+    <input id="sQuery" type="search" autocomplete="off" placeholder="Nome, codice o telefono" aria-label="Cerca nella selezione per nome, codice, telefono o tavolo">
+    <select id="sFilter" aria-label="Stato della prenotazione">
+     <option value="">Tutti gli stati</option><option value="review">Da confermare</option><option value="wa">Verifica WhatsApp</option>
+     <option value="expected">Attesi</option><option value="in">Arrivati ed entrati</option>
+     <option value="missing">No-show</option><option value="off">Annullati, rifiutati e scaduti</option>
+    </select>
+   </div>
+   <div class="nightSummary"><button id="sReset">Azzera filtri</button><span id="sTime"></span><button id="sRefresh">Aggiorna</button></div>
+   <div role="status" id="sMatch"></div>
+  </div>
   <ul class="rows" id="sRows"><li class="empty">Carico la serata…</li></ul>
   <p class="sub"><button class="linkbtn" id="sToday" hidden>Torna a stasera</button></p>
   <a class="btn ghost" href="#nuova" data-full>Nuova prenotazione</a>
@@ -832,6 +856,11 @@ function route() {
   if (v === 'incassi' && !socio()) v = 'home';
   closeSheet();
   const changed = v !== VIEW;
+  if (v === 'serata' && (changed || parts[2] === 'verifica')) {
+    S.kind = parts[2] === 'verifica' ? 'all' : 'table';
+    $('sFilter').value = parts[2] === 'verifica' ? 'review' : '';
+    $('sQuery').value = '';
+  }
   VIEW = v;
   VIEWS.forEach(x => { $('v-' + x).hidden = x !== v; });
   document.querySelectorAll('[data-v]').forEach(a => { if (a.getAttribute('data-v') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
@@ -925,6 +954,9 @@ function paintHome(fromCache) {
   $('hDate').textContent = 'Stasera, ' + t.nice;
   $('hEvent').textContent = t.event || 'Bamboo Lounge';
   $('hOpen').href = '#serata/' + t.date;
+  $('hReview').href = '#serata/' + t.date + '/verifica';
+  $('hReview').hidden = !t.todo || oper();
+  $('hReview').textContent = 'Da confermare (' + t.todo + ')';
   $('hState').innerHTML = '<span class="chip' + (t.open ? '' : ' off') + '">' + (!t.open ? 'Chiusa' : t.tables && t.list ? 'Aperta, tavoli e lista' : t.tables ? 'Solo tavoli' : 'Solo lista') + '</span>';
   countUp($('hTot'), tot);
   $('hMax').textContent = '/ ' + t.max;
@@ -998,11 +1030,46 @@ function paintMoneyHome() {
 
 /* ====================== SERATA ====================== */
 const S = { date: null, kind: 'table', night: null };
-let nightT = 0;
+let nightT = 0, nightRequest = 0;
+const reviewWA = b => ['Da confermare','In verifica'].includes(b.status) && /^[BL]\d{4}-/.test(b.id);
+function matchesState(b, filter) {
+  switch(filter){
+    case 'review': return b.status === 'Da confermare';
+    case 'wa': return reviewWA(b);
+    case 'expected': return TICKET.includes(b.status);
+    case 'in': return ['Arrivati','Entrati'].includes(b.status);
+    case 'missing': return b.status === 'No-show';
+    case 'off': return ['Annullata','Rifiutata','Scaduta'].includes(b.status);
+    default: return true;
+  }
+}
+const normalizeSearch = v => String(v || '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'');
+function matchesGuest(b,q){
+  if (!q) return true;
+  return [b.name,b.phone,b.id,b.table && 'tavolo '+b.table,...(b.guests||[]).flatMap(g=>[g.name,g.phone])].some(v=>normalizeSearch(v).includes(q));
+}
+$('sQuery').addEventListener('input',paintRows);
+$('sFilter').addEventListener('change',paintRows);
+$('sRefresh').addEventListener('click',()=>loadNight(S.date));
+$('sReset').addEventListener('click',()=>{
+  S.kind='all'; $('sQuery').value=''; $('sFilter').value=''; paintRows();
+});
 function loadNight(d) {
+  const request = ++nightRequest;
+  if (!S.night || S.night.date !== d) {
+    S.night = null;
+    $('sRows').innerHTML = '';
+    $('sMatch').textContent = '';
+    $('sTitle').textContent = cap(nice(d)); $('sSub').textContent = '';
+    ['sT','sN','sL'].forEach(id=>{ $(id).querySelector('b').textContent='–'; $(id).className='stat'; });
+    document.querySelectorAll('#sKind button').forEach((el,i)=>{el.textContent=['Tavoli','Lista','Tutti'][i];el.setAttribute('aria-pressed',el.getAttribute('data-k')===S.kind);});
+  }
+  $('sTime').textContent='Aggiornamento…';
   S.date = d;
   if (location.hash !== '#serata/' + d && location.hash !== '#serata' || (location.hash === '#serata' && d !== ME.today)) history.replaceState(null, '', '#serata/' + d);
-  call('book', 'night', [d]).then(paintNight).catch(fail);
+  call('book', 'night', [d]).then(n=>{
+    if (request===nightRequest && n.date===S.date && ME) paintNight(n);
+  }).catch(e=>{if(request===nightRequest){$('sTime').textContent='Dati non aggiornati';fail(e);}});
 }
 function stateLabel(c) { return !c.open ? 'Chiusa' : c.tables && c.list ? 'Aperta' : c.tables ? 'Solo tavoli' : 'Solo lista'; }
 function paintNight(n) {
@@ -1017,6 +1084,7 @@ function paintNight(n) {
   $('sT').className = 'stat' + (n.peak >= n.cfg.cap ? ' full' : '');
   $('sN').className = 'stat' + (n.nightPax >= n.cfg.max ? ' full' : '');
   $('sL').className = 'stat' + (lst != null && n.listPax >= lst ? ' full' : '');
+  $('sTime').textContent='Aggiornato alle '+new Date().toLocaleTimeString('it-IT',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit'});
   const kb = document.querySelectorAll('#sKind button');
   kb[0].textContent = 'Tavoli ' + n.tables.filter(b => OFF.indexOf(b.status) < 0).length;
   kb[1].textContent = 'Lista ' + n.list.filter(b => OFF.indexOf(b.status) < 0).length;
@@ -1025,18 +1093,24 @@ function paintNight(n) {
 function paintRows() {
   const n = S.night; if (!n) return;
   document.querySelectorAll('#sKind button').forEach(b => b.setAttribute('aria-pressed', b.getAttribute('data-k') === S.kind ? 'true' : 'false'));
-  const list = S.kind === 'table' ? n.tables : n.list;
-  if (!list.length) { $('sRows').innerHTML = '<li class="empty">' + (S.kind === 'table' ? 'Nessun tavolo per questa serata' : 'Nessuno in lista per questa serata') + '</li>'; return; }
-  $('sRows').innerHTML = list.map((b, i) => {
-    const meta = [people(b.people)];
+  const list = S.kind==='all' ? n.tables.concat(n.list) : S.kind==='table' ? n.tables : n.list;
+  const q = normalizeSearch($('sQuery').value), filter = $('sFilter').value;
+  const shown = list.filter(b=>matchesState(b,filter) && matchesGuest(b,q));
+  S.shown = shown;
+  const active = shown.filter(b=>!OFF.includes(b.status));
+  const sum = rows=>rows.reduce((total,b)=>total+(Number(b.people)||0),0);
+  $('sMatch').textContent = shown.length+' risultati · '+sum(active)+' persone attive · '+shown.filter(reviewWA).length+' da verificare su WhatsApp';
+  if (!shown.length) { $('sRows').innerHTML = '<li class="empty">Nessun risultato nella selezione</li>'; return; }
+  $('sRows').innerHTML = shown.map((b, i) => {
+    const meta = [people(b.people), b.id];
     if (b.guests && b.guests.length) meta.push('con ' + b.guests.map(g => g.name).join(', '));
     if (b.table) meta.push('tavolo ' + b.table); if (b.notes) meta.push(b.notes); if (b.staff) meta.push(b.staff);
-    return '<li><button class="row' + (OFF.indexOf(b.status) >= 0 ? ' off' : '') + '" data-i="' + i + '"><span class="t">' + (b.kind === 'table' ? esc(b.time) : b.people) + '</span><span class="n">' + esc(b.name) + '</span>'
+    return '<li><button class="row' + (OFF.indexOf(b.status) >= 0 ? ' off' : '') + '" data-i="' + i + '"><span class="t">' + (b.kind === 'table' ? esc(b.time) : 'Lista') + '</span><span class="n">' + esc(b.name) + '</span>'
       + '<span class="st ' + (KIND[b.status] || 'wait') + '">' + esc(b.status || 'Senza stato') + '</span><span class="m">' + esc(meta.join(', ')) + '</span></button></li>';
   }).join('');
 }
 $('sKind').addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if (b) { S.kind = b.getAttribute('data-k'); paintRows(); } });
-$('sRows').addEventListener('click', e => { const b = e.target.closest('.row'); if (!b) return; openBooking((S.kind === 'table' ? S.night.tables : S.night.list)[+b.getAttribute('data-i')], b); });
+$('sRows').addEventListener('click', e => { const b = e.target.closest('.row'); if (!b) return; if (S.night && S.shown[+b.getAttribute('data-i')]) openBooking(S.shown[+b.getAttribute('data-i')], b); });
 $('sPrev').addEventListener('click', () => loadNight(addDays(S.date, -1)));
 $('sNext').addEventListener('click', () => loadNight(addDays(S.date, 1)));
 $('sToday').addEventListener('click', () => loadNight(ME.today));
@@ -1045,9 +1119,10 @@ $('sLim').addEventListener('click', () => {
   const d = S.date; if (!d) return;
   const btn = $('sLim');
   call('book', 'month', [d.slice(0, 7)]).then(m => {
+    if(VIEW!=='serata' || S.date!==d || !ME) return;
     C.month = m; C.ym = m.ym; C.after = () => loadNight(d);
     const day = m.days.filter(x => x.d === d)[0];
-    if (day) openDayEditor(day, btn);
+    if (day) openDayEditor(day, btn); else C.after=null;
   }).catch(fail);
 });
 setInterval(() => { if (VIEW === 'serata' && !document.hidden && $('sheet').hidden && pending <= 0 && S.date && Date.now() - nightT > 55000) loadNight(S.date); }, 15000);
@@ -1058,7 +1133,7 @@ function openBooking(b, from) {
   const ph = String(b.phone || '').replace(/[^0-9+]/g, ''), ok = TICKET.indexOf(b.status) >= 0;
   const gl = (b.guests || []).map(g => g.name + (g.phone ? ', ' + g.phone : '') + (g.email ? ', ' + g.email : ''));
   const note = [gl.length ? 'Con:\n' + gl.join('\n') : '', b.notes ? 'Cliente: ' + b.notes : '', b.staff ? 'Staff: ' + b.staff : ''].filter(Boolean).join('\n\n');
-  const pendingWA=b.status==='Da confermare' && /^[BL]\d{4}-/.test(b.id);
+  const pendingWA=reviewWA(b);
   const a = ACT[b.kind], ro = oper();
   openSheet(head(b.name, esc(cap(nice(b.date)) + ', ' + (b.kind === 'table' ? 'ore ' + b.time : 'lista') + ', ' + people(b.people) + '. Codice ') + '<span class="nw">' + esc(b.id) + '</span>' + esc('. Stato: ' + (b.status || 'nessuno')))
     + (pendingWA && !ro ? '<div class="note"><b>Verifica WhatsApp</b><br>Controlla il codice '+esc(b.id)+' e confronta il numero del mittente con '+esc(ph)+'. Conferma solo se coincidono.</div>' : '')
@@ -1072,7 +1147,7 @@ function openBooking(b, from) {
   $('bActs').addEventListener('click', e => {
     const btn = e.target.closest('button[data-s]'); if (!btn) return;
     const s = btn.getAttribute('data-s');
-    if(pendingWA && TICKET.includes(s)){
+    if(pendingWA && (TICKET.includes(s) || s===a.main)){
       armOnce(btn,'Numero e codice corretti? Conferma',()=>setStatus(b,s));return;
     }
     if ((s === 'Annullata' || s === 'Rifiutata') && !btn.classList.contains('armed')) { armOnce(btn, 'Tocca di nuovo: ' + s.toLowerCase(), () => setStatus(b, s)); return; }
@@ -1085,25 +1160,33 @@ function setStatus(b, s) {
   closeSheet();
   call('book', 'setStatus', [id, s]).then(n => {
     toast(id + ': ' + s);
-    if (VIEW === 'serata') paintNight(n); else if (VIEW === 'porta') find();
+    if (VIEW === 'serata' && S.date===n.date) { ++nightRequest; paintNight(n); } else if (VIEW === 'porta') find();
     homeT = 0;
-    if (TICKET.indexOf(s) >= 0) { const hit = (n.tables || []).concat(n.list || []).filter(x => x.id === id)[0]; if (hit && hit.wa) openBooking(hit); }
+    if (VIEW==='serata' && S.date===n.date && $('sheet').hidden && TICKET.indexOf(s) >= 0) { const hit = (n.tables || []).concat(n.list || []).filter(x => x.id === id)[0]; if (hit && hit.wa) openBooking(hit); }
   }).catch(fail);
 }
 
 /* ====================== PORTA ====================== */
-let FOUND = [];
+let FOUND = [], findRequest=0;
+const doorWrites=new Set();
+function clearDoor(){
+  ++findRequest; FOUND=[]; $('pFound').innerHTML=''; $('pFound').removeAttribute('aria-busy');
+}
+$('pQ').addEventListener('input',clearDoor);
 function openPorta(arg) {
   const code = String(arg || '').toUpperCase().match(/[BLM]\d{4}-[A-Z0-9]{3}/);
   if (code) { $('pQ').value = code[0]; history.replaceState(null, '', '#porta'); find(); setTimeout(() => $('pQ').blur(), 100); }
   else if (!$('pQ').value) setTimeout(() => { if (VIEW === 'porta' && window.matchMedia('(pointer:fine)').matches) $('pQ').focus(); }, 60);
 }
 function find() {
+  clearDoor(); const request=findRequest;
   let q = $('pQ').value.trim();
   const code = q.toUpperCase().match(/[BLM]\d{4}-[A-Z0-9]{3}/);
   if (code) { q = code[0]; $('pQ').value = q; }   /* link del biglietto (QR) o codice intero: basta il codice */
   if (q.length < 2) { $('pFound').innerHTML = ''; return; }
+  $('pFound').innerHTML='<p class="empty">Ricerca in corso…</p>';
   call('book', 'find', [q]).then(list => {
+    if(request!==findRequest || !ME) return;
     FOUND = list;
     if (!list.length) { $('pFound').innerHTML = '<p class="empty">Nessuna prenotazione trovata</p>'; return; }
     $('pFound').innerHTML = list.map((b, i) => {
@@ -1114,7 +1197,7 @@ function find() {
         + (already ? '' : '<button class="btn' + (off || !b.tonight ? ' ghost' : '') + '" type="button" data-in="' + i + '">Segna ' + done.toLowerCase() + '</button>')
         + (already || b.status === 'No-show' || oper() ? '' : '<button class="btn ghost" type="button" data-ns="' + i + '">No-show</button>') + '</div>';
     }).join('');
-  }).catch(fail);
+  }).catch(e=>{if(request===findRequest){clearDoor();fail(e);}});
 }
 $('pForm').addEventListener('submit', e => { e.preventDefault(); find(); });
 $('pFound').addEventListener('click', e => {
@@ -1127,15 +1210,39 @@ $('pFound').addEventListener('click', e => {
   }
   if (!inb) return;
   const x = FOUND[+inb.getAttribute('data-in')], done = x.kind === 'table' ? 'Arrivati' : 'Entrati';
+  if (reviewWA(x) && x.tonight) {
+    armOnce(inb,'Verifica WhatsApp con la direzione e conferma',()=>statusFound(x,done)); return;
+  }
   if ((OFF.indexOf(x.status) >= 0 || !x.tonight) && !inb.classList.contains('armed')) { armOnce(inb, (x.tonight ? 'Stato ' + (x.status || 'vuoto') : 'Non è di stasera') + ': tocca di nuovo', () => statusFound(x, done)); return; }
   if (inb.classList.contains('armed')) return;
   statusFound(x, done);
 });
-function statusFound(x, s) { call('book', 'setStatus', [x.id, s]).then(() => { toast(x.name + ': ' + s.toLowerCase()); homeT = 0; find(); }).catch(fail); }
+function statusFound(x,s) {
+  if (doorWrites.has(x.id)) return;
+  const request=findRequest;
+  doorWrites.add(x.id);
+  $('pFound').setAttribute('aria-busy','true');
+  call('book','setStatus',[x.id,s]).then(()=>{
+    homeT=0;
+    toast(x.name+': '+s.toLowerCase());
+    if(request===findRequest) find();
+  }).catch(fail).finally(()=>{
+    doorWrites.delete(x.id);
+    if(request===findRequest) $('pFound').removeAttribute('aria-busy');
+  });
+}
 
 /* ====================== CALENDARIO ====================== */
 const C = { ym: null, month: null, sel: null, after: null };
-function loadCal(ym) { C.ym = ym; history.replaceState(null, '', '#cal/' + ym); call('book', 'month', [ym]).then(paintCal).catch(fail); }
+let calRequest=0;
+function loadCal(ym) {
+  const request=++calRequest;
+  C.ym = ym; history.replaceState(null, '', '#cal/' + ym);
+  $('cTitle').textContent=ymName(ym);
+  $('cGrid').textContent='Caricamento…';
+  call('book','month',[ym]).then(m=>{if(request===calRequest && ME) paintCal(m);})
+    .catch(e=>{if(request===calRequest){$('cGrid').textContent='Dati non disponibili';fail(e);}});
+}
 function paintCal(m) {
   C.month = m; C.ym = m.ym;
   $('cTitle').textContent = ymName(m.ym);
@@ -1168,9 +1275,22 @@ function openDayEditor(d, from) {
     + '<button class="btn" type="button" id="eSave">Salva serata</button><button class="btn ghost" type="button" id="eReset">Ripristina predefinito</button>', from);
   $('eState').addEventListener('click', e => { const b = e.target.closest('button[data-s]'); if (!b) return; const s = b.getAttribute('data-s'); st = st === s ? '' : s; $('eState').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.getAttribute('data-s') === st ? 'true' : 'false')); });
   const after = C.after; C.after = null;
-  const save = reset => {
+  let savingDay=false;
+  const save = (reset,confirmed=false) => {
+    if(savingDay) return;
+    if(reset && !confirmed){
+      armOnce($('eReset'),'Conferma ripristino',()=>save(true,true)); return;
+    }
     const o = reset ? { date: d.d } : { date: d.d, s: st, ev: $('eEv').value.trim(), cap: $('eCap').value.trim(), max: $('eMax').value.trim(), lst: $('eLst').value.trim() };
-    call('book', 'saveDay', [o]).then(m => { toast(reset ? 'Serata riportata al predefinito' : 'Serata salvata'); closeSheet(); paintCal(m); homeT = 0; if (after) after(); }).catch(fail);
+    const button=$('eSave'), resetButton=$('eReset');
+    savingDay=button.disabled=resetButton.disabled=true;
+    call('book','saveDay',[o]).then(m=>{
+      homeT=0;
+      toast(reset?'Serata riportata al predefinito':'Serata salvata');
+      if ($('eSave')===button && !$('sheet').hidden) closeSheet();
+      if (VIEW==='cal' && C.ym===m.ym) {++calRequest;paintCal(m);}
+      if (after && VIEW==='serata' && S.date===d.d) after();
+    }).catch(fail).finally(()=>{savingDay=button.disabled=resetButton.disabled=false;});
   };
   $('eSave').addEventListener('click', () => save(false));
   $('eReset').addEventListener('click', () => save(true));
@@ -1199,7 +1319,13 @@ function paintNew() {
   else if (i.listFree != null) { const nf = i.nightFree != null ? i.nightFree : i.listFree, nm = i.nightMax != null ? i.nightMax : i.listMax; bits.push(nf > 0 ? 'nella serata restano ' + nf + ' posti su ' + nm : 'serata sold out'); }
   $('nInfo').textContent = bits.map(cap).join('. ');
 }
-function loadInfo() { const d = $('nDate').value; if (!d) return; call('book', 'info', [d]).then(r => { N.info = r || {}; paintNew(); }).catch(fail); }
+let infoRequest=0;
+function loadInfo() {
+  const d=$('nDate').value, request=++infoRequest;
+  N.info={}; $('nInfo').textContent=d?'Controllo disponibilità…':''; $('nTime').innerHTML='';
+  if (!d) return;
+  call('book','info',[d]).then(r=>{if(request===infoRequest && d===$('nDate').value){N.info=r||{};paintNew();}}).catch(e=>{if(request===infoRequest){$('nInfo').textContent='Disponibilità non aggiornata';fail(e);}});
+}
 $('nKind').addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if (b) { N.kind = b.getAttribute('data-k'); paintNew(); } });
 $('nDate').addEventListener('change', loadInfo);
 $('nPeople').addEventListener('input', paintNew);
