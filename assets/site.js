@@ -23,9 +23,8 @@ const SHOW_NIGHTS = 10;
 const T = {
  it: {
   skip: 'Vai al contenuto', nNights: 'Eventi', nDrinks: 'Drink', nPlace: 'Il locale', nFind: 'Contatti', book: 'Prenota', menu: 'Menu',
-  hSub: 'drinks, food & vinyl', hAddr: 'Via Alfredo Testoni 5/A, Bologna', hDays: 'Mer–dom, dalle 19',
+  play: 'Ascolta', loading:'Calendario eventi', hAddr: 'Via Testoni 5/A', hDays: 'Mer–dom, dalle 19',
   ctaBook: 'Prenota un tavolo', ctaDrinks: 'Drink list', scroll: 'Scorri', next: 'Prossima serata', tonight: 'Stasera', tomorrow: 'Domani',
-  man: 'Dove lounge e clubbing si incontrano.',
   kNights: 'Calendario', tNights: 'Eventi', nightsLead: 'Le serate sono su guest list: prenota un tavolo o chiedi di entrare in lista.',
   allDates: 'Tutte le date', prev: 'Serate precedenti', nextN: 'Serate successive', drag: 'Trascina',
   cBook: 'Prenota', cList: 'Lista', cListOnly: 'Entra in lista', soldout: 'Sold out', tablesOut: 'Tavoli finiti', onlyList: 'Solo lista', onlyTables: 'Solo tavoli', noEvent: 'Bamboo Lounge',
@@ -49,9 +48,8 @@ const T = {
  },
  en: {
   skip: 'Skip to content', nNights: 'Events', nDrinks: 'Drinks', nPlace: 'The venue', nFind: 'Find us', book: 'Book', menu: 'Menu',
-  hSub: 'drinks, food & vinyl', hAddr: 'Via Alfredo Testoni 5/A, Bologna', hDays: 'Wed–Sun, from 7 pm',
+  play: 'Listen', loading:'Event calendar', hAddr: 'Via Testoni 5/A', hDays: 'Wed–Sun, from 7 pm',
   ctaBook: 'Book a table', ctaDrinks: 'Drink list', scroll: 'Scroll', next: 'Up next', tonight: 'Tonight', tomorrow: 'Tomorrow',
-  man: 'Where lounge meets clubbing.',
   kNights: 'Calendar', tNights: 'Events', nightsLead: 'Our nights run on a guest list: book a table or ask to get on the list.',
   allDates: 'All dates', prev: 'Earlier nights', nextN: 'Later nights', drag: 'Drag',
   cBook: 'Book', cList: 'List', cListOnly: 'Get on the list', soldout: 'Sold out', tablesOut: 'Tables gone', onlyList: 'List only', onlyTables: 'Tables only', noEvent: 'Bamboo Lounge',
@@ -86,7 +84,7 @@ let audioBusy=false;
 function renderPlayer(){
  const playing=disc.classList.contains('playing');
  listen.setAttribute('aria-pressed',String(playing));
- listen.setAttribute('aria-label',(lang==='it'?'Ascolta':'Play')+' Via Testoni');
+ listen.setAttribute('aria-label',(playing?(lang==='it'?'Pausa':'Pause'):T[lang].play)+' · Via Testoni');
  $('span',listen).textContent=playing?(lang==='it'?'Pausa':'Pause'):T[lang].play;
 }
 function stopMusic(){
@@ -119,7 +117,7 @@ function renderBill(){
  const n=bill[billIndex], t=T[lang], nx=$('#next');
  $('#billNav').hidden=bill.length<2;
  const tag=$('.bill-caption span:last-child');
- tag.textContent=billIndex===0?t.next:t.kNights;
+ tag.textContent=billIndex===0&&n?t.next:t.kNights;
  if (!n) {
   $('#billDate').textContent='';
   $('#nextTxt').textContent=evState==='loading'?t.loading:evState==='err'?(lang==='it'?'Vedi disponibilità':'Check availability'):t.allDates;
@@ -172,7 +170,7 @@ function applyLang(){
  root.lang = lang;
  document.title = t.title;
  $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
- $$('[data-t]').forEach(el => { const v = t[el.dataset.t]; if (typeof v === 'string' && el.id !== 'man') el.textContent = v; });
+ $$('[data-t]').forEach(el => { const v = t[el.dataset.t]; if (typeof v === 'string') el.textContent = v; });
  $$('[data-ta]').forEach(el => { const v = t[el.dataset.ta]; if (typeof v === 'string') el.setAttribute('aria-label', v); });
  $$('[data-tt]').forEach(el => { const v = t[el.dataset.tt]; if (typeof v === 'string') el.setAttribute(el.tagName === 'IMG' ? 'alt' : 'title', v); });
  renderPlayer(); renderMarq(); renderNights(); renderDrinks(); sndLabel();
@@ -359,7 +357,7 @@ let vh=innerHeight, lastY=-1, queued=false;
 /* i titoli grandi stanno sempre su una riga: se la colonna è stretta (o il titolo inglese è più lungo) si rimpiccioliscono */
 const meas = document.createElement('span');
 meas.setAttribute('aria-hidden', 'true');
-meas.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;white-space:nowrap;font-weight:900;font-stretch:89%;letter-spacing:-.068em;text-transform:uppercase;font-size:100px;line-height:1';
+meas.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;white-space:nowrap;font-weight:900;font-stretch:89%;letter-spacing:-.05em;text-transform:uppercase;font-size:100px;line-height:1';
 document.body.appendChild(meas);
 function fitTitles(){
  $$('.ttl').forEach(el => {
@@ -422,8 +420,8 @@ slider.addEventListener('scroll', sliderState, {passive: true});
 $('#sPrev').addEventListener('click', () => slider.scrollBy({left: -step(), behavior: reduce ? 'auto' : 'smooth'}));
 $('#sNext').addEventListener('click', () => slider.scrollBy({left: step(), behavior: reduce ? 'auto' : 'smooth'}));
 slider.addEventListener('keydown', e => {
- if (e.key === 'ArrowRight') { e.preventDefault(); slider.scrollBy({left: step(), behavior: 'smooth'}); }
- if (e.key === 'ArrowLeft') { e.preventDefault(); slider.scrollBy({left: -step(), behavior: 'smooth'}); }
+ if (e.key === 'ArrowRight') { e.preventDefault(); slider.scrollBy({left: step(), behavior: reduce?'auto':'smooth'}); }
+ if (e.key === 'ArrowLeft') { e.preventDefault(); slider.scrollBy({left: -step(), behavior: reduce?'auto':'smooth'}); }
 });
 let drag = null, dragged = false;
 slider.addEventListener('pointerdown', e => {
@@ -442,7 +440,7 @@ const endDrag = () => {
  if (was) {
   const target = Math.round(slider.scrollLeft / step()) * step();
   slider.classList.remove('drag');
-  slider.scrollTo({left: target, behavior: 'smooth'});
+  slider.scrollTo({left: target, behavior: reduce?'auto':'smooth'});
  }
 };
 slider.addEventListener('pointerup', endDrag);
