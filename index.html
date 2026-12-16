@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-vwYmVpA0iOU2rdgHZaaMTZ+9vciv6au6HQoVMkNZNZk=' 'sha256-T+85SrcwL4rH8dFymTOhw92cIcPXUCQMcg4M4LLyZdU='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'self' https://open.spotify.com/embed/track/; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-vwYmVpA0iOU2rdgHZaaMTZ+9vciv6au6HQoVMkNZNZk=' 'sha256-T+85SrcwL4rH8dFymTOhw92cIcPXUCQMcg4M4LLyZdU='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bamboo Lounge · Cocktail bar, musica e serate a Bologna</title>
 <meta name="description" content="Bamboo Lounge Bistrot, Via Alfredo Testoni 5/A, Bologna. Drink, DJ set e serate da mercoledì a domenica, dalle 19. Serate su guest list, con tavolo prenotato o in lista dopo cena.">
@@ -25,7 +25,7 @@
 <link rel="apple-touch-icon" href="/assets/img/icon-180.png?v=796f4ce3">
 <link rel="preconnect" href="https://script.google.com">
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2?v=258a93fe" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=92809c93">
+<link rel="stylesheet" href="/assets/site.css?v=31cea3f6">
 <script>(function(d){d.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('rm');setTimeout(function(){if(!window.__bamboo)d.classList.add('ready')},3500)})(document.documentElement)</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BarOrPub","name":"Bamboo Lounge Bistrot","alternateName":"Bamboo Lounge","url":"https://bamboobologna.it/","image":"https://bamboobologna.it/assets/img/og.jpg?v=f5a714a5","telephone":"+39 371 660 9596","email":"bambooprenotazioni@gmail.com","address":{"@type":"PostalAddress","streetAddress":"Via Alfredo Testoni 5/A","postalCode":"40123","addressLocality":"Bologna","addressRegion":"BO","addressCountry":"IT"},"acceptsReservations":"https://bamboobologna.it/prenota/","hasMenu":"https://bamboobologna.it/drink","sameAs":["https://www.instagram.com/bamboo.bologna/"]}
@@ -75,8 +75,8 @@
 <section class="hero" id="hero">
  <div class="deck">
   <picture class="cover">
-   <source media="(max-width: 640px)" srcset="/assets/img/banco-matite-mobile.webp?v=29a1640c">
-   <img width="1536" height="1024" src="/assets/img/banco-matite.webp?v=bbff6d05" alt="" fetchpriority="high">
+   <source media="(max-width: 640px)" srcset="/assets/img/banco-matite-mobile.webp?v=82fcbf13">
+   <img width="1536" height="1024" src="/assets/img/banco-matite.webp?v=047c9ccb" alt="" fetchpriority="high">
   </picture>
   <div class="hero-in">
    <h1 class="wordmark"><span class="sr">Bamboo Lounge Bistrot</span><svg viewBox="0 0 3900 1429" fill="currentColor" aria-hidden="true"><use href="#logo"/></svg></h1>
@@ -86,20 +86,6 @@
    <a class="pill line" href="/prenota/?m=lista" data-book><span data-t="lCta">Entra in lista</span></a>
    <a class="menu-link" href="/drink"><span data-t="ctaDrinks">Drink list</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
   </div>
-  </div>
-  <div class="music">
-   <button id="trackToggle" type="button" aria-expanded="false" aria-controls="trackPanel" hidden>
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 10v4m4-8v12m4-15v18m4-14v10m4-12v14m4-9v4"/></svg>
-    <span>Silver Lines</span><span class="platform">Spotify</span>
-   </button>
-   <div id="trackPanel" hidden>
-    <iframe id="spotifyTrack" title="Silver Lines (feat. Emily Warren) · Spotify" width="100%" height="80" allow="encrypted-media; fullscreen; picture-in-picture" referrerpolicy="no-referrer"></iframe>
-    <div class="track-links">
-     <a id="openTrack" href="https://open.spotify.com/track/2qpkcHxt9Kc5RLf4f7HokU" rel="noopener noreferrer" target="_blank" data-t="openTrack">Apri su Spotify</a>
-     <button id="closeTrack" type="button" data-t="closeTrack">Chiudi</button>
-    </div>
-   </div>
-   <noscript><a href="https://open.spotify.com/track/2qpkcHxt9Kc5RLf4f7HokU" rel="noopener noreferrer" target="_blank">Silver Lines · Spotify</a></noscript>
   </div>
  </div>
  <div class="playbill">
@@ -246,6 +232,6 @@
 <script src="/assets/bamboo.js?v=e7deaac8" defer></script>
 <script src="/assets/drinks.js?v=b2e5b6e7" defer></script>
 
-<script src="/assets/site.js?v=8d2811a3" defer></script>
+<script src="/assets/site.js?v=c5143761" defer></script>
 </body>
 </html>

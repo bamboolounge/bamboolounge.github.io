@@ -23,7 +23,7 @@ const SHOW_NIGHTS = 10;
 const T = {
  it: {
   skip: 'Vai al contenuto', nNights: 'Eventi', nDrinks: 'Drink', nPlace: 'Il locale', nFind: 'Contatti', book: 'Prenota', menu: 'Menu',
-  openTrack:'Apri su Spotify', closeTrack:'Chiudi', loading:'Calendario eventi', hAddr: 'Via Testoni 5/A, Bologna', hDays: 'Mer–dom, dalle 19',
+  loading:'Calendario eventi', hAddr: 'Via Testoni 5/A, Bologna', hDays: 'Mer–dom, dalle 19',
   ctaBook: 'Prenota un tavolo', ctaDrinks: 'Drink list', scroll: 'Scorri', next: 'Prossima serata', tonight: 'Stasera', tomorrow: 'Domani',
   kNights: 'Calendario', tNights: 'Eventi', nightsLead: 'Le serate sono su guest list: prenota un tavolo o chiedi di entrare in lista.',
   allDates: 'Tutte le date', prev: 'Serate precedenti', nextN: 'Serate successive', drag: 'Trascina',
@@ -47,7 +47,7 @@ const T = {
  },
  en: {
   skip: 'Skip to content', nNights: 'Events', nDrinks: 'Drinks', nPlace: 'The venue', nFind: 'Find us', book: 'Book', menu: 'Menu',
-  openTrack:'Open in Spotify', closeTrack:'Close', loading:'Event calendar', hAddr: 'Via Testoni 5/A, Bologna', hDays: 'Wed–Sun, from 7 pm',
+  loading:'Event calendar', hAddr: 'Via Testoni 5/A, Bologna', hDays: 'Wed–Sun, from 7 pm',
   ctaBook: 'Book a table', ctaDrinks: 'Drink list', scroll: 'Scroll', next: 'Up next', tonight: 'Tonight', tomorrow: 'Tomorrow',
   kNights: 'Calendar', tNights: 'Events', nightsLead: 'Our nights run on a guest list: book a table or ask to get on the list.',
   allDates: 'All dates', prev: 'Earlier nights', nextN: 'Later nights', drag: 'Drag',
@@ -75,29 +75,6 @@ try { lang = localStorage.getItem('bamboo-lang') || ((navigator.language || 'it'
 if (lang !== 'en') lang = 'it';
 
 
-
-/* Il lettore remoto viene creato solo su richiesta. */
-const trackToggle = $('#trackToggle'), trackPanel = $('#trackPanel'), spotify = $('#spotifyTrack');
-function closeTrack(restoreFocus = false) {
- if (trackPanel.hidden) return;
- spotify.removeAttribute('src');
- trackPanel.hidden = true;
- trackToggle.hidden = false;
- trackToggle.setAttribute('aria-expanded','false');
- if (restoreFocus) trackToggle.focus();
-}
-trackToggle.hidden = false;
-trackToggle.addEventListener('click', () => {
- if (vid && !vid.muted) { vid.muted = true; sndLabel(); }
- trackToggle.setAttribute('aria-expanded','true');
- trackToggle.hidden = true;
- trackPanel.hidden = false;
- spotify.src = 'https://open.spotify.com/embed/track/2qpkcHxt9Kc5RLf4f7HokU?theme=0';
- $('#closeTrack').focus({preventScroll:true});
-});
-$('#closeTrack').addEventListener('click', () => closeTrack(true));
-trackPanel.addEventListener('keydown', e => { if(e.key==='Escape') closeTrack(true); });
-addEventListener('pagehide', () => closeTrack());
 
 /* La fascia in copertina usa solo le date prenotabili. */
 let bill = [], billIndex = 0;
@@ -419,7 +396,6 @@ document.addEventListener('click', e => {
  openDrawer(a.getAttribute('href'));
 });
 function openDrawer(href){
- closeTrack();
  const u = new URL(href, location.href);
  u.searchParams.set('embed', '1');
  u.searchParams.set('v','6');
@@ -488,7 +464,7 @@ if (vid && 'IntersectionObserver' in window) {
  }, {threshold: .35}).observe(vid);
 }
 function sndLabel(){ const snd = document.getElementById('reelSnd'), vid = document.getElementById('reelVid'); if (snd && vid) { const on = !vid.muted; snd.setAttribute('aria-pressed', String(on)); snd.classList.toggle('is-on', on); $('span', snd).textContent = T[lang][on ? 'sndOff' : 'sndOn']; } }
-if (snd && vid) snd.addEventListener('click', () => { vid.muted = !vid.muted; if (!vid.muted) { closeTrack(); vid.play().catch(() => {}); } sndLabel(); });
+if (snd && vid) snd.addEventListener('click', () => { vid.muted = !vid.muted; if (!vid.muted) { vid.play().catch(() => {}); } sndLabel(); });
 /* foto del locale: la piccola scorre un filo più veloce della grande */
 var PARS = null;
 function parTick(){
