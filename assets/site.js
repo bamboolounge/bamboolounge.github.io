@@ -450,7 +450,8 @@ document.addEventListener('click', e => {
 function openDrawer(href){
  const u = new URL(href, location.href);
  u.searchParams.set('embed', '1');
- if (frame.dataset.src !== u.href || frame.dataset.done) { delete frame.dataset.done; frame.src = u.href; frame.dataset.src = u.href; }
+ u.searchParams.set('v','6');
+ if (frame.dataset.src !== u.href || frame.dataset.done || frame.dataset.lang !== lang) { frame.dataset.lang=lang; delete frame.dataset.done; frame.src = u.href; frame.dataset.src = u.href; }
  clearTimeout(closeT);
  drawer.hidden = false;
  requestAnimationFrame(() => requestAnimationFrame(() => drawer.classList.add('on')));

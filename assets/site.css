@@ -67,7 +67,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 .burger span:first-child{top:18px}.burger span:nth-child(2){top:25px}
 .burger[aria-expanded=true] span:first-child{transform:translateY(3.5px) rotate(45deg)}
 .burger[aria-expanded=true] span:nth-child(2){transform:translateY(-3.5px) rotate(-45deg)}
-@media (max-width:920px){.nav,.top>.tools>.lang{display:none}.burger{display:block}.tools{gap:10px}.brand svg{width:80px}}
+@media (max-width:920px){.nav,.top>.tools>.lang{display:none}.burger{display:block}.nav+.tools{gap:10px;margin-left:auto}.brand svg{width:80px}}
 .menu{position:fixed;inset:0;z-index:39;background:var(--deep);display:flex;flex-direction:column;justify-content:space-between;gap:30px;overflow:auto;padding:calc(100px + env(safe-area-inset-top,0px)) var(--pad) calc(30px + env(safe-area-inset-bottom,0px))}
 .menu nav{display:flex;flex-direction:column}
 .menu nav a{padding:2px 0;font-size:clamp(46px,14vw,88px);font-weight:800;font-stretch:125%;letter-spacing:-.045em;line-height:1.04;text-decoration:none;opacity:0;transform:translateY(24px);transition:opacity .6s var(--ease),transform .8s var(--ease)}
@@ -103,7 +103,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 .hero-cta .pill.line:hover{background:var(--art);border-color:var(--ivory)}
 .next{position:relative;z-index:2;align-self:center;max-width:100%;margin:0 auto 24px;padding:11px 18px;font-size:14px;line-height:20px;text-decoration:none;color:var(--ivory);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:1px solid rgba(244,234,214,.34);border-radius:100px;background:#1a0809bc;transition:background .22s}
 .next:hover{background:var(--art)}
-.next::before{content:"";display:inline-block;width:10px;height:10px;vertical-align:1px;border-radius:50%;border:3px double var(--azz);margin-right:9px}
+.next::before{content:"";box-sizing:border-box;display:inline-block;width:10px;height:10px;vertical-align:1px;border-radius:50%;border:3px double var(--azz);margin-right:9px}
 .next b{font-weight:700;margin:0 6px}
 .next [data-t]{color:var(--flag);margin-right:3px}
 @media (prefers-reduced-motion:no-preference){
