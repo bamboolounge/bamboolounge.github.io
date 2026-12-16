@@ -412,6 +412,10 @@ h3.sec2{margin:22px 0 0;font-size:17px;font-weight:800;font-stretch:112%}
 @keyframes sk{from{background-position:100% 0}to{background-position:-100% 0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (hover:hover) and (pointer:fine){.row:hover,.nt:hover{background:var(--soft)}.pill:hover{filter:brightness(1.06)}}
+
+/* Bamboo management UI: mobile readability and keyboard access */
+@media(max-width:520px){.kpi4{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi4 b{font-size:clamp(17px,5vw,20px)}.tabs2 a{min-height:44px;display:flex;align-items:center;justify-content:center}.nightTools input,.nightTools select{font-size:16px}.sheet>div{overscroll-behavior:contain}.plist li{overflow-wrap:anywhere}}
+:focus-visible{outline:2px solid #7A2228;outline-offset:3px}.mtop :focus-visible,.bar :focus-visible{outline-color:var(--sky)}
 </style>
 <style>
 #promos{margin-bottom:26px;border:1px solid currentColor;border-radius:16px;padding:16px}
