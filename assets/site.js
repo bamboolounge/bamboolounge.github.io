@@ -1,7 +1,7 @@
 /* Bamboo Lounge · sito. Legge il calendario serate dallo stesso server delle prenotazioni e la drink list da assets/drinks.js.
    Niente cookie e niente statistiche: in memoria del browser resta solo la lingua (la stessa chiave di drink list e prenotazioni). */
 {
-window.__bamboo = true;
+
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const root = document.documentElement;
@@ -14,16 +14,9 @@ const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())
 const fromIso = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 
+const { CONTACT_WA, ENDPOINT, OPEN_DAYS, CLOSED, TIMES, SAME_DAY_UNTIL, LIST_SAME_DAY_UNTIL, CAPACITY, NIGHT_MAX, MAX_AHEAD_DAYS, RENAME, NO_BOOKING_EVENTS } = window.Bamboo;
 /* ================= CONFIGURAZIONE: uguale alla pagina /prenota ================= */
-const ENDPOINT = 'https://script.google.com/macros/s/AKfycbyup0K-Ax47_W6V7t8PPlKfhcSndTQp_Dv0ziS3rJmuCmx7FhwI0ik1_knVBswGGTTM/exec';
 const BOOK = '/prenota/';
-const OPEN_DAYS = [0, 3, 4, 5, 6];          /* 0=dom … 6=sab: lunedì e martedì chiuso */
-const CLOSED = [];                           /* date chiuse fuori dal calendario, es. ['2026-12-24'] */
-const TIMES = ['19:00', '19:30', '20:00', '20:30', '21:00', '21:30', '22:00', '22:30', '23:00', '23:30', '00:00'];
-const SAME_DAY_UNTIL = '21:00', LIST_SAME_DAY_UNTIL = '23:30';
-const CAPACITY = 60, NIGHT_MAX = 180, MAX_AHEAD_DAYS = 90;
-const RENAME = {'sofa events': 'Sofa'};
-const NO_BOOKING_EVENTS = ['fabulosa'];     /* serate di altri organizzatori: non compaiono */
 const SHOW_NIGHTS = 10;
 /* ============================================================================== */
 
@@ -38,21 +31,21 @@ const T = {
   cBook: 'Prenota', cList: 'Lista', cListOnly: 'Entra in lista', soldout: 'Sold out', tablesOut: 'Tavoli finiti', onlyList: 'Solo lista', onlyTables: 'Solo tavoli', noEvent: 'Bamboo Lounge',
   kDrinks: 'Bar', tDrinks: 'Drink', drinksLead: 'Classici, signature e bottiglie.', openDrinks: 'Tutta la drink list',
   from: 'da', nItems: n => n === 1 ? '1 drink' : n + ' drink', bottle: 'bottiglia', glass: 'calice',
-  kPlace: '', tPlace: "Inside", placeLead: "Bologna's loudest living room.",
-  placeP: 'Bamboo, amber light and vinyl on the decks. Come for the aperitivo, stay for the set. Wednesday to Sunday, in the heart of Bologna.',
+  kPlace: '', tPlace: "Inside", placeLead: "Dal primo drink al DJ set.",
+  placeP: 'Le luci si abbassano, il vinile gira. Si comincia con un aperitivo in via Testoni e si resta per la musica.',
   f1: 'serate a settimana, da mercoledì a domenica', f2: 'si aprono i tavoli, ultimo arrivo a mezzanotte', f3: "il tavolo è tuo per un'ora e mezza",
   altTable: 'Un tavolino tra le piante, con la lampada accesa', altCorner: 'Un cocktail appena servito sul bancone', reelLbl: 'Una serata a Bamboo', sndOn: 'alza il volume', sndOff: 'togli l\'audio',
   kHow: 'Tavoli e lista', tHow: 'Prenota',
   s1t: 'Scegli la serata', s1p: 'Tavoli dalle 19, ultimo arrivo a mezzanotte.',
   s2t: 'Quanti siete, a che ora', s2p: "Il tavolo è tuo per un'ora e mezza.",
-  s3t: 'Confermi su WhatsApp', s3p: 'Senza conferma la richiesta non vale.',
-  s4t: 'QR alla porta', s4p: 'Mostri il QR alla porta e sei dentro.',
+  s3t: 'Invia su WhatsApp', s3p: 'Premi Invia nella chat e attendi la conferma del Bamboo.',
+  s4t: 'QR alla porta', s4p: 'Dopo la conferma, mostra il tuo biglietto all’ingresso.',
   lT: 'Niente tavolo? Chiedi la guest list', lP: 'Per il dopo cena. Posti limitati, fino a 5 persone per lista.', lCta: 'Entra in lista',
   kFind: '', tFind: 'Ci trovi qui', hours: 'Orari', hoursP: 'Mercoledì–domenica, dalle 19.', hoursP2: 'Lunedì e martedì si riposa.',
   contacts: 'Scrivici', dir: 'Come arrivi', dirCta: 'Apri la mappa',
-  resp: 'Bevi responsabilmente. Alcol solo dai 18 anni in su.', priv: 'Privacy', close: 'Chiudi', bookTitle: 'Prenota un tavolo',
+  resp: 'Bevi responsabilmente. Alcol solo dai 18 anni in su.', priv: 'Privacy', close: 'Chiudi', bookTitle: 'Tavoli e lista',
   marq: ['Via Testoni 5/A', 'Mer–dom', 'Dalle 19', 'Guest list e tavoli'],
-  title: 'Bamboo Lounge · Bologna', locale: 'it-IT'
+  title: 'Bamboo Lounge · Cocktail bar, musica e serate a Bologna', locale: 'it-IT'
  },
  en: {
   skip: 'Skip to content', nNights: 'Events', nDrinks: 'Drinks', nPlace: 'Inside', nFind: 'Find us', book: 'Book', menu: 'Menu',
@@ -71,30 +64,27 @@ const T = {
   kHow: 'Tables and list', tHow: 'Book',
   s1t: 'Pick your night', s1p: 'Tables from 7 pm, last arrival at midnight.',
   s2t: 'How many, what time', s2p: 'The table is yours for an hour and a half.',
-  s3t: 'Confirm on WhatsApp', s3p: 'No confirmation, no booking.',
-  s4t: 'QR at the door', s4p: 'Show your QR at the door and you are in.',
+  s3t: 'Send on WhatsApp', s3p: 'Tap Send in the chat and wait for Bamboo to confirm.',
+  s4t: 'QR at the door', s4p: 'Once confirmed, show your ticket at the door.',
   lT: 'No table? Get on the guest list', lP: 'For after dinner. Limited spots, up to 5 people per list.', lCta: 'Get on the list',
   kFind: '', tFind: 'Find us', hours: 'Hours', hoursP: 'Wednesday to Sunday, from 7 pm.', hoursP2: 'Monday and Tuesday we rest.',
   contacts: 'Hit us up', dir: 'Getting here', dirCta: 'Open the map',
-  resp: 'Drink responsibly. Alcohol 18+ only.', priv: 'Privacy', close: 'Close', bookTitle: 'Book a table',
+  resp: 'Drink responsibly. Alcohol 18+ only.', priv: 'Privacy', close: 'Close', bookTitle: 'Tables and guest list',
   marq: ['Via Testoni 5/A', 'Wed–Sun', 'From 7 pm', 'Guest list & tables'],
-  title: 'Bamboo Lounge · Bologna', locale: 'en-GB'
+  title: 'Bamboo Lounge · Drinks and DJ nights in Bologna', locale: 'en-GB'
  }
 };
 let lang = 'it';
 try { lang = localStorage.getItem('bamboo-lang') || ((navigator.language || 'it').toLowerCase().startsWith('it') ? 'it' : 'en'); } catch (e) {}
-if (!T[lang]) lang = 'it';
+if (lang !== 'en') lang = 'it';
 
 
-/* ---------- il bosco: file di bambù a profondità diverse, ci cammini in mezzo scorrendo ---------- */
+
 /* sfondo: la bottigliera. Scrollando ci avanzi dentro (zoom verso gli archi), il mouse la sposta appena */
-const forest = $('#forest'), bar = $('#bar');
-if (bar) { const on = () => forest.classList.add('on'); bar.complete ? on() : bar.addEventListener('load', on, {once: true}); }
-function buildForest(){}
-let swayT = 0;
+const bar = $('#bar');
 function forestTick(p, mx){
  if (!bar) return;
- const s = 1.06 + p * .6 + (reduce ? 0 : Math.sin(swayT * .35) * .006);
+ const s = 1.06 + p * .6;
  const tx = (mx || 0) * -14;
  bar.style.transform = `translate3d(${tx.toFixed(1)}px,${(-p * 2).toFixed(2)}%,0) scale(${s.toFixed(4)})`;
 }
@@ -118,7 +108,7 @@ const marqEl = $('#marq');
 let marqX = 0, marqRun = 0, marqDir = -1, marqBoost = 0, marqOn = false, marqLastY = window.scrollY, marqLastT = 0;
 if (!reduce && 'IntersectionObserver' in window) {
  marqEl.classList.add('live');
- new IntersectionObserver(([en]) => { marqOn = en.isIntersecting; }, {rootMargin: '100px 0px'}).observe(marqEl);
+ new IntersectionObserver(([en]) => { marqOn = en.isIntersecting; if (marqOn) scheduleFrame(); }, {rootMargin: '100px 0px'}).observe(marqEl);
 }
 function marqTick(t){
  const dt = Math.min(50, t - (marqLastT || t)); marqLastT = t;
@@ -150,7 +140,7 @@ $$('[data-lang]').forEach(b => b.addEventListener('click', () => {
 }));
 
 /* ---------- serate dal calendario (stesse regole della pagina /prenota) ---------- */
-let EV = {}, CAL = {}, AV = {}, LI = {}, evState = 'loading';
+let EV = {}, CAL = {}, AV = {}, LI = {}, NIGHT = null, evState = 'loading';
 const nowRome = () => new Date(new Date().toLocaleString('en-US', {timeZone: 'Europe/Rome'}));
 const tidy = s => /[a-zà-ù]/.test(s) ? s : s.toLowerCase().replace(/(^|[\s(\-\/])([a-zà-ù])/g, (m, a, b) => a + b.toUpperCase());
 const rename = n => RENAME[String(n).trim().toLowerCase()] || n;
@@ -176,14 +166,15 @@ function slotsFor(v){
  return TIMES.filter(tm => ord(tm) >= lim);
 }
 const listFree = v => LI[v] != null ? LI[v] : NIGHT_MAX;
-const freeAt = (v, tm) => { const m = AV[v]; return Math.min(m && m[tm] != null ? m[tm] : CAPACITY, listFree(v)); };
+const nightFree = v => NIGHT ? (NIGHT[v] ?? NIGHT_MAX) : listFree(v);
+const freeAt = (v, tm) => { const m = AV[v]; return Math.min(m && m[tm] != null ? m[tm] : CAPACITY, nightFree(v)); };
 function nightsList(count){
  const out = [], d = firstNight('any'), ft = iso(firstNight('table'));
  for (let i = 0; out.length < count && i < MAX_AHEAD_DAYS; i++, d.setDate(d.getDate() + 1)) {
   if (!isOpen(d, 'any')) continue;
   const v = iso(d);
   const table = isOpen(d, 'table') && v >= ft && !slotsFor(v).every(tm => freeAt(v, tm) < 1);
-  const list = isOpen(d, 'list') && listFree(v) > 0;
+  const list = isOpen(d, 'list') && Math.min(listFree(v),nightFree(v)) > 0;
   out.push({d: new Date(d), v, table, list, s: CAL[v] && CAL[v].s});
  }
  return out;
@@ -198,7 +189,18 @@ function relLabel(d){
 const ARR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 function renderNights(){
  if (evState === 'loading') return;
- const t = T[lang], ns = nightsList(SHOW_NIGHTS);
+ const t = T[lang], ns = evState==='err' ? [] : nightsList(SHOW_NIGHTS);
+ const info=$('#calInfo'), en=lang==='en';
+ info.hidden=ns.length>0;
+ $('#slider').hidden=!ns.length;
+ $('.slider-ctl').hidden=!ns.length;
+ if(!ns.length){
+   info.innerHTML=(evState==='err' ? (en?'Calendar unavailable.':'Calendario non disponibile.') : (en?'No dates available.':'Nessuna data disponibile.'))+
+     ' <button type="button">'+(en?'Retry':'Riprova')+'</button> <a href="https://wa.me/'+CONTACT_WA+'">WhatsApp</a>';
+   const retry=info.querySelector('button');
+   retry.onclick=()=>{retry.disabled=true;loadEvents()};
+ }
+
  $('#slider').innerHTML = ns.map(n => {
   const e = evOf(n.v), rel = relLabel(n.d), today = rel === t.tonight;
   const name = e && (e.name || e.note), note = e && e.name && e.note ? e.note : '';
@@ -209,14 +211,14 @@ function renderNights(){
   const label = `${wd} ${n.d.getDate()} ${mon}, ${name || t.noEvent}`;
   let act;
   if (full) act = `<span class="c-go">${esc(t.soldout)}</span>`;
-  else if (n.table) act = `<a class="c-go" href="${bookHref(n.v)}" data-book draggable="false" aria-label="${esc(t.cBook + ': ' + label)}">${esc(t.cBook)}${ARR}</a>` + (n.list ? `<a class="c-li" href="${bookHref(n.v, 1)}" data-book draggable="false">${esc(t.cList)}</a>` : '');
+  else if (n.table) act = `<a class="c-go" href="${bookHref(n.v)}" data-book draggable="false" aria-label="${esc(t.cBook + ': ' + label)}">${esc(t.cBook)}${ARR}</a>` + (n.list ? `<a class="c-li" aria-label="${esc(t.cList+': '+label)}" href="${bookHref(n.v, 1)}" data-book draggable="false">${esc(t.cList)}</a>` : '');
   else act = `<a class="c-go" href="${bookHref(n.v, 1)}" data-book draggable="false" aria-label="${esc(t.cListOnly + ': ' + label)}">${esc(t.cListOnly)}${ARR}</a>`;
   return `<article class="card${today ? ' today' : ''}${full ? ' full' : ''}"><div class="c-top"><span>${esc(wd)}</span>${rel ? `<span class="c-rel">${esc(rel)}</span>` : ''}</div>`
    + `<p class="c-day">${n.d.getDate()}</p><p class="c-mon">${esc(mon)}</p><div class="c-cut" aria-hidden="true"></div>`
    + `<h3 class="c-ev${name ? '' : ' none'}${(e && e.name) || !name ? ' fmt' : ''}">${esc(name || t.noEvent)}</h3>${note ? `<p class="c-note">${esc(note)}</p>` : ''}`
    + `${st || full ? `<p class="c-st">${esc(full ? t.soldout : st)}</p>` : ''}<div class="c-act">${act}</div></article>`;
  }).join('');
- const first = ns[0], nx = $('#next');
+ const first = ns.find(n=>n.table||n.list), nx = $('#next');
  if (first) {
   const e = evOf(first.v), rel = relLabel(first.d);
   const when = rel || cap(first.d.toLocaleDateString(t.locale, {weekday: 'long', day: 'numeric', month: 'short'}));
@@ -224,22 +226,58 @@ function renderNights(){
   nx.href = first.table ? bookHref(first.v) : first.list ? bookHref(first.v, 1) : BOOK;
   nx.hidden = false;
  } else nx.hidden = true;
+ decorate();
+ renderPromo();
+ const items=ns.filter(n=>evOf(n.v)?.name).map(n=>({
+  '@type':'Event',name:evOf(n.v).name,startDate:n.v,
+  url:'https://bamboobologna.it/?serata='+n.v,
+  location:{'@type':'Place',name:'Bamboo Lounge Bistrot',address:JSON.parse($('script[type="application/ld+json"]').textContent).address}
+ }));
+ let schema=$('#eventData');
+ if(!schema){schema=document.createElement('script');schema.id='eventData';schema.type='application/ld+json';document.head.append(schema)}
+ schema.textContent=JSON.stringify({'@context':'https://schema.org','@graph':items});
  sliderState();
  if (io) io.observe($('#slider'));
 }
+const promoDate=new URLSearchParams(location.search).get('serata');
+if(/^\d{4}-\d{2}-\d{2}$/.test(promoDate||'')){
+ $('#promoNight').hidden=false;
+ $('#promoNight').innerHTML='<div><p>Bamboo Lounge · Bologna</p><h2 id="promoTitle" aria-busy="true">'+(lang==='it'?'Serata…':'Event…')+'</h2></div>';
+}
+function renderPromo(){
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(promoDate||''))return;
+ const el=$('#promoNight'), en=lang==='en';
+ const n=evState==='ok' && nightsList(MAX_AHEAD_DAYS).find(x=>x.v===promoDate);
+ const e=n && evOf(n.v), title=e?.name||'Bamboo Lounge';
+ const day=n?n.d.toLocaleDateString(T[lang].locale,{weekday:'long',day:'numeric',month:'long'}):'';
+ el.hidden=false;
+ document.title=title+' · '+(day?day+' · ':'')+'Bamboo Bologna';
+ el.innerHTML='<div><p>Bamboo Lounge · Bologna</p><h2 class="fmt" id="promoTitle">'+esc(title)+'</h2><p>'+
+  esc(n?day:(en?'Date unavailable':'Data non disponibile'))+'</p><p>Via Alfredo Testoni 5/A</p>'+
+  (n&&n.table?'<a data-book href="'+bookHref(n.v)+'">'+(en?'Book a table':'Prenota un tavolo')+'</a>':'')+
+  (n&&n.list?'<a data-book href="'+bookHref(n.v,1)+'">'+(en?'Guest list':'Entra in lista')+'</a>':'')+
+  (n&&!n.table&&!n.list?'<p>Sold out</p>':'')+
+  '<a href="#serate">'+(en?'Other dates':'Altre date')+'</a></div>';
+ decorate();
+}
+function decorate(){
+ const tags=Bamboo.campaign();
+ if(!Object.keys(tags).length) return;
+ $$('a[data-book]').forEach(a=>{const u=new URL(a.href);if(u.origin!==location.origin)return;
+ Object.entries(tags).forEach(([k,v])=>u.searchParams.set(k,v));a.href=u.href;});
+}
+decorate();
 async function loadEvents(){
  try {
   const c = JSON.parse(sessionStorage.getItem('bamboo-events') || 'null');
-  if (c && Date.now() - c.at < 6e4) { EV = c.ev || {}; CAL = c.ca || {}; AV = c.av || {}; LI = c.ls || {}; evState = 'ok'; renderNights(); measure(); return; }
+  if (c && Date.now() - c.at < 6e4) { EV = c.ev || {}; CAL = c.ca || {}; AV = c.av || {}; LI = c.ls || {}; NIGHT = c.nt || null; evState = 'ok'; renderNights(); measure(); return; }
  } catch (e) {}
  try {
-  const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 12000);
-  const j = await (await fetch(ENDPOINT + '?events=1', {signal: ctl.signal})).json();
-  clearTimeout(to);
-  if (!j || !j.ok) throw new Error('events');
-  EV = j.events || {}; CAL = j.cal || {}; AV = j.avail || {}; LI = j.list || {}; evState = 'ok';
-  try { sessionStorage.setItem('bamboo-events', JSON.stringify({at: Date.now(), ev: EV, ns: 'cal' in j, ca: CAL, vf: !!j.verify, vm: j.vmin || 10, av: AV, ls: LI})); } catch (e) {}
- } catch (e) { evState = 'err'; }       /* senza calendario: le serate dei giorni di apertura, come fa la pagina /prenota */
+  const j = await Bamboo.read(ENDPOINT + '?events=1');
+  if(!j.events) throw Error('events');
+  EV = j.events || {}; CAL = j.cal || {}; AV = j.avail || {}; LI = j.list || {}; NIGHT = j.night || null; evState = 'ok';
+  try { sessionStorage.setItem('bamboo-events', JSON.stringify({at: Date.now(), campaigns:j.campaigns===true, ev: EV, ns: 'cal' in j, ca: CAL, vf: !!j.verify, vm: j.vmin || 10, av: AV, ls: LI, nt:NIGHT})); } catch (e) {}
+ } catch (e) { evState = 'err'; }
  renderNights(); measure();
 }
 
@@ -277,10 +315,6 @@ function watchReveal(){ $$('[data-r], .ttl, .stairs, .steps, .foot-logo').forEac
 
 /* ---------- scroll: copertina, palla, manifesto, testata ---------- */
 const hero = $('#hero'), heroIn = $('#heroIn'), man = $('#manifesto'), manP = $('#man'), top = $('#top');
-let lenis = null;
-if (!reduce && window.Lenis) {
- try { lenis = new window.Lenis({lerp: .1, smoothWheel: true, syncTouch: false, wheelMultiplier: 1}); } catch (e) { lenis = null; }
-}
 let vh = innerHeight, heroH = 1, manTop = 0, manH = 1, textTop = 0, textH = 1, lastY = -1, manDirty = true, stageOff = false;
 /* i titoli grandi stanno sempre su una riga: se la colonna è stretta (o il titolo inglese è più lungo) si rimpiccioliscono */
 const meas = document.createElement('span');
@@ -301,10 +335,10 @@ function fitTitles(){
 function measure(){
  fitTitles();
  vh = innerHeight;
- heroH = hero.offsetHeight;
+ heroH = hero.offsetHeight + hero.offsetTop;
  manTop = man.offsetTop; manH = man.offsetHeight;
  textTop = manTop + manP.offsetTop; textH = manP.offsetHeight;
- lastY = -1;
+ lastY = -1; scheduleFrame();
 }
 function scrollTick(){
  const y = window.scrollY;
@@ -314,7 +348,7 @@ function scrollTick(){
  const span = Math.max(1, heroH + manH - vh);
  const p = clamp(y / span, 0, 1);
  if (!reduce) {
-  lastP = p; forestTick(p, mouseX);
+  forestTick(p, mouseX);
   $('#dim').style.opacity = clamp((p - .35) / .35, 0, 1) * .72;
   const hp = clamp(y / (heroH * .7), 0, 1);
   heroIn.style.transform = hp ? `translate3d(0,${(-hp * 110).toFixed(1)}px,0)` : '';
@@ -329,18 +363,22 @@ function scrollTick(){
  const off = y > manTop + manH + 4;
  if (off !== stageOff) { stageOff = off; root.classList.toggle('stage-off', off); }
 }
-let lastP = 0, lastSway = 0;
-function loop(t){
- if (lenis) lenis.raf(t);
- if (!reduce && !stageOff && t - lastSway > 33) { lastSway = t; swayT = t / 1000; forestTick(lastP, mouseX); }
- if (Math.abs(mouseT - mouseX) > .002) { mouseX += (mouseT - mouseX) * .06; lastY = -1; }
- scrollTick();
- marqTick(t);
- requestAnimationFrame(loop);
+// A pagina ferma e nastro fuori schermo non avviare altri fotogrammi.
+let queued = false, mouseX = 0, mouseT = 0;
+function scheduleFrame(){
+ if (!queued) { queued = true; requestAnimationFrame(loop); }
 }
-let mouseX = 0, mouseT = 0;
-addEventListener('resize', () => { buildForest(); measure(); sliderState(); marqRun = 0; }, {passive: true});
-if (fine && !reduce) addEventListener('pointermove', e => { mouseT = e.clientX / innerWidth * 2 - 1; }, {passive: true});
+function loop(t){
+ queued = false;
+ const moving = Math.abs(mouseT - mouseX) > .002;
+ if (moving) { mouseX += (mouseT - mouseX) * .1; lastY = -1; }
+ scrollTick();
+ if (marqOn) marqTick(t);
+ if (marqOn || moving) scheduleFrame();
+}
+addEventListener('scroll', scheduleFrame, {passive:true});
+addEventListener('resize', () => {  measure(); sliderState(); marqRun = 0; }, {passive: true});
+if (fine && !reduce) addEventListener('pointermove', e => { if(!stageOff){mouseT = e.clientX / innerWidth * 2 - 1; scheduleFrame();} }, {passive: true});
 
 /* ancore: scorrimento morbido con la testata davanti */
 document.addEventListener('click', e => {
@@ -350,7 +388,7 @@ document.addEventListener('click', e => {
  if (!el) return;
  e.preventDefault();
  closeMenu();
- if (lenis) lenis.scrollTo(el, {offset: -60, duration: 1.4}); else el.scrollIntoView({behavior: reduce ? 'auto' : 'smooth'});
+ el.scrollIntoView({behavior: reduce ? 'auto' : 'smooth'});
 });
 
 /* sezione attiva nel menu */
@@ -412,50 +450,67 @@ document.addEventListener('click', e => {
 function openDrawer(href){
  const u = new URL(href, location.href);
  u.searchParams.set('embed', '1');
- if (frame.dataset.src !== u.href) { frame.src = u.href; frame.dataset.src = u.href; }
+ if (frame.dataset.src !== u.href || frame.dataset.done) { delete frame.dataset.done; frame.src = u.href; frame.dataset.src = u.href; }
  clearTimeout(closeT);
  drawer.hidden = false;
  requestAnimationFrame(() => requestAnimationFrame(() => drawer.classList.add('on')));
  lastFocus = document.activeElement;
- if (lenis) lenis.stop();
- $('#main').inert = true; top.inert = true;
+ document.body.style.overflow = 'hidden';
+ $('.foot').inert=true; $('#main').inert = true; top.inert = true;
  $('.drawer-x').focus({preventScroll: true});
 }
+addEventListener('message',e=>{
+ if(e.origin!==location.origin || e.source!==frame.contentWindow || e.data?.bamboo!=='requested') return;
+ frame.dataset.done='1';
+ loadEvents();
+});
+// Nel riquadro desktop solo URL precompilati indirizzati al numero del locale.
+addEventListener('message',e=>{
+ if(e.origin!==location.origin || e.source!==frame.contentWindow || drawer.hidden ||
+    e.data?.bamboo!=='openWhatsApp' || typeof e.data.url!=='string') return;
+ try{
+  const u=new URL(e.data.url);
+  if(u.origin!=='https://wa.me' || u.pathname!=='/'+CONTACT_WA || u.username || u.password) return;
+  const message=u.searchParams.get('text');
+  if(!message || message.length>1800) return;
+  location.assign('https://wa.me/'+CONTACT_WA+'?text='+encodeURIComponent(message));
+ }catch(e){ /* Il pulsante WhatsApp resta utilizzabile. */ }
+});
 function closeDrawer(){
  if (drawer.hidden) return;
  drawer.classList.remove('on');
  closeT = setTimeout(() => { drawer.hidden = true; }, 400);
- if (lenis) lenis.start();
- $('#main').inert = false; top.inert = false;
- if (lastFocus) lastFocus.focus({preventScroll: true});
+ document.body.style.overflow = '';
+ $('.foot').inert=false; $('#main').inert = false; top.inert = false;
+ if (lastFocus) (lastFocus.isConnected ? lastFocus : $('#slider')).focus({preventScroll: true});
 }
 drawer.addEventListener('click', e => { if (e.target.closest('[data-close]')) closeDrawer(); });
 addEventListener('keydown', e => { if (e.key === 'Escape') { closeDrawer(); closeMenu(); } });
-addEventListener('message', e => { if (e.origin === location.origin && e.data && e.data.bamboo === 'close') closeDrawer(); });
+addEventListener('message', e => { if (e.origin === location.origin && e.source === frame.contentWindow && e.data && e.data.bamboo === 'close') closeDrawer(); });
 
 /* ---------- menu del telefono ---------- */
 const menu = $('#menu'), burger = $('#burger');
 function openMenu(){
  menu.hidden = false; burger.setAttribute('aria-expanded', 'true');
  requestAnimationFrame(() => requestAnimationFrame(() => menu.classList.add('on')));
- if (lenis) lenis.stop(); document.body.style.overflow = 'hidden';
+ document.body.style.overflow = 'hidden';
  const first = $('nav a', menu); if (first) first.focus({preventScroll: true});
 }
 function closeMenu(){
  if (menu.hidden) return;
  menu.classList.remove('on'); menu.hidden = true; burger.setAttribute('aria-expanded', 'false');
- if (lenis) lenis.start(); document.body.style.overflow = '';
+ document.body.style.overflow = '';
 }
 burger.addEventListener('click', () => menu.hidden ? openMenu() : closeMenu());
 
 /* ---------- avvio ---------- */
-buildForest();
+
 if (reduce) forestTick(0, 0);
 /* video: parte solo quando è a schermo e si ferma quando esce; con "riduci movimento" resta la copertina */
 const vid = $('#reelVid'), snd = $('#reelSnd');
 if (vid && 'IntersectionObserver' in window) {
  new IntersectionObserver(([en]) => {
-  if (en.isIntersecting) { if (!reduce || !vid.muted) vid.play().catch(() => {}); }
+  if (en.isIntersecting && en.intersectionRatio >= .35) { if ((!reduce && !navigator.connection?.saveData) || !vid.muted) vid.play().catch(() => {}); }
   else vid.pause();
  }, {threshold: .35}).observe(vid);
 }
@@ -469,11 +524,12 @@ function parTick(){
   const k = +el.dataset.par, c = clamp(r.top + r.height / 2 - vh / 2, -vh * .7, vh * .7); el.style.transform = `translate3d(0,${(-c * k).toFixed(1)}px,0) scale(1.14)`; });
 }
 applyLang();
+window.__bamboo=true;
 watchReveal();
 measure();
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
 addEventListener('load', measure);
-requestAnimationFrame(loop);
-setTimeout(() => { heroIn.classList.add('on'); $('#next').classList.add('on'); }, reduce ? 0 : 700);
+scheduleFrame();
+addEventListener('pageshow',e=>{ if(e.persisted){measure(); if(drawer.hidden) loadEvents();} });
 loadEvents();
 }

@@ -2,6 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-CDqNv+/5F0ZDm5XYuB9zDi1pTC+Yj6lx79RP5+NUZo8='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
@@ -412,7 +413,13 @@ h3.sec2{margin:22px 0 0;font-size:17px;font-weight:800;font-stretch:112%}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (hover:hover) and (pointer:fine){.row:hover,.nt:hover{background:var(--soft)}.pill:hover{filter:brightness(1.06)}}
 </style>
-</head>
+<style>
+#promos{margin-bottom:26px;border:1px solid currentColor;border-radius:16px;padding:16px}
+#promos summary{cursor:pointer;font-weight:700}
+#promoForm{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:16px;align-items:end;margin:18px 0}
+#promoForm input,#promoForm select{display:block;width:100%;margin-top:5px;padding:10px;border-radius:8px;background:#fff;color:#170707;font:inherit}
+#promoOut{overflow-wrap:anywhere;user-select:all}
+</style></head>
 <body>
 <div class="busy" id="busy" hidden></div>
 
@@ -421,7 +428,7 @@ h3.sec2{margin:22px 0 0;font-size:17px;font-weight:800;font-stretch:112%}
  <div class="mark">Bamboo</div>
  <div>
   <h1 id="lockT">Il gestionale si apre col tuo link personale</h1>
-  <p id="lockP">Apri il link che ti ha mandato Matteo da questo telefono: resta abilitato e la prossima volta basta questa pagina.</p>
+  <p id="lockP">Apri il link che hai ricevuto dal responsabile da questo telefono: resta abilitato e la prossima volta basta questa pagina.</p>
  </div>
 </section>
 
@@ -462,6 +469,18 @@ h3.sec2{margin:22px 0 0;font-size:17px;font-weight:800;font-stretch:112%}
   </div></div>
   <div class="wrap">
    <div class="sec">
+    <details id="promos" hidden>
+    <summary>Link per serate e PR</summary>
+    <form id="promoForm">
+      <label>Serata<input type="date" name="serata" required></label>
+      <label>Canale<select name="utm_source"><option>instagram</option><option>whatsapp</option><option>newsletter</option><option>qr</option></select></label>
+      <label>Campagna<input name="utm_campaign" placeholder="mirage" required maxlength="32" pattern="[a-zA-Z][a-zA-Z0-9_\-]{0,31}"></label>
+      <label>Codice PR facoltativo<input name="pr" placeholder="pr01" maxlength="32" pattern="[a-zA-Z][a-zA-Z0-9_\-]{0,31}"></label>
+      <button class="pill solid">Crea e copia link</button>
+    </form>
+    <p>Usa solo codici pubblici, senza dati personali. Verifica la serata prima di condividere.</p>
+    <output id="promoOut" aria-live="polite"></output>
+    </details>
     <h2>Prossime serate</h2>
     <p class="lead">Persone già dentro rispetto al tetto. Petrolio i tavoli, azzurro la lista.</p>
     <div class="strip" id="hNext"></div>
@@ -613,18 +632,16 @@ h3.sec2{margin:22px 0 0;font-size:17px;font-weight:800;font-stretch:112%}
 <div class="sheet" id="sheet" hidden><div role="dialog" aria-modal="true" aria-labelledby="shTitle" id="shBody"></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="/assets/bamboo.js?v=e7deaac8"></script>
 <script>
 'use strict';
 /* ====================== configurazione ====================== */
-const API = {
-  book: 'https://script.google.com/macros/s/AKfycbyup0K-Ax47_W6V7t8PPlKfhcSndTQp_Dv0ziS3rJmuCmx7FhwI0ik1_knVBswGGTTM/exec',
-  soci: 'https://script.google.com/macros/s/AKfycbx4Lj5kHsn4rm6hZqg_GaAKIlV_0k-zR4TVTzR_iq1F_T7AOVEOS-nPtQ-Uvp8kegnt/exec'
-};
+const API = { book: Bamboo.ENDPOINT, soci: '' };
 const LINKS = {
   prenota: 'https://bamboobologna.it/prenota/', drink: 'https://bamboobologna.it/drink', privacy: 'https://bamboobologna.it/prenota/privacy.html',
-  sociSheet: 'https://docs.google.com/spreadsheets/d/1aeIM0JTs1nMPRVCm7iU5mhbFBocRb0dZI8uGVNnsU1Y/edit'
 };
-const KEY = 'bamboo_gest', SOCI = ['Matteo', 'Davide', 'Raffaele'];
+const KEY = 'bamboo_gest';
+let SOCI = [];
 const COST_CATS = ['Personale bar e sala', 'Sicurezza', 'Guardaroba', 'Pulizie', 'SIAE', 'PR e liste', 'DJ e artisti', 'Service audio e luci',
   'Promozione e social', 'Grafiche, foto e video', 'Forniture e consumabili', 'Noleggi', 'Trasporti', 'Commissioni POS', 'Allestimenti',
   'Attrezzatura', 'Lavori e manutenzione', 'Altro'];
@@ -705,6 +722,12 @@ let TOK = '', ME = null;
   if (u.searchParams.has('k')) { u.searchParams.delete('k'); history.replaceState(null, '', u.pathname + u.search + u.hash); }   /* il codice non resta nell'indirizzo */
   TOK = store.get(KEY);
 })();
+// Una disconnessione o un cambio di account in un’altra scheda invalida questa vista.
+function checkSession() {
+  if (TOK && store.get(KEY) !== TOK) { lockOut('none'); location.replace(location.pathname); }
+}
+addEventListener('storage', e=>{ if (e.key===KEY || e.key===null) checkSession(); });
+addEventListener('pageshow', e=>{ if(e.persisted) checkSession(); });
 const socio = () => ME && ME.role === 'socio';
 const oper = () => ME && ME.role === 'oper';   /* operatore all'ingresso: solo Ingresso e Serata in lettura */
 const roleTxt = () => socio() ? 'socio' : oper() ? 'operatore all\'ingresso' : 'collaboratore';
@@ -714,7 +737,7 @@ function lockOut(kind) {
   $('lock').hidden = false;
   if (kind === 'revoked') {
     $('lockT').textContent = 'Questo link non è più attivo';
-    $('lockP').textContent = 'È stato sostituito o disattivato. Chiedi a Matteo il link nuovo e aprilo da questo telefono.';
+    $('lockP').textContent = 'È stato sostituito o disattivato. Chiedi al responsabile il link nuovo e aprilo da questo telefono.';
     ['bamboo_gest_dash', 'bamboo_gest_me'].forEach(x => store.set(x, null));   /* i dati salvati sul telefono spariscono subito */
     ME = null; DASH = null; MONEY = null; closeSheet();
   } else if (kind === 'off') {
@@ -739,7 +762,7 @@ function applyRole() {
 }
 function signOut() {
   store.set(KEY, null); ['bamboo_gest_dash', 'bamboo_gest_me'].forEach(x => store.set(x, null));
-  TOK = ''; ME = null; closeSheet(); lockOut('off');
+  TOK = ''; ME = null; DASH = MONEY = null; closeSheet(); lockOut('off'); location.replace(location.pathname);
 }
 $('railOff').addEventListener('click', () => armOnce($('railOff'), 'Tocca di nuovo per disattivare', signOut));
 
@@ -748,6 +771,7 @@ let pending = 0;
 function busy(on) { pending += on ? 1 : -1; $('busy').hidden = pending <= 0; }
 const WRITES = ['setStatus', 'saveDay', 'add', 'saveNight', 'saveFormat', 'saveProp', 'saveCost', 'delCost', 'saveRimborso', 'delRimborso'];
 async function call(which, fn, a) {
+  if (!API[which]) throw Error('Servizio non disponibile');
   const body = which === 'book' ? { g: 1, k: TOK, fn: fn, a: a || [] } : { k: TOK, fn: fn, a: a || [] };
   const ctl = window.AbortController ? new AbortController() : null, timer = ctl ? setTimeout(() => ctl.abort(), 35000) : 0;   /* alla porta non si aspetta all'infinito */
   const late = () => new Error(WRITES.indexOf(fn) >= 0 ? 'Il server non ha risposto in tempo: ricarica e controlla se la modifica è passata' : 'Il server non risponde: riprova tra poco');
@@ -884,15 +908,13 @@ function countUp(el, to) {
 /* ====================== STASERA ====================== */
 let DASH = null, MONEY = null, homeT = 0;
 function loadHome(force) {
-  const cached = store.get('bamboo_gest_dash');
-  if (!DASH && cached) { try { const c = JSON.parse(cached); DASH = c.d; MONEY = socio() ? c.m : null; paintHome(true); } catch (e) { /* cache rotta: pazienza */ } }
   if (!force && DASH && Date.now() - homeT < 45000) return;
   homeT = Date.now();
   const jobs = [call('book', 'dash').then(d => { DASH = d; })];
   if (socio()) jobs.push(call('soci', 'totals', ['']).then(m => { MONEY = m; }).catch(e => { MONEY = null; fail(e); }));
   Promise.all(jobs).then(() => {
     DASH.at = Date.now();
-    store.set('bamboo_gest_dash', JSON.stringify({ d: DASH, m: MONEY }));
+
     paintHome(false);
   }).catch(fail);
 }
@@ -963,7 +985,7 @@ function paintMoneyHome() {
     + '<div class="kpis">'
     + '<div class="kpi"><b>' + eurK(t.inc) + '</b><small>Incasso lordo<br>' + serate(t.n) + ' inserite</small></div>'
     + '<div class="kpi"><b>' + eurK(t.ric) + '</b><small>Ricavo soci<br>dopo ' + eur0(t.costN + t.onceN) + ' di costi vostri</small></div>'
-    + '<div class="kpi"><b>' + eurK(t.parts[0]) + '</b><small>A testa<br>' + SOCI.join(', ') + '</small></div>'
+    + '<div class="kpi"><b>' + eurK(t.parts[0]) + '</b><small>A testa<br>' + SOCI.map(esc).join(', ') + '</small></div>'
     + '<div class="kpi"><b>' + (perHead == null ? '–' : eurK(perHead)) + '</b><small>Incasso per persona entrata<br>' + t.ent + ' entrati nelle serate inserite</small></div>'
     + '</div>'
     + (nights.length ? '<div class="chart" id="chN" style="margin-top:26px"><h3>Incasso per serata</h3><p class="cap">Ultime ' + nights.length + ' serate inserite. Tocca una barra per il dettaglio.</p>' + bars(nights, { c1: 'var(--ivory)', fmt: v => eur0(v), every: Math.ceil(nights.length / 8) }) + '</div>' : '')
@@ -1032,13 +1054,16 @@ setInterval(() => { if (VIEW === 'serata' && !document.hidden && $('sheet').hidd
 
 /* scheda prenotazione: contatti e stati */
 function openBooking(b, from) {
+  const chat = /^https:\/\/wa\.me\/\d{8,15}(?:\?text=[^\s]*)?$/.test(b.wa || '') ? b.wa : '';
   const ph = String(b.phone || '').replace(/[^0-9+]/g, ''), ok = TICKET.indexOf(b.status) >= 0;
   const gl = (b.guests || []).map(g => g.name + (g.phone ? ', ' + g.phone : '') + (g.email ? ', ' + g.email : ''));
   const note = [gl.length ? 'Con:\n' + gl.join('\n') : '', b.notes ? 'Cliente: ' + b.notes : '', b.staff ? 'Staff: ' + b.staff : ''].filter(Boolean).join('\n\n');
+  const pendingWA=b.status==='Da confermare' && /^[BL]\d{4}-/.test(b.id);
   const a = ACT[b.kind], ro = oper();
   openSheet(head(b.name, esc(cap(nice(b.date)) + ', ' + (b.kind === 'table' ? 'ore ' + b.time : 'lista') + ', ' + people(b.people) + '. Codice ') + '<span class="nw">' + esc(b.id) + '</span>' + esc('. Stato: ' + (b.status || 'nessuno')))
-    + '<div class="contact">' + (ok && b.wa && !ro ? '<a class="tk" href="' + esc(b.wa) + '" target="_blank" rel="noopener">Manda il biglietto su WhatsApp</a>' : '')
-    + (ph ? '<a href="tel:' + esc(ph) + '">Chiama</a>' : '') + (ph && b.wa && !ok && !ro ? '<a href="' + esc(b.wa) + '" target="_blank" rel="noopener">WhatsApp</a>' : '')
+    + (pendingWA && !ro ? '<div class="note"><b>Verifica WhatsApp</b><br>Controlla il codice '+esc(b.id)+' e confronta il numero del mittente con '+esc(ph)+'. Conferma solo se coincidono.</div>' : '')
+    + '<div class="contact">' + (ok && chat && !ro ? '<a class="tk" href="' + esc(chat) + '" target="_blank" rel="noopener">Manda il biglietto su WhatsApp</a>' : '')
+    + (ph ? '<a href="tel:' + esc(ph) + '">Chiama</a>' : '') + (ph && chat && !ok && !ro ? '<a href="' + esc(chat) + '" target="_blank" rel="noopener">WhatsApp</a>' : '')
     + (ok ? '<a class="' + (ph ? '' : 'full') + '" href="' + esc(b.tk) + '" target="_blank" rel="noopener">Apri il biglietto</a>' : '') + '</div>'
     + (note ? '<div class="note">' + esc(note) + '</div>' : '')
     + (ro ? '<p class="hint">Sola lettura: gli ingressi si segnano dalla pagina Ingresso.</p>' : '<div class="acts" id="bActs">' + [a.main].concat(a.more).map((s, i) => '<button type="button" data-s="' + esc(s) + '"' + (i === 0 ? ' class="main"' : '') + (b.status === s ? ' aria-current="true"' : '') + '>' + esc(s) + '</button>').join('') + '</div>'), from);
@@ -1047,6 +1072,9 @@ function openBooking(b, from) {
   $('bActs').addEventListener('click', e => {
     const btn = e.target.closest('button[data-s]'); if (!btn) return;
     const s = btn.getAttribute('data-s');
+    if(pendingWA && TICKET.includes(s)){
+      armOnce(btn,'Numero e codice corretti? Conferma',()=>setStatus(b,s));return;
+    }
     if ((s === 'Annullata' || s === 'Rifiutata') && !btn.classList.contains('armed')) { armOnce(btn, 'Tocca di nuovo: ' + s.toLowerCase(), () => setStatus(b, s)); return; }
     if (btn.classList.contains('armed')) return;
     setStatus(b, s);
@@ -1656,23 +1684,33 @@ function paintFogli() {
   const sh = ME.sheets || {};
   $('gSheets').innerHTML = (sh.pren ? linkItem('Bamboo · Prenotazioni', 'Tavoli, lista, calendario delle serate, clienti e dashboard. Lo scrive il gestionale.', sh.pren, false) : '')
     + (sh.events ? linkItem('Calendario eventi', 'I format di ogni serata: il gestionale lo legge e non lo modifica.', sh.events, false) : '')
-    + (socio() ? linkItem('Bamboo · Soci (privato)', 'Incassi, accordi, costi e registro delle modifiche. Lo apre solo Matteo.', LINKS.sociSheet, false) : '');
+    + (socio() && sh.soci ? linkItem('Bamboo · Soci (privato)', 'Incassi, accordi, costi e registro delle modifiche. Accesso riservato.', sh.soci, false) : '');
 }
 
 /* ====================== avvio ====================== */
+$('promoForm').onsubmit=async e=>{
+ e.preventDefault();
+ const u=new URL('https://bamboobologna.it/');
+ for(const [k,v] of new FormData(e.target)) if(v) u.searchParams.set(k,v.toLowerCase());
+ u.searchParams.set('utm_medium','promo');
+ $('promoOut').textContent=u.href;
+ try {await navigator.clipboard.writeText(u.href);toast('Link copiato');}catch(e){toast('Seleziona il link per copiarlo');}
+};
 function boot() {
+  // Non mostrare dati o ruoli prima della verifica del server.
+  ['bamboo_gest_me','bamboo_gest_dash'].forEach(k=>store.set(k,null));
   if (!TOK) { lockOut('none'); return; }
-  const cachedMe = store.get('bamboo_gest_me');
-  if (cachedMe) { try { ME = JSON.parse(cachedMe); } catch (e) { ME = null; } }
-  if (ME) { showApp(); applyRole(); route(); }
   call('book', 'me').then(me => {
     const first = !ME, was = ME && ME.role;
-    ME = me; store.set('bamboo_gest_me', JSON.stringify(me));
+    API.soci = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(me.service || '') ? me.service : '';
+    SOCI = Array.isArray(me.partners) ? me.partners : [];
+    if (me.role !== 'oper' && (!API.soci || !SOCI.length)) throw Error('Configurazione non disponibile. Riprova tra poco.');
+    ME = me; $('promos').hidden = !socio();
     showApp(); applyRole();
     if (first || was !== me.role) route();   /* ruolo cambiato dall'ultima volta: si rifà la pagina coi permessi nuovi */
   }).catch(e => {
     if (e.denied) return;
-    if (!ME) { lockOut('none'); $('lockT').textContent = 'Il gestionale non risponde'; $('lockP').innerHTML = esc(e.message) + ' <button class="linkbtn" type="button" onclick="location.reload()" style="color:var(--ivory)">Riprova</button>'; }
+    if (!ME) { lockOut('none'); $('lockT').textContent = 'Il gestionale non risponde'; $('lockP').innerHTML = esc(e.message) + ' <button class="linkbtn" type="button" id="retryLogin" style="color:var(--ivory)">Riprova</button>'; $('retryLogin').onclick=()=>location.reload(); }
     else toast(e.message, true);
   });
 }

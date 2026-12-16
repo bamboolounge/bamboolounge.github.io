@@ -2,9 +2,11 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-vwYmVpA0iOU2rdgHZaaMTZ+9vciv6au6HQoVMkNZNZk=' 'sha256-T+85SrcwL4rH8dFymTOhw92cIcPXUCQMcg4M4LLyZdU='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Bamboo Lounge · Drink, musica e serate a Bologna</title>
+<title>Bamboo Lounge · Cocktail bar, musica e serate a Bologna</title>
 <meta name="description" content="Bamboo Lounge Bistrot, Via Alfredo Testoni 5/A, Bologna. Drink, DJ set e serate da mercoledì a domenica, dalle 19. Serate su guest list, con tavolo prenotato o in lista dopo cena.">
+<meta name="referrer" content="strict-origin">
 <meta name="theme-color" content="#170707">
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://bamboobologna.it/">
@@ -14,14 +16,16 @@
 <meta property="og:title" content="Bamboo Lounge · Bologna">
 <meta property="og:description" content="Drink, DJ set e serate in Via Alfredo Testoni 5/A. Mer–dom, dalle 19.">
 <meta property="og:image" content="https://bamboobologna.it/assets/img/og.jpg?v=f5a714a5">
+<meta property="og:image:alt" content="Bamboo Lounge Bistrot, Bologna">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="it_IT">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/icon-180.png?v=796f4ce3">
+<link rel="preconnect" href="https://script.google.com">
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2?v=258a93fe" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=3d36ab26">
+<link rel="stylesheet" href="/assets/site.css?v=7239366e">
 <script>(function(d){d.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('rm');setTimeout(function(){if(!window.__bamboo)d.classList.add('ready')},3500)})(document.documentElement)</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BarOrPub","name":"Bamboo Lounge Bistrot","alternateName":"Bamboo Lounge","url":"https://bamboobologna.it/","image":"https://bamboobologna.it/assets/img/og.jpg?v=f5a714a5","telephone":"+39 371 660 9596","email":"bambooprenotazioni@gmail.com","address":{"@type":"PostalAddress","streetAddress":"Via Alfredo Testoni 5/A","postalCode":"40123","addressLocality":"Bologna","addressRegion":"BO","addressCountry":"IT"},"acceptsReservations":"https://bamboobologna.it/prenota/","hasMenu":"https://bamboobologna.it/drink","sameAs":["https://www.instagram.com/bamboo.bologna/"]}
@@ -67,17 +71,19 @@
  </div>
 </div>
 
-<div id="forest" aria-hidden="true"><picture><img id="bar" src="/assets/img/bar.webp?v=7ad49136" alt="" decoding="async" fetchpriority="high"></picture><div class="dim" id="dim"></div></div>
+<div id="forest" aria-hidden="true"><picture><source media="(max-width: 600px)" srcset="/assets/img/bar-small.webp"><img width="1451" height="940" id="bar" src="/assets/img/bar.webp?v=7ad49136" alt="" decoding="async" fetchpriority="high"></picture><div class="dim" id="dim"></div></div>
 
 <main id="main">
+<section id="promoNight" hidden aria-labelledby="promoTitle"></section>
 <section class="hero" id="hero">
- <a class="next" id="next" href="/prenota/" data-book hidden><span data-t="next">Prossima serata</span> <b id="nextTxt"></b> <span aria-hidden="true">→</span></a>
+ <a class="next" id="next" href="/prenota/" data-book hidden><span data-t="next">Prossima serata</span> <b id="nextTxt"></b> <span aria-hidden="true">↗</span></a>
  <div class="hero-in" id="heroIn">
   <h1 class="hero-logo"><span class="sr">Bamboo Lounge Bistrot, Bologna</span><svg viewBox="0 0 3900 1429" aria-hidden="true"><use href="#logo"/></svg></h1>
   <p class="hero-sub" data-t="hSub">drinks, food &amp; vinyl</p>
-  <p class="hero-meta"><span data-t="hAddr">Via Alfredo Testoni 5/A, Bologna</span><span data-t="hDays">Mer–dom, dalle 19</span></p>
+  <p class="hero-meta"><a href="#dove" data-t="hAddr">Via Alfredo Testoni 5/A, Bologna</a><span data-t="hDays">Mer–dom, dalle 19</span></p>
   <div class="hero-cta">
-   <a class="pill ivory" href="/prenota/" data-book><span data-t="ctaBook">Prenota un tavolo</span></a>
+   <a class="pill ivory" href="/prenota/?m=table" data-book><span data-t="ctaBook">Prenota un tavolo</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+   <a class="pill line" href="/prenota/?m=lista" data-book><span data-t="lCta">Entra in lista</span></a>
    <a class="pill line" href="/drink"><span data-t="ctaDrinks">Drink list</span></a>
   </div>
  </div>
@@ -94,6 +100,7 @@
   </div>
   <p class="lead" data-r data-t="nightsLead">Le serate sono su guest list: prenota un tavolo o chiedi di entrare in lista.</p>
  </div>
+ <div class="wrap" id="calInfo" role="status" hidden></div>
  <div class="slider" id="slider" tabindex="0" role="region" aria-labelledby="t-nights">
   <div class="card skel"></div><div class="card skel"></div><div class="card skel"></div><div class="card skel"></div><div class="card skel"></div>
  </div>
@@ -104,7 +111,7 @@
  </div>
 </section>
 
-<div class="marq" aria-hidden="true"><div class="marq-in" id="marq"></div></div>
+<div class="marq" aria-hidden="true" inert><div class="marq-in" id="marq"></div></div>
 
 <section class="band paper drinks" id="drink" aria-labelledby="t-drinks">
  <div class="wrap drinks-grid">
@@ -125,8 +132,8 @@
   </div>
   <div class="locale-txt">
    <h2 class="ttl" id="t-place" data-t="tPlace">Inside</h2>
-   <p class="lead" data-r data-t="placeLead">Bologna's loudest living room.</p>
-   <p class="body" data-r data-t="placeP">Bamboo, amber light and vinyl on the decks. Come for the aperitivo, stay for the set. Wednesday to Sunday, in the heart of Bologna.</p>
+   <p class="lead" data-r data-t="placeLead">Dal primo drink al DJ set.</p>
+   <p class="body" data-r data-t="placeP">Le luci si abbassano, il vinile gira. Si comincia con un aperitivo in via Testoni e si resta per la musica.</p>
   </div>
  </div>
 </section>
@@ -135,7 +142,7 @@
  <div class="reel-bg" aria-hidden="true"></div>
  <p class="reel-w reel-l" aria-hidden="true">lounge</p>
  <div class="reel-frame" data-r>
-  <video id="reelVid" src="/assets/img/night.mp4?v=74647dda" poster="/assets/img/night.webp?v=a868cbcd" width="720" height="1280" muted loop playsinline preload="metadata" data-auto></video>
+  <video id="reelVid" src="/assets/img/night.mp4?v=74647dda" poster="/assets/img/night.webp?v=a868cbcd" width="720" height="1280" muted loop playsinline preload="none" data-auto></video>
   <button class="reel-snd" id="reelSnd" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="off" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg><span data-t="sndOn">alza il volume</span></button>
  </div>
  <p class="reel-w reel-r" aria-hidden="true">clubbing</p>
@@ -147,11 +154,11 @@
   <ol class="steps" id="steps">
    <li style="--i:0"><h3 data-t="s1t">Scegli la serata</h3><p data-t="s1p">Tavoli dalle 19, ultimo arrivo a mezzanotte.</p></li>
    <li style="--i:1"><h3 data-t="s2t">Quanti siete, a che ora</h3><p data-t="s2p">Il tavolo è tuo per un'ora e mezza.</p></li>
-   <li style="--i:2"><h3 data-t="s3t">Confermi su WhatsApp</h3><p data-t="s3p">Senza conferma la richiesta non vale.</p></li>
-   <li style="--i:3"><h3 data-t="s4t">QR alla porta</h3><p data-t="s4p">Mostri il QR alla porta e sei dentro.</p></li>
+   <li style="--i:2"><h3 data-t="s3t">Invia su WhatsApp</h3><p data-t="s3p">Premi Invia nella chat e attendi la conferma del Bamboo.</p></li>
+   <li style="--i:3"><h3 data-t="s4t">QR alla porta</h3><p data-t="s4p">Dopo la conferma, mostra il tuo biglietto all’ingresso.</p></li>
   </ol>
   <div class="how-cta">
-   <a class="pill petrol big" href="/prenota/" data-book><span data-t="ctaBook">Prenota un tavolo</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+   <a class="pill petrol big" href="/prenota/?m=table" data-book><span data-t="ctaBook">Prenota un tavolo</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
    <div class="listbox">
     <h3 data-t="lT">Niente tavolo? Chiedi la guest list</h3>
     <p data-t="lP">Per il dopo cena. Posti limitati, fino a 5 persone per lista.</p>
@@ -211,8 +218,9 @@
  </div>
 </div>
 
-<script src="/assets/drinks.js?v=f09ef0f9" defer></script>
-<script src="/assets/lenis.min.js?v=0ce068bb" defer></script>
-<script src="/assets/site.js?v=049c4c5f" defer></script>
+<script src="/assets/bamboo.js?v=e7deaac8" defer></script>
+<script src="/assets/drinks.js?v=b2e5b6e7" defer></script>
+
+<script src="/assets/site.js?v=0f517158" defer></script>
 </body>
 </html>

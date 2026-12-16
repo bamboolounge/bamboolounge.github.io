@@ -2,12 +2,16 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-J2pWPG5udG2b5kctLiOQMGObow2lTYuZY0HzSDuK1rM='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Bamboo Lounge · Drink list</title>
+<title>Drink list · Cocktail, vini e birre a Bologna | Bamboo Lounge</title>
 <meta name="description" content="Drink list del Bamboo Lounge Bistrot, Via Alfredo Testoni 5/A, Bologna: long drink, sour, spritz, cocktail, bollicine, vini, birre e bottiglie.">
 <meta name="theme-color" content="#551417">
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://bamboobologna.it/drink">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bamboobologna.it/drink">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="Bamboo Lounge · Drink list">
 <meta property="og:description" content="Cocktail, vini, birre e bottiglie. Via Alfredo Testoni 5/A, Bologna.">
 <meta property="og:image" content="https://bamboobologna.it/assets/img/og.jpg?v=f5a714a5">
@@ -19,7 +23,7 @@
 html{text-transform:lowercase}button{text-transform:inherit}input,textarea,select,.fmt,.keep{text-transform:none}
 /* Drink list di Bamboo (indirizzo fisso dei QR sui tavoli: bamboobologna.it/drink).
    Stessi colori del sito: verde bosco, avorio, oliva chiaro per asterisco, prezzi e categoria attiva.
-   I drink stanno in /assets/drinks.js?v=f09ef0f9: si cambiano lì e valgono anche per la home. */
+   I drink stanno in /assets/drinks.js?v=b2e5b6e7: si cambiano lì e valgono anche per la home. */
 :root{color-scheme:dark;--bg:#551417;--deep:#2C0D0E;--ink:#F4EAD6;--mut:rgba(244,234,214,.72);--line:rgba(244,234,214,.16);--line2:rgba(244,234,214,.4);--azz:#E8B46C;--chip:rgba(244,234,214,.09);--f:"Archivo","Helvetica Neue",Helvetica,Arial,system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:76px;background:var(--bg);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
@@ -128,7 +132,7 @@ ol{columns:2 14em;margin:0 0 14px;padding-left:22px;font-size:15px}
  <p><span class="fmt">Bamboo Lounge Bistrot</span> · Via Alfredo Testoni 5/A, 40123 Bologna<br><span class="keep">BESTIA S.r.l. · P.IVA 03804601205</span></p>
 </div></footer>
 
-<script src="/assets/drinks.js?v=f09ef0f9"></script>
+<script src="/assets/drinks.js?v=b2e5b6e7"></script>
 <script>
 {
 const D = window.BAMBOO_DRINKS || {menu: [], allergens: {it: [], en: []}};
@@ -141,7 +145,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 let lang = 'it';
 try { lang = localStorage.getItem('bamboo-lang') || ((navigator.language||'it').toLowerCase().startsWith('it') ? 'it' : 'en'); } catch(e) {}
-if (!T[lang]) lang = 'it';
+if (lang !== 'en') lang = 'it';
 const price = (p, l) => new Intl.NumberFormat(T[l].locale, {style:'currency', currency:'EUR', minimumFractionDigits: p % 1 ? 2 : 0}).format(p);
 let io;
 function watch(){
