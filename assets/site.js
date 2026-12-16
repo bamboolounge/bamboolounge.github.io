@@ -23,7 +23,7 @@ const SHOW_NIGHTS = 10;
 const T = {
  it: {
   skip: 'Vai al contenuto', nNights: 'Eventi', nDrinks: 'Drink', nPlace: 'Il locale', nFind: 'Contatti', book: 'Prenota', menu: 'Menu',
-  play: 'Ascolta', loading:'Calendario eventi', hAddr: 'Via Testoni 5/A', hDays: 'Mer–dom, dalle 19',
+  openTrack:'Apri su Spotify', closeTrack:'Chiudi', loading:'Calendario eventi', hAddr: 'Via Testoni 5/A, Bologna', hDays: 'Mer–dom, dalle 19',
   ctaBook: 'Prenota un tavolo', ctaDrinks: 'Drink list', scroll: 'Scorri', next: 'Prossima serata', tonight: 'Stasera', tomorrow: 'Domani',
   kNights: 'Calendario', tNights: 'Eventi', nightsLead: 'Le serate sono su guest list: prenota un tavolo o chiedi di entrare in lista.',
   allDates: 'Tutte le date', prev: 'Serate precedenti', nextN: 'Serate successive', drag: 'Trascina',
@@ -43,12 +43,11 @@ const T = {
   kFind: 'Bologna', tFind: 'Ci trovi qui', hours: 'Orari', hoursP: 'Mercoledì–domenica, dalle 19.', hoursP2: 'Lunedì e martedì si riposa.',
   contacts: 'Scrivici', dir: 'Come arrivi', dirCta: 'Apri la mappa',
   resp: 'Bevi responsabilmente. Alcol solo dai 18 anni in su.', priv: 'Privacy', close: 'Chiudi', bookTitle: 'Tavoli e lista',
-  marq: ['Via Testoni 5/A', 'Mer–dom', 'Dalle 19', 'Guest list e tavoli'],
   title: 'Bamboo Lounge · Cocktail bar, musica e serate a Bologna', locale: 'it-IT'
  },
  en: {
   skip: 'Skip to content', nNights: 'Events', nDrinks: 'Drinks', nPlace: 'The venue', nFind: 'Find us', book: 'Book', menu: 'Menu',
-  play: 'Listen', loading:'Event calendar', hAddr: 'Via Testoni 5/A', hDays: 'Wed–Sun, from 7 pm',
+  openTrack:'Open in Spotify', closeTrack:'Close', loading:'Event calendar', hAddr: 'Via Testoni 5/A, Bologna', hDays: 'Wed–Sun, from 7 pm',
   ctaBook: 'Book a table', ctaDrinks: 'Drink list', scroll: 'Scroll', next: 'Up next', tonight: 'Tonight', tomorrow: 'Tomorrow',
   kNights: 'Calendar', tNights: 'Events', nightsLead: 'Our nights run on a guest list: book a table or ask to get on the list.',
   allDates: 'All dates', prev: 'Earlier nights', nextN: 'Later nights', drag: 'Drag',
@@ -68,7 +67,6 @@ const T = {
   kFind: 'Bologna', tFind: 'Find us', hours: 'Hours', hoursP: 'Wednesday to Sunday, from 7 pm.', hoursP2: 'Monday and Tuesday we rest.',
   contacts: 'Hit us up', dir: 'Getting here', dirCta: 'Open the map',
   resp: 'Drink responsibly. Alcohol 18+ only.', priv: 'Privacy', close: 'Close', bookTitle: 'Tables and guest list',
-  marq: ['Via Testoni 5/A', 'Wed–Sun', 'From 7 pm', 'Guest list & tables'],
   title: 'Bamboo Lounge · Drinks and DJ nights in Bologna', locale: 'en-GB'
  }
 };
@@ -78,38 +76,28 @@ if (lang !== 'en') lang = 'it';
 
 
 
-/* Il loop è facoltativo. La pagina non richiede audio fino al primo tocco. */
-const disc = $('#turntable'), audio = $('#groove'), listen = $('#listen');
-let audioBusy=false;
-function renderPlayer(){
- const playing=disc.classList.contains('playing');
- listen.setAttribute('aria-pressed',String(playing));
- listen.setAttribute('aria-label',(playing?(lang==='it'?'Pausa':'Pause'):T[lang].play)+' · Via Testoni');
- $('span',listen).textContent=playing?(lang==='it'?'Pausa':'Pause'):T[lang].play;
+/* Il lettore remoto viene creato solo su richiesta. */
+const trackToggle = $('#trackToggle'), trackPanel = $('#trackPanel'), spotify = $('#spotifyTrack');
+function closeTrack(restoreFocus = false) {
+ if (trackPanel.hidden) return;
+ spotify.removeAttribute('src');
+ trackPanel.hidden = true;
+ trackToggle.hidden = false;
+ trackToggle.setAttribute('aria-expanded','false');
+ if (restoreFocus) trackToggle.focus();
 }
-function stopMusic(){
- if (!audio.paused && audio.pause) audio.pause();
-}
-listen.hidden=false;
-listen.addEventListener('click',async()=>{
- if(!audio.paused || audioBusy){stopMusic(); return}
- $('#audioStatus').textContent='';
- audioBusy=true;
- try{
-  audio.volume=.55;
-  if(vid && !vid.muted){vid.muted=true;sndLabel()}
-  await audio.play();
- }catch(e){
-  if(e.name!=='AbortError'){
-   $('#audioStatus').textContent=lang==='it'?'Audio non disponibile':'Audio unavailable';
-   $('span',listen).textContent=lang==='it'?'Riprova':'Retry';
-  }
- }finally{audioBusy=false}
+trackToggle.hidden = false;
+trackToggle.addEventListener('click', () => {
+ if (vid && !vid.muted) { vid.muted = true; sndLabel(); }
+ trackToggle.setAttribute('aria-expanded','true');
+ trackToggle.hidden = true;
+ trackPanel.hidden = false;
+ spotify.src = 'https://open.spotify.com/embed/track/2qpkcHxt9Kc5RLf4f7HokU?theme=0';
+ $('#closeTrack').focus({preventScroll:true});
 });
-audio.addEventListener('playing',()=>{disc.classList.add('playing');renderPlayer()});
-audio.addEventListener('pause',()=>{disc.classList.remove('playing');renderPlayer()});
-document.addEventListener('visibilitychange',()=>{if(document.hidden) stopMusic()});
-addEventListener('pagehide',stopMusic);
+$('#closeTrack').addEventListener('click', () => closeTrack(true));
+trackPanel.addEventListener('keydown', e => { if(e.key==='Escape') closeTrack(true); });
+addEventListener('pagehide', () => closeTrack());
 
 /* La fascia in copertina usa solo le date prenotabili. */
 let bill = [], billIndex = 0;
@@ -139,32 +127,6 @@ function turnBill(delta){
 }
 $('#bNext').addEventListener('click',()=>turnBill(1));
 $('#bPrev').addEventListener('click',()=>turnBill(-1));
-function renderMarq(){
- const ast = '<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#ast"/></svg>';
- const run = T[lang].marq.map(x => `<span>${esc(x)}</span>${ast}`).join('');
- $('#marq').innerHTML = run + run + run + run;
- marqRun = 0;
-}
-/* nastro: scorre piano da solo, accelera quando scorri la pagina e cambia verso con te */
-const marqEl = $('#marq');
-let marqX = 0, marqRun = 0, marqDir = -1, marqBoost = 0, marqOn = false, marqLastY = window.scrollY, marqLastT = 0;
-if (!reduce && 'IntersectionObserver' in window) {
- marqEl.classList.add('live');
- new IntersectionObserver(([en]) => { marqOn = en.isIntersecting; if (marqOn) scheduleFrame(); }, {rootMargin: '100px 0px'}).observe(marqEl);
-}
-function marqTick(t){
- const dt = Math.min(50, t - (marqLastT || t)); marqLastT = t;
- const y = window.scrollY, dy = y - marqLastY; marqLastY = y;
- if (!marqOn || !marqEl.classList.contains('live')) return;
- if (dy) marqDir = dy > 0 ? -1 : 1;
- marqBoost += (Math.min(Math.abs(dy), 60) * .22 - marqBoost) * .08;
- if (!marqRun) marqRun = marqEl.scrollWidth / 4;
- if (!marqRun) return;
- marqX += marqDir * (.05 + marqBoost * .05) * dt;
- if (marqX <= -marqRun) marqX += marqRun;
- if (marqX > 0) marqX -= marqRun;
- marqEl.style.transform = `translate3d(${marqX.toFixed(1)}px,0,0)`;
-}
 function applyLang(){
  const t = T[lang];
  root.lang = lang;
@@ -173,7 +135,7 @@ function applyLang(){
  $$('[data-t]').forEach(el => { const v = t[el.dataset.t]; if (typeof v === 'string') el.textContent = v; });
  $$('[data-ta]').forEach(el => { const v = t[el.dataset.ta]; if (typeof v === 'string') el.setAttribute('aria-label', v); });
  $$('[data-tt]').forEach(el => { const v = t[el.dataset.tt]; if (typeof v === 'string') el.setAttribute(el.tagName === 'IMG' ? 'alt' : 'title', v); });
- renderPlayer(); renderMarq(); renderNights(); renderDrinks(); sndLabel();
+ renderNights(); renderDrinks(); sndLabel();
 }
 $$('[data-lang]').forEach(b => b.addEventListener('click', () => {
  lang = b.dataset.lang;
@@ -363,7 +325,7 @@ function fitTitles(){
  $$('.ttl').forEach(el => {
   el.style.fontSize = '';
   const max = parseFloat(getComputedStyle(el).fontSize);
-  meas.textContent = el.textContent+'.';
+  meas.textContent = el.textContent;
   const w = meas.getBoundingClientRect().width, avail = el.parentElement.clientWidth;
   if (!w || !avail) return;
   const fit = avail / w * 100 * .97;
@@ -385,10 +347,9 @@ function loop(t){
   top.classList.toggle('solid',lastY>36);
   parTick();
  }
- if (marqOn){marqTick(t);scheduleFrame()}
 }
 addEventListener('scroll', scheduleFrame, {passive:true});
-addEventListener('resize', () => {  measure(); sliderState(); marqRun = 0; }, {passive: true});
+addEventListener('resize', () => {  measure(); sliderState(); }, {passive: true});
 
 /* ancore: scorrimento morbido con la testata davanti */
 document.addEventListener('click', e => {
@@ -458,7 +419,7 @@ document.addEventListener('click', e => {
  openDrawer(a.getAttribute('href'));
 });
 function openDrawer(href){
- stopMusic();
+ closeTrack();
  const u = new URL(href, location.href);
  u.searchParams.set('embed', '1');
  u.searchParams.set('v','6');
@@ -527,7 +488,7 @@ if (vid && 'IntersectionObserver' in window) {
  }, {threshold: .35}).observe(vid);
 }
 function sndLabel(){ const snd = document.getElementById('reelSnd'), vid = document.getElementById('reelVid'); if (snd && vid) { const on = !vid.muted; snd.setAttribute('aria-pressed', String(on)); snd.classList.toggle('is-on', on); $('span', snd).textContent = T[lang][on ? 'sndOff' : 'sndOn']; } }
-if (snd && vid) snd.addEventListener('click', () => { vid.muted = !vid.muted; if (!vid.muted) { stopMusic(); vid.play().catch(() => {}); } sndLabel(); });
+if (snd && vid) snd.addEventListener('click', () => { vid.muted = !vid.muted; if (!vid.muted) { closeTrack(); vid.play().catch(() => {}); } sndLabel(); });
 /* foto del locale: la piccola scorre un filo più veloce della grande */
 var PARS = null;
 function parTick(){

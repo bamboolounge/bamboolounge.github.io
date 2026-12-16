@@ -25,7 +25,8 @@ for page in sorted([*ROOT.glob("*.html"), *ROOT.glob("gestionale/*.html")]):
         "script-src-attr 'none'", "style-src 'self' 'unsafe-inline'",
         "img-src 'self' data: blob:", "font-src 'self' data:", "media-src 'self'",
         "connect-src 'self' https://script.google.com https://script.googleusercontent.com",
-        "frame-src 'self'" if 'id="bookFrame"' in source else "frame-src 'none'",
+        "frame-src 'self' https://open.spotify.com/embed/track/" if 'id="spotifyTrack"' in source
+        else "frame-src 'self'" if 'id="bookFrame"' in source else "frame-src 'none'",
         "form-action 'none'",
     ]
     meta = META + "; ".join(rules) + '">'

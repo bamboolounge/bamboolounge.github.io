@@ -24,7 +24,7 @@ button{text-transform:inherit}input,textarea,select,.fmt,.keep{text-transform:no
 /* Drink list di Bamboo (indirizzo fisso dei QR sui tavoli: bamboobologna.it/drink).
    Stessi colori del sito: bordeaux, avorio e arancio per asterisco, prezzi e categoria attiva.
    I drink stanno in /assets/drinks.js?v=b2e5b6e7: si cambiano lì e valgono anche per la home. */
-:root{color-scheme:dark;--bg:#200e12;--deep:#15090a;--ink:#fff0d6;--mut:rgba(255,240,214,.79);--line:rgba(244,234,214,.16);--line2:rgba(244,234,214,.4);--azz:#ff8759;--chip:rgba(244,234,214,.09);--f:"Archivo","Helvetica Neue",Helvetica,Arial,system-ui,sans-serif}
+:root{color-scheme:dark;--bg:#200e12;--deep:#15090a;--ink:#fff0d6;--mut:rgba(255,240,214,.79);--line:rgba(244,234,214,.16);--line2:rgba(244,234,214,.4);--azz:#e7c89e;--chip:rgba(244,234,214,.09);--f:"Archivo","Helvetica Neue",Helvetica,Arial,system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:76px;background:var(--bg);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 body{margin:0;color:var(--ink);background:var(--bg);font:400 16px/1.55 var(--f);font-stretch:100%;-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -65,9 +65,9 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
    <a class="home" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span id="t-home">bamboobologna.it</span></a>
    <div class="lang" role="group" aria-label="Lingua / Language"><button id="b-it" aria-pressed="true">IT</button><button id="b-en" aria-pressed="false">EN</button></div>
   </div>
-  <div class="bam" id="bam" aria-hidden="true"><img src="/assets/img/coupe.webp?v=90ade1ee" width="980" height="1225" alt="" fetchpriority="high"><svg viewBox="0 0 100 100"><path d="M50 0C54 37 63 45 100 50 63 54 54 63 50 100 46 63 37 54 0 50 37 46 46 37 50 0Z"/></svg></div>
+  <div class="bam" id="bam" aria-hidden="true"><img src="/assets/img/coupe.webp?v=90ade1ee" width="980" height="1225" alt="" fetchpriority="high"></div>
   <h1 class="logo"><span class="sr">Bamboo Lounge Bistrot</span><svg viewBox="0 0 3900 1429" aria-hidden="true"><use href="#logo"/></svg></h1>
-  <p class="dl"><span>Drink <em>list.</em></span><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#ast"/></svg></p>
+  <p class="dl"><span>Drink list</span></p>
   <p class="addr">Via Alfredo Testoni 5/A · Bologna</p>
  </div>
 </header>
@@ -125,20 +125,18 @@ ol{columns:2 14em;margin:0 0 14px;padding-left:22px;font-size:15px}
 .links a:hover{border-color:var(--ink)}
 .links .ico{width:18px;height:18px;margin-right:8px}
 /* Carta dei cocktail · stessa grafica della copertina, senza audio. */
-.hero{background:radial-gradient(ellipse 75% 183% at 75% 104%,#ab3421,#5d1319 48%,transparent),#1a0b0d;isolation:isolate}
+.hero{background:radial-gradient(ellipse 75% 183% at 75% 104%,#482027,#35151b 48%,transparent),#1a0b0d;isolation:isolate}
 .hero-in{padding-bottom:6px}
 .hero .top{position:relative;z-index:2;margin-bottom:clamp(16px,3vw,36px)}
 .hero .logo{width:clamp(106px,21vw,182px)}
 .dl{font-size:clamp(43px,9vw,100px);font-stretch:92%;font-weight:850;margin:16px 0 0;letter-spacing:-.06em;gap:0;line-height:1.04}
-.dl em{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:1.19em;color:#ff794b}
 .dl svg{display:none}
 .addr{font-size:14px;margin-top:16px}
-.bam{position:absolute;right:5%;bottom:-58px;width:clamp(180px,30vw,289px);aspect-ratio:4/5;transform:rotate(8deg);box-shadow:0 12px 40px #10050755;border-radius:200px 200px 0 0;pointer-events:none}
-.bam img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit;border:2px solid #ff996d}
-.bam svg{position:absolute;fill:var(--ink);width:24%;height:auto;left:-9%;top:33%;transform:rotate(-8deg)}
+.bam{position:absolute;right:5%;bottom:-58px;width:clamp(180px,30vw,289px);aspect-ratio:4/5;box-shadow:0 12px 40px #10050755;border-radius:200px 200px 0 0;pointer-events:none}
+.bam img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit;border:2px solid var(--line2)}
 .bar{background:#1b090bf7}
 .cats a{font-size:14px;padding-inline:16px}
-.cats a.on{background:#ff7044;color:#210b05}
+.cats a.on{background:var(--ink);color:#210b05}
 #menu{counter-reset:category}
 #menu section{counter-increment:category}
 .ch::before{content:counter(category,decimal-leading-zero);font-size:12px;letter-spacing:.08em;color:var(--azz);font-weight:700}
@@ -148,12 +146,12 @@ ol{columns:2 14em;margin:0 0 14px;padding-left:22px;font-size:15px}
 .n::after{content:"";flex:1;min-width:8px;border-top:1px dotted #fee6c548}
 .row2{gap:7px;flex-wrap:wrap}
 .d{line-height:1.5}
-.foot .links a:first-child{background:#ff7044;color:var(--deep);border-color:#ff7044}
+.foot .links a:first-child{background:var(--ink);color:var(--deep);border-color:var(--ink)}
 @media(max-width:670px){
  .hero{padding-top:calc(10px + env(safe-area-inset-top,0px));padding-bottom:23px}
  .hero .logo{width:clamp(90px,24vw,136px)}
  .dl{font-size:clamp(38px,11vw,62px);margin-top:11px}
- .bam{width:35vw;bottom:-31px;right:1.8%;transform:rotate(6deg)}
+ .bam{width:35vw;bottom:-31px;right:1.8%;}
  .addr{font-size:clamp(10px,2.77vw,14px);margin-top:11px}
  .lang button{min-width:43px;min-height:42px}
  .hero .top{margin-bottom:17px}
