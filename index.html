@@ -25,7 +25,7 @@
 <link rel="apple-touch-icon" href="/assets/img/icon-180.png?v=796f4ce3">
 <link rel="preconnect" href="https://script.google.com">
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2?v=258a93fe" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=31cea3f6">
+<link rel="stylesheet" href="/assets/site.css?v=5ebcab5ff4">
 <script>(function(d){d.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('rm');setTimeout(function(){if(!window.__bamboo)d.classList.add('ready')},3500)})(document.documentElement)</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BarOrPub","name":"Bamboo Lounge Bistrot","alternateName":"Bamboo Lounge","url":"https://bamboobologna.it/","image":"https://bamboobologna.it/assets/img/og.jpg?v=f5a714a5","telephone":"+39 371 660 9596","email":"bambooprenotazioni@gmail.com","address":{"@type":"PostalAddress","streetAddress":"Via Alfredo Testoni 5/A","postalCode":"40123","addressLocality":"Bologna","addressRegion":"BO","addressCountry":"IT"},"acceptsReservations":"https://bamboobologna.it/prenota/","hasMenu":"https://bamboobologna.it/drink","sameAs":["https://www.instagram.com/bamboo.bologna/"]}
@@ -40,12 +40,11 @@
 <a class="skip" href="#main" data-t="skip">Vai al contenuto</a>
 
 <header class="top" id="top">
- <a class="brand" href="/" aria-label="Bamboo Lounge Bistrot"><span class="eyebrow">Bamboo Lounge Bistrot</span><svg viewBox="0 0 3900 1429" aria-hidden="true"><use href="#logo"/></svg></a>
+ <a class="brand" href="/" aria-label="Bamboo Lounge Bistrot"><svg viewBox="0 0 3900 1429" aria-hidden="true"><use href="#logo"/></svg></a>
  <nav class="nav" aria-label="Sezioni">
   <a href="#serate" data-t="nNights">Eventi</a>
   <a href="#drink" data-t="nDrinks">Drink</a>
   <a href="#locale" data-t="nPlace">Il locale</a>
-  <a href="#dove" data-t="nFind">Contatti</a>
  </nav>
  <div class="tools">
   <div class="soc"><a href="https://www.instagram.com/bamboo.bologna/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#ig"/></svg></a><a href="https://wa.me/393716609596" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg></a></div>
@@ -74,18 +73,22 @@
 <section id="promoNight" hidden aria-labelledby="promoTitle"></section>
 <section class="hero" id="hero">
  <div class="deck">
-  <picture class="cover">
-   <source media="(max-width: 640px)" srcset="/assets/img/banco-matite-mobile.webp?v=82fcbf13">
-   <img width="1536" height="1024" src="/assets/img/banco-matite.webp?v=047c9ccb" alt="" fetchpriority="high">
-  </picture>
-  <div class="hero-in">
-   <h1 class="wordmark"><span class="sr">Bamboo Lounge Bistrot</span><svg viewBox="0 0 3900 1429" fill="currentColor" aria-hidden="true"><use href="#logo"/></svg></h1>
-   <p class="hero-meta"><a href="#dove"><svg class="pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><span data-t="hAddr">Via Testoni 5/A, Bologna</span></a><span data-t="hDays">Mer–dom, dalle 19</span></p>
-   <div class="hero-cta">
-   <a class="pill ivory" href="/prenota/?m=table" data-book><span data-t="ctaBook">Prenota un tavolo</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-   <a class="pill line" href="/prenota/?m=lista" data-book><span data-t="lCta">Entra in lista</span></a>
-   <a class="menu-link" href="/drink"><span data-t="ctaDrinks">Drink list</span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  <div class="cinema" aria-hidden="true">
+   <picture><source media="(max-width:640px)" srcset="/assets/img/bar-small.webp"><img src="/assets/img/bar.webp" fetchpriority="high" alt=""></picture>
+   <img src="/assets/img/coupe.webp?v=90ade1ee" fetchpriority="low" alt="">
+   <img src="/assets/img/corner.webp?v=127ed809" fetchpriority="low" alt="">
   </div>
+  <div class="hero-in">
+   <p class="signature">Bistrot · Bologna</p>
+   <h1 class="wordmark" aria-label="Bamboo Lounge Bistrot">Bamboo<span>Lounge</span></h1>
+   <div class="hero-cta">
+    <a class="pill" href="/prenota/?m=table" data-book data-t="ctaBook">Prenota un tavolo</a>
+    <a class="pill" href="/prenota/?m=lista" data-book data-t="lCta">Entra in lista</a>
+   </div>
+  </div>
+  <div class="hero-bottom">
+   <a class="explore" href="#locale"><svg width="26" height="44" viewBox="0 0 26 44" fill="none" stroke="currentColor" aria-hidden="true"><path d="M13 0v42M1 30l12 12 12-12"/></svg><span data-t="discover">Scopri Bamboo</span></a>
+   <div class="film-control"><span aria-hidden="true"></span><button hidden id="filmToggle" type="button" aria-label="Pausa" aria-pressed="false"></button></div>
   </div>
  </div>
  <div class="playbill">
@@ -100,6 +103,23 @@
   </div>
  </div>
 </section>
+<section class="band grain locale" id="locale" aria-labelledby="t-place">
+ <div class="wrap locale-grid">
+  <div class="duo">
+   <figure class="ph ph-a" data-r><img data-par=".03" src="/assets/img/corner.webp?v=127ed809" width="1020" height="637" loading="lazy" decoding="async" alt="Un tavolino tra le piante, con la lampada accesa" data-tt="altTable"></figure>
+   <figure class="ph ph-b" data-r><img data-par=".06" src="/assets/img/coupe.webp?v=90ade1ee" width="980" height="1225" loading="lazy" decoding="async" alt="Un cocktail appena servito sul bancone" data-tt="altCorner"></figure>
+  </div>
+  <div class="locale-txt">
+   <p class="section-tag"><span data-t="kPlace">Via Testoni 5/A</span></p>
+   <h2 class="ttl" id="t-place" data-t="tPlace">Il locale</h2>
+   <p class="lead" data-r data-t="placeLead">Bologna’s loudest living room.</p>
+   <p class="body" data-r data-t="placeP">Bamboo, amber light and vinyl on the decks. Come for the aperitivo, stay for the set. Wednesday to Sunday, in the heart of Bologna.</p>
+   <p class="hero-meta"><a href="#dove"><svg class="pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><span data-t="hAddr">Via Testoni 5/A, Bologna</span></a><span data-t="hDays">Mer–dom, dalle 19</span></p>
+   <a class="explore-program" href="#serate"><span data-t="goEvents">Vedi il programma</span> ↘</a>
+  </div>
+ </div>
+</section>
+
 <section class="band grain nights" id="serate" aria-labelledby="t-nights">
  <div class="wrap head">
   <div>
@@ -128,21 +148,6 @@
    <a class="pill petrol" href="/drink" data-r><span data-t="openDrinks">Tutta la drink list</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
   <ol class="stairs" id="stairs"></ol>
- </div>
-</section>
-
-<section class="band grain locale" id="locale" aria-labelledby="t-place">
- <div class="wrap locale-grid">
-  <div class="duo">
-   <figure class="ph ph-a" data-r><img data-par=".03" src="/assets/img/corner.webp?v=127ed809" width="1020" height="637" loading="lazy" decoding="async" alt="Un tavolino tra le piante, con la lampada accesa" data-tt="altTable"></figure>
-   <figure class="ph ph-b" data-r><img data-par=".06" src="/assets/img/coupe.webp?v=90ade1ee" width="980" height="1225" loading="lazy" decoding="async" alt="Un cocktail appena servito sul bancone" data-tt="altCorner"></figure>
-  </div>
-  <div class="locale-txt">
-   <p class="section-tag"><span data-t="kPlace">Via Testoni 5/A</span></p>
-   <h2 class="ttl" id="t-place" data-t="tPlace">Il locale</h2>
-   <p class="lead" data-r data-t="placeLead">Bologna’s loudest living room.</p>
-   <p class="body" data-r data-t="placeP">Bamboo, amber light and vinyl on the decks. Come for the aperitivo, stay for the set. Wednesday to Sunday, in the heart of Bologna.</p>
-  </div>
  </div>
 </section>
 
@@ -231,6 +236,6 @@
 <script src="/assets/bamboo.js?v=e7deaac8" defer></script>
 <script src="/assets/drinks.js?v=b2e5b6e7" defer></script>
 
-<script src="/assets/site.js?v=aba246a1" defer></script>
+<script src="/assets/site.js?v=185cf8bb09" defer></script>
 </body>
 </html>
