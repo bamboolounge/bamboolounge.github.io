@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-okaaSlBW7/TzhvykqmEdlLrOpPDB2LXTcMQxNlT5I5Q='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-QgpuH4Eh1mDrrKef/jn3IgsMXO/FGFAW+G5eG86k9ac='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
@@ -45,7 +45,7 @@ a{color:inherit}
 .mtop .who{font-size:13px;color:rgba(244,234,214,.7)}
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--night);padding-bottom:env(safe-area-inset-bottom,0px)}
 .bar .wrap{display:grid;grid-template-columns:repeat(5,1fr);padding:0}
-body.oper .bar .wrap{grid-template-columns:repeat(3,1fr)}   /* operatore: Serata, Ingresso, Altro */
+body.oper .bar .wrap{grid-template-columns:repeat(4,1fr)}   /* operatore: Serata, Ingresso, Calendario, Altro */
 .bar a{min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:600;letter-spacing:.01em;color:rgba(244,234,214,.58);text-decoration:none;border-top:2px solid transparent}
 .bar a[aria-current=page]{color:var(--ivory);border-top-color:var(--sky)}
 .bar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
@@ -460,7 +460,7 @@ h3.sec2{margin:22px 0 0;font-size:17px;font-weight:800;font-stretch:112%}
   <a href="#home" data-v="home" data-full><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>Stasera</a>
   <a href="#serata" data-v="serata"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Serata</a>
   <a href="#porta" data-v="porta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 12h8"/></svg>Ingresso</a>
-  <a href="#cal" data-v="cal" data-full><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v13H4zM4 11h16M8 3v4M16 3v4"/></svg>Calendario</a>
+  <a href="#cal" data-v="cal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v13H4zM4 11h16M8 3v4M16 3v4"/></svg>Calendario</a>
   <a href="#nuova" data-v="nuova" data-full><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8.5v7M8.5 12h7"/></svg>Nuova prenotazione</a>
   <a href="#incassi" data-v="incassi" data-socio><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 6.5A7 7 0 1 0 17 17.5M4 10.5h9M4 13.5h9"/></svg>Incassi</a>
   <a href="#rimborsi" data-v="rimborsi" data-full><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-2.4-1.6-2.4 1.6-2.4-1.6-2.4 1.6L6 20.5zM9 8h6M9 11.5h6M9 15h3.5"/></svg>Rimborsi</a>
@@ -561,6 +561,7 @@ h3.sec2{margin:22px 0 0;font-size:17px;font-weight:800;font-stretch:112%}
  <section id="v-cal" hidden><div class="wrap">
   <div class="navd"><button class="round" id="cPrev" aria-label="Mese precedente">‹</button><h1 class="disp" id="cTitle">Calendario</h1><button class="round" id="cNext" aria-label="Mese successivo">›</button></div>
   <div class="week"><span>L</span><span>M</span><span>M</span><span>G</span><span>V</span><span>S</span><span>D</span></div>
+  <p class="hint" id="calHint" hidden>Seleziona una data per vedere tavoli e lista. Solo la direzione e i collaboratori possono modificare la serata.</p>
   <div class="cgrid" id="cGrid"></div>
   <div class="legend2"><span>Bordo tratteggiato: chiusa</span><span>Punto: solo tavoli o solo lista</span><span>Numero sottolineato: impostata a mano</span></div>
  </div></section>
@@ -659,7 +660,7 @@ h3.sec2{margin:22px 0 0;font-size:17px;font-weight:800;font-stretch:112%}
  <a href="#serata" data-v="serata"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Serata</a>
  <a href="#porta" data-v="porta"><svg viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 12h8"/></svg>Ingresso</a>
  <a href="#incassi" data-v="incassi" data-socio><svg viewBox="0 0 24 24"><path d="M17 6.5A7 7 0 1 0 17 17.5M4 10.5h9M4 13.5h9"/></svg>Incassi</a>
- <a href="#cal" data-v="cal" data-staff data-full><svg viewBox="0 0 24 24"><path d="M4 7h16v13H4zM4 11h16M8 3v4M16 3v4"/></svg>Calendario</a>
+ <a href="#cal" data-v="cal" data-staff><svg viewBox="0 0 24 24"><path d="M4 7h16v13H4zM4 11h16M8 3v4M16 3v4"/></svg>Calendario</a>
  <a href="#altro" data-v="altro"><svg viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg>Altro</a>
 </div></nav>
 
@@ -763,7 +764,7 @@ function checkSession() {
 addEventListener('storage', e=>{ if (e.key===KEY || e.key===null) checkSession(); });
 addEventListener('pageshow', e=>{ if(e.persisted) checkSession(); });
 const socio = () => ME && ME.role === 'socio';
-const oper = () => ME && ME.role === 'oper';   /* operatore all'ingresso: solo Ingresso e Serata in lettura */
+const oper = () => ME && ME.role === 'oper';   /* operatore all'ingresso: Ingresso, Serata e Calendario in lettura */
 const roleTxt = () => socio() ? 'socio' : oper() ? 'operatore all\'ingresso' : 'collaboratore';
 function lockOut(kind) {
   $('i-report').textContent = '';
@@ -791,8 +792,9 @@ function applyRole() {
   document.querySelectorAll('.bar [data-staff]').forEach(el => { el.hidden = s; });
   document.querySelectorAll('[data-full]').forEach(el => { if (o) el.hidden = true; else if (!el.hasAttribute('data-staff') || !s) el.hidden = false; });
   document.body.classList.toggle('oper', o);
+  $('calHint').hidden = !o;
   $('railWho').textContent = ME.name;
-  $('railRole').textContent = s ? 'Socio' : o ? 'Ingresso e prenotazioni in lettura' : 'Collaboratore, senza incassi';
+  $('railRole').textContent = s ? 'Socio' : o ? 'Ingresso · calendario e prenotazioni in lettura' : 'Collaboratore, senza incassi';
   $('mWho').textContent = ME.name;
 }
 function signOut() {
@@ -863,7 +865,7 @@ function route() {
   let v = parts[0] || (oper() ? 'porta' : 'home'), arg = parts[1] || '';
   if (v === 'altro') { openMenu(); history.replaceState(null, '', '#' + (VIEW || 'home')); return; }
   if (VIEWS.indexOf(v) < 0) v = oper() ? 'porta' : 'home';
-  if (oper() && v !== 'porta' && v !== 'serata') v = 'porta';   /* l'operatore non vede altro, neanche scrivendo l'indirizzo */
+  if (oper() && v !== 'porta' && v !== 'serata' && v !== 'cal') v = 'porta';   /* l'operatore non vede altro, neanche scrivendo l'indirizzo */
   if (v === 'incassi' && !socio()) v = 'home';
   closeSheet();
   const changed = v !== VIEW;
@@ -1282,6 +1284,7 @@ $('cGrid').addEventListener('click', e => { const b = e.target.closest('button[d
 $('cPrev').addEventListener('click', () => { C.sel = null; loadCal(addMonth(C.ym, -1)); });
 $('cNext').addEventListener('click', () => { C.sel = null; loadCal(addMonth(C.ym, 1)); });
 function openDayEditor(d, from) {
+  if (oper()) { location.hash = '#serata/' + d.d; return; }
   const def = ME.closedWd.indexOf(d.wd) >= 0 ? 'chiusa' : 'aperta, tavoli e lista';
   let st = d.s || '';
   const inList = d.lpax != null ? ', in lista ' + d.lpax : '';
