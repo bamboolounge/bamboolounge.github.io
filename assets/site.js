@@ -22,7 +22,7 @@ const SHOW_NIGHTS = 10;
 
 const T = {
  it: {
-  discover:'Scopri Bamboo', goEvents:'Vedi il programma', pauseFilm:'Ferma le immagini', playFilm:'Riprendi le immagini', skip: 'Vai al contenuto', nNights: 'Eventi', nDrinks: 'Drink', nPlace: 'Il locale', nFind: 'Contatti', book: 'Prenota', menu: 'Menu',
+  skip: 'Vai al contenuto', nNights: 'Eventi', nDrinks: 'Drink', nPlace: 'Il locale', nFind: 'Contatti', book: 'Prenota', menu: 'Menu',
   loading:'Calendario eventi', hAddr: 'Via Testoni 5/A, Bologna', hDays: 'Mer–dom, dalle 19',
   ctaBook: 'Prenota un tavolo', ctaDrinks: 'Drink list', scroll: 'Scorri', next: 'Prossima serata', tonight: 'Stasera', tomorrow: 'Domani',
   kNights: 'Calendario', tNights: 'Eventi',
@@ -46,7 +46,7 @@ const T = {
   title: 'Bamboo Lounge · Cocktail bar, musica e serate a Bologna', locale: 'it-IT'
  },
  en: {
-  discover:'Discover Bamboo', goEvents:'Explore events', pauseFilm:'Pause slideshow', playFilm:'Resume slideshow', skip: 'Skip to content', nNights: 'Events', nDrinks: 'Drinks', nPlace: 'The venue', nFind: 'Find us', book: 'Book', menu: 'Menu',
+  skip: 'Skip to content', nNights: 'Events', nDrinks: 'Drinks', nPlace: 'The venue', nFind: 'Find us', book: 'Book', menu: 'Menu',
   loading:'Event calendar', hAddr: 'Via Testoni 5/A, Bologna', hDays: 'Wed–Sun, from 7 pm',
   ctaBook: 'Book a table', ctaDrinks: 'Drink list', scroll: 'Scroll', next: 'Up next', tonight: 'Tonight', tomorrow: 'Tomorrow',
   kNights: 'Calendar', tNights: 'Events',
@@ -112,7 +112,7 @@ function applyLang(){
  $$('[data-t]').forEach(el => { const v = t[el.dataset.t]; if (typeof v === 'string') el.textContent = v; });
  $$('[data-ta]').forEach(el => { const v = t[el.dataset.ta]; if (typeof v === 'string') el.setAttribute('aria-label', v); });
  $$('[data-tt]').forEach(el => { const v = t[el.dataset.tt]; if (typeof v === 'string') el.setAttribute(el.tagName === 'IMG' ? 'alt' : 'title', v); });
- renderNights(); renderDrinks(); sndLabel(); filmLabel();
+ renderNights(); renderDrinks(); sndLabel();
 }
 $$('[data-lang]').forEach(b => b.addEventListener('click', () => {
  lang = b.dataset.lang;
@@ -459,26 +459,6 @@ function parTick(){
  (PARS = PARS || $$('[data-par]')).forEach(el => { const r = el.getBoundingClientRect(); if (r.bottom < -100 || r.top > vh + 100) return;
   const k = +el.dataset.par, c = clamp(r.top + r.height / 2 - vh / 2, -vh * .7, vh * .7); el.style.transform = `translate3d(0,${(-c * k).toFixed(1)}px,0) scale(1.14)`; });
 }
-const film = $('#filmToggle'), deck = $('.deck');
-let paused = reduce || !!navigator.connection?.saveData;
-function filmLabel(){
- if (!film) return;
- film.setAttribute('aria-label', T[lang][paused?'playFilm':'pauseFilm']);
- film.setAttribute('aria-pressed',String(paused));
-}
-if(film && deck && !reduce && !navigator.connection?.saveData){
- film.hidden = false;
- deck.classList.add('rolling');
- film.addEventListener('click',()=>{
-   paused=!paused;
-   deck.classList.toggle('paused',paused);
-   filmLabel();
- });
- if('IntersectionObserver' in window) new IntersectionObserver(([entry])=>{
-   deck.classList.toggle('offscreen',!entry.isIntersecting);
- }).observe(deck);
-}
-
 applyLang();
 window.__bamboo=true;
 watchReveal();
