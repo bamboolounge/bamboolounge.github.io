@@ -163,7 +163,7 @@ function nightsList(count){
 const bookHref = (v, m) => BOOK + '?' + (m ? 'm=lista&' : '') + 'd=' + v;
 function relLabel(d){
  const n = nowRome(), t0 = new Date(n.getFullYear(), n.getMonth(), n.getDate());
- if (n.getHours() < 6) t0.setDate(t0.getDate() - 1);
+ // Le etichette della home e del modulo seguono la data civile di Bologna.
  const diff = Math.round((d - t0) / 864e5);
  return diff === 0 ? T[lang].tonight : diff === 1 ? T[lang].tomorrow : '';
 }
@@ -294,7 +294,6 @@ function watchReveal(){ $$('[data-r], .ttl, .stairs, .steps, .foot-logo').forEac
 const top=$('#top');
 let vh=innerHeight, lastY=-1, queued=false;
 function measure(){
-
  vh = innerHeight;
  lastY = -1; scheduleFrame();
 }
@@ -435,6 +434,7 @@ function closeMenu(){
  if (menu.hidden) return;
  $('#main').inert = false; $('.foot').inert = false;
  menu.classList.remove('on'); menu.hidden = true; burger.setAttribute('aria-expanded', 'false');
+ burger.focus({preventScroll:true});
  document.body.style.overflow = '';
 }
 burger.addEventListener('click', () => menu.hidden ? openMenu() : closeMenu());
