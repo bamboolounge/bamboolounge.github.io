@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-HjWZfExnVoXY89ouU7vpLtM9hSdTH1+UldSA+ZjUObo='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-PHoID+rVZQYEtDA/dUf4QhtV/WUtk16vG/14LZUyGRs='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
@@ -496,11 +496,11 @@ h3.sec2{margin:22px 0 0;font-size:17px;font-weight:800;font-stretch:112%}
    <div class="date" id="hDate"><span class="skel">venerdì 11 dicembre</span></div>
    <h1 class="disp" id="hEvent"><span class="skel">Bamboo Lounge</span></h1>
    <div class="state" id="hState"></div>
-   <div class="big"><b id="hTot">–</b><span id="hMax">/ –</span><em>persone attese stasera tra tavoli e lista</em></div>
+   <div class="big"><b id="hTot">–</b><span id="hMax">/ –</span><em>persone confermate, inclusi gli ingressi</em></div>
    <div class="tide" id="hTide" role="img" aria-label="Riempimento della serata"><i class="t" style="width:0"></i><i class="l" style="width:0"></i></div>
    <div class="tkeys" id="hKeys"></div>
    <div class="minis" id="hMinis">
-    <div><small>Arrivati ed entrati</small><b>–</b></div><div><small>Da confermare</small><b>–</b></div>
+    <div><small>Arrivati ed entrati</small><b>–</b></div><div><small>Persone in attesa</small><b>–</b></div>
     <div><small>No-show</small><b>–</b></div><div><small>Picco ai tavoli</small><b>–</b></div>
    </div>
    <div class="acts2"><a class="pill solid" href="#serata" id="hOpen">Apri la serata</a><a class="pill" id="hReview" href="#serata" hidden>Da verificare</a><a class="pill" href="#porta">Porta</a><a class="pill" href="#nuova">Nuova prenotazione</a></div>
@@ -520,7 +520,7 @@ h3.sec2{margin:22px 0 0;font-size:17px;font-weight:800;font-stretch:112%}
     <output id="promoOut" aria-live="polite"></output>
     </details>
     <h2>Prossime serate</h2>
-    <p class="lead">Persone già dentro rispetto al tetto. Petrolio i tavoli, azzurro la lista.</p>
+    <p class="lead">Confermati ai tavoli e in lista rispetto alla capienza. Le persone in attesa sono conteggiate a parte.</p>
     <div class="strip" id="hNext"></div>
    </div>
    <div class="sec">
@@ -544,10 +544,11 @@ h3.sec2{margin:22px 0 0;font-size:17px;font-weight:800;font-stretch:112%}
   <div class="navd"><button class="round" id="sPrev" aria-label="Serata precedente">‹</button><h1 class="disp" id="sTitle">Serata</h1><button class="round" id="sNext" aria-label="Serata successiva">›</button></div>
   <p class="sub" id="sSub"></p>
   <div class="stats">
-   <div class="stat" id="sT"><small>Tavoli, picco</small><b>–</b></div>
-   <div class="stat" id="sN"><small>Serata</small><b>–</b></div>
-   <div class="stat" id="sL"><small>Lista</small><b>–</b></div>
+   <div class="stat" id="sT"><small>Picco ai tavoli</small><b>–</b></div>
+   <div class="stat" id="sN"><small>Confermati</small><b>–</b></div>
+   <div class="stat" id="sL"><small>In lista</small><b>–</b></div>
   </div>
+  <div id="sDemand" class="nightTools" hidden></div>
   <div class="seg" id="sKind"><button data-k="table" aria-pressed="true">Tavoli</button><button data-k="list" aria-pressed="false">Lista</button><button data-k="all" aria-pressed="false">Tutti</button></div>
   <div class="quickOps" id="sQuick">
    <input id="sDate" type="date" aria-label="Vai alla data">
@@ -559,7 +560,7 @@ h3.sec2{margin:22px 0 0;font-size:17px;font-weight:800;font-stretch:112%}
    <div class="nightSearch">
     <input id="sQuery" type="search" autocomplete="off" placeholder="Nome, codice o telefono" aria-label="Cerca nella selezione per nome, codice, telefono o tavolo">
     <select id="sFilter" aria-label="Stato della prenotazione">
-     <option value="">Tutti gli stati</option><option value="review">Da confermare</option><option value="wa">Verifica WhatsApp</option>
+     <option value="">Tutti gli stati</option><option value="pending">Tutte le richieste in attesa</option><option value="review">Da confermare o verificare</option><option value="wa">Verifica WhatsApp</option>
      <option value="expected">Attesi</option><option value="in">Arrivati ed entrati</option>
      <option value="missing">No-show</option><option value="cancelled">Solo annullate</option><option value="off">Annullati, rifiutati e scaduti</option>
     </select>
@@ -975,28 +976,34 @@ function countUp(el, to) {
 }
 
 /* ====================== STASERA ====================== */
-let DASH = null, MONEY = null, homeT = 0;
+let DASH = null, MONEY = null, homeT = 0, homeSeq=0;
 function loadHome(force) {
-  if (!force && DASH && Date.now() - homeT < 45000) return;
-  homeT = Date.now();
-  const jobs = [call('book', 'dash').then(d => { DASH = d; })];
-  if (socio()) jobs.push(call('soci', 'totals', ['']).then(m => { MONEY = m; }).catch(e => { MONEY = null; fail(e); }));
-  Promise.all(jobs).then(() => {
-    DASH.at = Date.now();
-
+  if (!force && DASH && Date.now() - homeT < 45000 && DASH.today===ME.today) return;
+  const seq=++homeSeq;
+  const money=socio()?call('soci','totals',['']).catch(e=>{if(seq===homeSeq) fail(e);return null;}):null;
+  Promise.all([call('book','dash'),money]).then(([d,m])=>{
+    if(!ME || seq!==homeSeq || oper()) return;
+    DASH=d; MONEY=socio()?m:null;
+    DASH.at=homeT=Date.now();
     paintHome(false);
-  }).catch(fail);
+  }).catch(e=>{if(seq===homeSeq){homeT=0;fail(e);}});
 }
 $('hRef').addEventListener('click', () => loadHome(true));
+function demand(t,confirmed){
+  const tables=Number(t.pendingTables), list=Number(t.pendingList);
+  if(!Number.isFinite(tables+list)) return null;
+  return {tables,list,pending:tables+list,total:confirmed+tables+list};
+}
 function paintHome(fromCache) {
   const D = DASH; if (!D) return;
   const t = D.tonight, tot = t.tPax + t.lPax;
+  const req=demand(t,tot);
   $('hDate').textContent = 'Stasera, ' + t.nice;
   $('hEvent').textContent = t.event || 'Bamboo Lounge';
   $('hOpen').href = '#serata/' + t.date;
   $('hReview').href = '#serata/' + t.date + '/verifica';
   $('hReview').hidden = !t.todo || oper();
-  $('hReview').textContent = 'Da confermare (' + t.todo + ')';
+  $('hReview').textContent = 'Richieste da verificare (' + t.todo + ')';
   $('hState').innerHTML = '<span class="chip' + (t.open ? '' : ' off') + '">' + (!t.open ? 'Chiusa' : t.tables && t.list ? 'Aperta, tavoli e lista' : t.tables ? 'Solo tavoli' : 'Solo lista') + '</span>';
   countUp($('hTot'), tot);
   $('hMax').textContent = '/ ' + t.max;
@@ -1005,10 +1012,10 @@ function paintHome(fromCache) {
   tide.children[0].style.width = w(t.tPax); tide.children[1].style.width = w(Math.max(0, Math.min(t.lPax, t.max - t.tPax)));
   tide.setAttribute('aria-label', tot + ' persone su ' + t.max + ': ' + t.tPax + ' ai tavoli, ' + t.lPax + ' in lista');
   $('hKeys').innerHTML = '<span><i style="background:var(--ivory)"></i>Tavoli <b>' + t.tPax + '</b></span><span><i style="background:var(--sky)"></i>Lista <b>' + t.lPax + '</b></span>'
-    + '<span>Posti liberi <b>' + Math.max(0, t.max - tot) + '</b></span>';
+    + (req ? '<span>Persone nelle richieste attive <b>'+req.total+'</b></span>' : '');
   const m = $('hMinis').children;
   m[0].querySelector('b').innerHTML = (t.arr + t.ent) + '<i>/ ' + tot + '</i>';
-  m[1].querySelector('b').textContent = t.todo;
+  m[1].querySelector('b').innerHTML=req ? req.pending+'<i>'+req.tables+' tavoli · '+req.list+' lista</i>' : '–';
   m[2].querySelector('b').textContent = t.ns;
   m[3].querySelector('b').innerHTML = t.peak + '<i>/ ' + t.cap + (t.peakAt ? ' alle ' + esc(t.peakAt) : '') + '</i>';
   /* prossime serate: next = [data, evento, richieste, persone, confermate, da confermare, picco, liberi al picco, lista, liberi serata] */
@@ -1016,7 +1023,7 @@ function paintHome(fromCache) {
     const tp = r[3], lp = r[8], left = r[9], max = tp + lp + left, w = v => (max ? Math.min(100, v / max * 100) : 0).toFixed(1) + '%', d = fromShort(r[0], D.today);
     return '<a class="nt" href="#serata/' + d + '"><span class="d">' + esc(cap(GIORNI[fromIso(d).getUTCDay()]) + ' ' + (+d.slice(8)) + ' ' + MESI[+d.slice(5, 7) - 1].slice(0, 3)) + '</span><span class="e">' + esc(r[1]) + '</span><span class="n">' + (tp + lp) + '<i> / ' + max + '</i></span>'
       + '<span class="mini-tide" aria-hidden="true"><i class="t" style="width:' + w(tp) + '"></i><i class="l" style="width:' + w(lp) + '"></i></span>'
-      + '<small>' + tp + ' ai tavoli, ' + lp + ' in lista' + (r[5] ? ', ' + r[5] + ' da confermare' : '') + '</small></a>';
+      + '<small>' + tp + ' ai tavoli, ' + lp + ' in lista' + (r[5] ? ', ' + r[5] + ' in attesa' : '') + '</small></a>';
   }).join('') || '<p class="lead">Nessuna serata aperta nei prossimi giorni.</p>';
   /* KPI */
   const k = D.kpi, pc = v => v == null ? '–' : v + '<i>%</i>';
@@ -1074,7 +1081,8 @@ let nightT = 0, nightRequest = 0;
 const reviewWA = b => ['Da confermare','In verifica'].includes(b.status) && /^[BL]\d{4}-/.test(b.id);
 function matchesState(b, filter) {
   switch(filter){
-    case 'review': return b.status === 'Da confermare';
+    case 'review': return ['Da confermare','In verifica'].includes(b.status);
+    case 'pending': return ['Da confermare','In verifica','In attesa',"Lista d'attesa"].includes(b.status);
     case 'wa': return reviewWA(b);
     case 'expected': return TICKET.includes(b.status);
     case 'in': return ['Arrivati','Entrati'].includes(b.status);
@@ -1111,7 +1119,7 @@ function loadNight(d) {
   $('sDate').value=d;
   const request = ++nightRequest;
   if (!S.night || S.night.date !== d) {
-    S.night = null; S.shown=[];
+    S.night = null; S.shown=[]; $('sDemand').hidden=true;
     ['sWa','sExpected','sCancel'].forEach(id=>$(id).textContent='–');
     document.querySelectorAll('#sQuick button').forEach(b=>b.setAttribute('aria-pressed','false'));
     $('sRows').innerHTML = '';
@@ -1133,6 +1141,15 @@ function paintNight(n) {
   $('sTitle').textContent = n.nice;
   $('sSub').innerHTML = (eventLabel(n) ? esc(eventLabel(n)) + ' · ' : '') + (n.event ? esc(n.event) + ' ' : '') + '<span class="chip">' + stateLabel(n.cfg) + '</span>';
   $('sToday').hidden = n.date === n.today;
+  const req=demand(n,n.nightPax), box=$('sDemand');
+  box.hidden=!req;
+  if(req){
+    box.innerHTML='<b>'+req.total+' persone nelle richieste attive</b><br>'
+      +n.nightPax+' confermate ('+n.tablePax+' ai tavoli, '+n.listPax+' in lista) · '
+      +'<button type="button" class="linkbtn" id="showPending">'+req.pending+' in attesa</button> ('+req.tables+' ai tavoli, '+req.list+' in lista)'
+      +'<p class="hint">Picco ai tavoli'+(n.peakAt?' alle '+esc(n.peakAt):'')+' sui turni di 90 minuti. Sono inclusi gli arrivi già registrati.</p>';
+    $('showPending').onclick=()=>{S.kind='all';$('sQuery').value='';$('sFilter').value='pending';paintRows();};
+  }
   $('sT').querySelector('b').innerHTML = n.peak + ' <i>/ ' + n.cfg.cap + '</i>';
   $('sN').querySelector('b').innerHTML = n.nightPax + ' <i>/ ' + n.cfg.max + '</i>';
   const lst = n.cfg.lst == null ? null : n.cfg.lst;   /* limite della lista, se impostato per la serata */
@@ -1232,7 +1249,7 @@ function setStatus(b, s) {
     if (!ME) return;
     const updated=(n.tables||[]).concat(n.list||[]).find(x=>x.id===id);
     if(!updated || updated.status!==s) throw Error('Stato non confermato per '+id+'. Verifica la serata aggiornata.');
-    toast(id + ': ' + s); nightT=0;
+    toast(id + ': ' + s); nightT=0; ++homeSeq; if(VIEW==='home') loadHome(true);
     if (VIEW === 'serata' && S.date===n.date) { ++nightRequest; paintNight(n); } else if (VIEW === 'porta') find();
     homeT = 0;
     if (VIEW==='serata' && S.date===n.date && $('sheet').hidden && TICKET.indexOf(s) >= 0) { const hit = (n.tables || []).concat(n.list || []).filter(x => x.id === id)[0]; if (hit && hit.wa) openBooking(hit); }
@@ -1322,7 +1339,7 @@ function statusFound(x,s) {
     if(!ME) return;
     if(!(n.tables||[]).concat(n.list||[]).some(b=>b.id===x.id && b.status===s))
       throw Error('Stato non confermato. Ripeti la ricerca prima di procedere.');
-    homeT=0; nightT=0;
+    homeT=0; nightT=0; ++homeSeq; if(VIEW==='home') loadHome(true);
     toast(x.name+': '+s.toLowerCase());
     if(request===findRequest) find();
   }).catch(e=>{
@@ -1368,7 +1385,7 @@ function openDayEditor(d, from) {
   let st = d.s || '';
   const inList = d.lpax != null ? ', in lista ' + d.lpax : '';
   const evCal = d.evCal || (d.ev && !d.evSet ? d.ev : '');
-  openSheet(head(cap(nice(d.d)), esc((eventLabel(d) ? eventLabel(d)+" · " : "") + (d.ext ? 'Serata di altri organizzatori nel calendario eventi: senza impostazioni resta chiusa. ' : 'Senza impostazioni: ' + def + '. ') + (d.pax ? 'Già dentro: ' + people(d.pax) + inList + '.' : '')))
+  openSheet(head(cap(nice(d.d)), esc((eventLabel(d) ? eventLabel(d)+" · " : "") + (d.ext ? 'Serata di altri organizzatori nel calendario eventi: senza impostazioni resta chiusa. ' : 'Senza impostazioni: ' + def + '. ') + (d.pax ? 'Confermati: ' + people(d.pax) + inList + '.' : '')))
     + '<div class="seg" id="eState" style="margin-top:14px">' + ['Aperta', 'Solo tavoli', 'Solo lista', 'Chiusa'].map(s => '<button type="button" data-s="' + s + '" aria-pressed="' + (s === st) + '">' + s + '</button>').join('') + '</div>'
     + '<label class="field"><span>Evento</span><input id="eEv" maxlength="60" value="' + esc(d.evSet || '') + '" placeholder="' + esc(evCal ? evCal + ' (dal calendario eventi)' : 'Nome della serata') + '"></label>'
     + '<p class="hint">Vale l\'ultima modifica: se dopo cambiate il nome nel calendario eventi, si vede quello del calendario.</p>'
@@ -1610,7 +1627,7 @@ async function loadIMonth(ym) {
 function numsLine(x) {
   const n = x.nums;
   if (!n.tot && !n.ent) return x.closed ? 'Chiusa al pubblico' : x.future || x.tonight ? 'Nessuna prenotazione per ora' : 'Nessuna prenotazione nel gestionale';
-  const a = ['tavoli ' + n.tav.pax, 'lista ' + n.lst.pax, n.tot + '/' + n.max];
+  const a = ['Richieste attive · tavoli ' + n.tav.pax, 'lista ' + n.lst.pax, n.tot + '/' + n.max];
   if (!x.future && n.ent) a.push('entrati ' + n.ent);
   return cap(a.join(', '));
 }
@@ -1689,9 +1706,9 @@ function paintINight(n, from, keep) {
   E = keep || { fm: n.fm.map(x => ({ n: x.n, f: x.f, p: x.p, src: x.src })), exclTouched: false, inc: inEur(n.inc), note: n.note, excl: n.excl };
   const c = n.nums;
   let h = head([n.nice,eventLabel(n)].filter(Boolean).join(" · "), n.cal.length ? 'Nel calendario: ' + esc(n.cal.join(' + ')) : 'Nessun format nel calendario')
-    + '<div class="kpi4"><div><small>Tavoli</small><b>' + c.tav.pax + '</b><em>' + (n.future ? c.tav.n + ' prenot.' : c.tav.arr + ' arrivati' + (c.tav.ns ? ', ' + c.tav.ns + ' no-show' : '')) + '</em></div>'
-    + '<div><small>Lista</small><b>' + c.lst.pax + '</b><em>' + (n.future ? c.lst.n + ' richieste' : c.lst.in + ' entrati' + (c.lst.ns ? ', ' + c.lst.ns + ' no-show' : '')) + '</em></div>'
-    + '<div><small>Entrati</small><b>' + c.ent + '</b><em>tavoli e lista</em></div><div><small>Serata</small><b>' + c.tot + '<i>/' + c.max + '</i></b><em>prenotati</em></div></div>';
+    + '<div class="kpi4"><div><small>Richieste tavoli · persone</small><b>' + c.tav.pax + '</b><em>' + (n.future ? c.tav.n + ' prenot.' : c.tav.arr + ' arrivati' + (c.tav.ns ? ', ' + c.tav.ns + ' no-show' : '')) + '</em></div>'
+    + '<div><small>Richieste lista · persone</small><b>' + c.lst.pax + '</b><em>' + (n.future ? c.lst.n + ' richieste' : c.lst.in + ' entrati' + (c.lst.ns ? ', ' + c.lst.ns + ' no-show' : '')) + '</em></div>'
+    + '<div><small>Entrati</small><b>' + c.ent + '</b><em>tavoli e lista</em></div><div><small>Serata</small><b>' + c.tot + '<i>/' + c.max + '</i></b><em>richieste attive</em></div></div>';
   if (n.future) { h += '<p class="info">La serata deve ancora arrivare: l\'incasso si inserisce dalla sera stessa. I costi si possono già segnare.</p>' + costsBlock(n); openSheet(h, from); wireCosts(n); return; }
   h += '<label class="field"><span>Incasso lordo, IVA inclusa</span><span class="money-in"><input id="fInc" inputmode="decimal" autocomplete="off" placeholder="0,00" value="' + esc(E.inc) + '"><em>€</em></span></label>'
     + '<h3 class="sec2">Format della serata</h3><p class="hint">Li paga la proprietà: non cambiano il vostro ricavo. Fisso più percentuale dell\'incasso lordo; cambiati qui valgono solo per questa serata.</p>'
