@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-sdX7jaGaUi5fUo1H6yRhfHS2gzCe8x9bQWMYeE7/oTQ='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-CG/7webFTh2uXwi0tI604o7Bem8QLzwbdPjxnuV6Ps4='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
@@ -1145,7 +1145,7 @@ function openBooking(b, from) {
     + (ph ? '<a href="tel:' + esc(ph) + '">Chiama</a>' : '') + (ph && chat && !ok && !ro ? '<a href="' + esc(chat) + '" target="_blank" rel="noopener">WhatsApp</a>' : '')
     + (ok ? '<a class="' + (ph ? '' : 'full') + '" href="' + esc(b.tk) + '" target="_blank" rel="noopener">Apri il biglietto</a>' : '') + '</div>'
     + (note ? '<div class="note">' + esc(note) + '</div>' : '')
-    + (ro ? '<p class="hint">Sola lettura: gli ingressi si segnano dalla pagina Ingresso.</p>' : '<div class="acts" id="bActs">' + [a.main].concat(a.more).map((s, i) => '<button type="button" data-s="' + esc(s) + '"' + (i === 0 ? ' class="main"' : '') + (b.status === s ? ' aria-current="true"' : '') + '>' + esc(s) + '</button>').join('') + '</div>'), from);
+    + (ro ? '<p class="hint">Sola lettura: gli ingressi si segnano dalla pagina Ingresso.</p>' : '<div class="acts" id="bActs">' + [a.main].concat(a.more).map((s, i) => '<button type="button" data-s="' + esc(s) + '"' + (i === 0 ? ' class="main"' : '') + (b.status === s ? ' aria-current="true"' : '') + '>' + esc(s === 'Annullata' && b.status !== s ? 'Annulla prenotazione' : s) + '</button>').join('') + '</div>'), from);
   SH = { kind: 'booking', b: b };
   if (ro) return;
   $('bActs').addEventListener('click', e => {
@@ -1154,7 +1154,11 @@ function openBooking(b, from) {
     if(pendingWA && (TICKET.includes(s) || s===a.main)){
       armOnce(btn,'Numero e codice corretti? Conferma',()=>setStatus(b,s));return;
     }
-    if ((s === 'Annullata' || s === 'Rifiutata') && !btn.classList.contains('armed')) { armOnce(btn, 'Tocca di nuovo: ' + s.toLowerCase(), () => setStatus(b, s)); return; }
+    if (b.status === s) return;
+    if (s === 'Annullata' || s === 'Rifiutata') {
+      armOnce(btn, s === 'Annullata' ? 'Conferma annullamento' : 'Conferma rifiuto', () => setStatus(b, s));
+      return;
+    }
     if (btn.classList.contains('armed')) return;
     setStatus(b, s);
   });
@@ -1163,7 +1167,7 @@ function setStatus(b, s) {
   const id = b.id;
   closeSheet();
   call('book', 'setStatus', [id, s]).then(n => {
-    toast(id + ': ' + s);
+    toast(id + ': ' + s); nightT=0;
     if (VIEW === 'serata' && S.date===n.date) { ++nightRequest; paintNight(n); } else if (VIEW === 'porta') find();
     homeT = 0;
     if (VIEW==='serata' && S.date===n.date && $('sheet').hidden && TICKET.indexOf(s) >= 0) { const hit = (n.tables || []).concat(n.list || []).filter(x => x.id === id)[0]; if (hit && hit.wa) openBooking(hit); }
@@ -1198,17 +1202,24 @@ function find() {
       return '<div class="card"><h3>' + esc(b.name) + '</h3><p>' + (b.tonight ? 'Stasera' : esc(cap(b.nice))) + ', ' + (b.kind === 'table' ? 'ore ' + esc(b.time) : 'lista') + ', ' + people(b.people) + '. Codice <span class="nw">' + esc(b.id) + '</span></p>'
         + (b.guests && b.guests.length ? '<p>Con ' + esc(b.guests.map(g => g.name).join(', ')) + '</p>' : '')
         + '<p><span class="st ' + (KIND[b.status] || 'wait') + '">' + esc(b.status || 'Senza stato') + '</span></p>'
-        + (already ? '' : '<button class="btn' + (off || !b.tonight ? ' ghost' : '') + '" type="button" data-in="' + i + '">Segna ' + done.toLowerCase() + '</button>')
-        + (already || b.status === 'No-show' || oper() ? '' : '<button class="btn ghost" type="button" data-ns="' + i + '">No-show</button>') + '</div>';
+        + (already || ['Annullata','Scaduta','Rifiutata'].includes(b.status) ? '' : '<button class="btn' + (off || !b.tonight ? ' ghost' : '') + '" type="button" data-in="' + i + '">Segna ' + done.toLowerCase() + '</button>')
+        + (oper() || ['Annullata','Scaduta','Rifiutata'].includes(b.status) ? '' : '<button class="btn ghost" type="button" data-cancel="' + i + '">Annulla prenotazione</button>')
+        + (already || off || oper() ? '' : '<button class="btn ghost" type="button" data-ns="' + i + '">No-show</button>') + '</div>';
     }).join('');
   }).catch(e=>{if(request===findRequest){clearDoor();fail(e);}});
 }
 $('pForm').addEventListener('submit', e => { e.preventDefault(); find(); });
 $('pFound').addEventListener('click', e => {
+  const cancel = e.target.closest('button[data-cancel]');
+  if (cancel && !oper()) {
+    const b = FOUND[+cancel.getAttribute('data-cancel')];
+    if (b && b.status !== 'Annullata') armOnce(cancel, 'Conferma annullamento', () => statusFound(b, 'Annullata'));
+    return;
+  }
   const ns = e.target.closest('button[data-ns]'), inb = e.target.closest('button[data-in]');
   if (ns) {
     const y = FOUND[+ns.getAttribute('data-ns')];
-    if (!y.tonight && !ns.classList.contains('armed')) { armOnce(ns, 'Non è di stasera: tocca di nuovo', () => statusFound(y, 'No-show')); return; }
+    if (!y.tonight) { armOnce(ns, 'Non è di stasera: tocca di nuovo', () => statusFound(y, 'No-show')); return; }
     if (ns.classList.contains('armed')) return;
     statusFound(y, 'No-show'); return;
   }
@@ -1217,7 +1228,7 @@ $('pFound').addEventListener('click', e => {
   if (reviewWA(x) && x.tonight) {
     armOnce(inb,'Verifica WhatsApp con la direzione e conferma',()=>statusFound(x,done)); return;
   }
-  if ((OFF.indexOf(x.status) >= 0 || !x.tonight) && !inb.classList.contains('armed')) { armOnce(inb, (x.tonight ? 'Stato ' + (x.status || 'vuoto') : 'Non è di stasera') + ': tocca di nuovo', () => statusFound(x, done)); return; }
+  if (OFF.indexOf(x.status) >= 0 || !x.tonight) { armOnce(inb, (x.tonight ? 'Stato ' + (x.status || 'vuoto') : 'Non è di stasera') + ': tocca di nuovo', () => statusFound(x, done)); return; }
   if (inb.classList.contains('armed')) return;
   statusFound(x, done);
 });
@@ -1227,7 +1238,7 @@ function statusFound(x,s) {
   doorWrites.add(x.id);
   $('pFound').setAttribute('aria-busy','true');
   call('book','setStatus',[x.id,s]).then(()=>{
-    homeT=0;
+    homeT=0; nightT=0;
     toast(x.name+': '+s.toLowerCase());
     if(request===findRequest) find();
   }).catch(fail).finally(()=>{
