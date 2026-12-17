@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-CG/7webFTh2uXwi0tI604o7Bem8QLzwbdPjxnuV6Ps4='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-okaaSlBW7/TzhvykqmEdlLrOpPDB2LXTcMQxNlT5I5Q='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
@@ -298,6 +298,11 @@ body.locked{display:block}
 .alert .linkbtn{min-height:0}
 .form-wrap{max-width:560px}
 
+.repRow,.repNav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.repRow b{font-variant-numeric:tabular-nums;margin-left:auto}
+.repNav{margin:8px 0 16px}
+#i-report summary{cursor:pointer;line-height:1.55;overflow-wrap:anywhere}
+#repPeriod{padding:9px;border-radius:10px;background:var(--soft);color:inherit;font:inherit}
 /* ---------- incassi ---------- */
 .tabs2{display:flex;gap:4px;overflow-x:auto;padding:4px;background:var(--soft);border-radius:999px;margin-top:4px;scrollbar-width:none}
 .tabs2 a{flex:1;min-width:max-content;text-align:center;padding:11px 16px;border-radius:999px;font-weight:700;text-decoration:none;color:var(--mut)}
@@ -581,7 +586,8 @@ h3.sec2{margin:22px 0 0;font-size:17px;font-weight:800;font-stretch:112%}
  <!-- INCASSI -->
  <section id="v-incassi" hidden><div class="wrap">
   <div class="head"><h1 class="disp">Incassi</h1></div>
-  <nav class="tabs2" aria-label="Incassi"><a href="#incassi/serate" data-t="serate">Serate</a><a href="#incassi/costi" data-t="costi">Costi</a><a href="#incassi/format" data-t="format">Format</a><a href="#incassi/totali" data-t="totali">Totali</a></nav>
+  <nav class="tabs2" aria-label="Incassi"><a href="#incassi/serate" data-t="serate">Serate</a><a href="#incassi/costi" data-t="costi">Costi</a><a href="#incassi/format" data-t="format">Format</a><a href="#incassi/totali" data-t="totali">Totali</a><a href="#incassi/report" data-t="report">Report</a></nav>
+  <div id="i-report" hidden aria-live="polite"></div>
   <!-- serate -->
   <div id="i-serate">
    <div class="navd"><button class="round" id="iPrev" aria-label="Mese precedente">‹</button><h1 class="disp" id="iTitle">Mese</h1><button class="round" id="iNext" aria-label="Mese successivo">›</button></div>
@@ -760,6 +766,7 @@ const socio = () => ME && ME.role === 'socio';
 const oper = () => ME && ME.role === 'oper';   /* operatore all'ingresso: solo Ingresso e Serata in lettura */
 const roleTxt = () => socio() ? 'socio' : oper() ? 'operatore all\'ingresso' : 'collaboratore';
 function lockOut(kind) {
+  $('i-report').textContent = '';
   ['main', 'rail', 'mtop', 'bar'].forEach(id => { $(id).hidden = true; });
   document.body.classList.add('locked');
   $('lock').hidden = false;
@@ -797,7 +804,7 @@ $('railOff').addEventListener('click', () => armOnce($('railOff'), 'Tocca di nuo
 /* ====================== rete ====================== */
 let pending = 0;
 function busy(on) { pending += on ? 1 : -1; $('busy').hidden = pending <= 0; }
-const WRITES = ['setStatus', 'saveDay', 'add', 'saveNight', 'saveFormat', 'saveProp', 'saveCost', 'delCost', 'saveRimborso', 'delRimborso'];
+const WRITES = ['djPaid', 'setStatus', 'saveDay', 'add', 'saveNight', 'saveFormat', 'saveProp', 'saveCost', 'delCost', 'saveRimborso', 'delRimborso'];
 async function call(which, fn, a) {
   if (!API[which]) throw Error('Servizio non disponibile');
   const body = which === 'book' ? { g: 1, k: TOK, fn: fn, a: a || [] } : { k: TOK, fn: fn, a: a || [] };
@@ -1079,7 +1086,7 @@ function stateLabel(c) { return !c.open ? 'Chiusa' : c.tables && c.list ? 'Apert
 function paintNight(n) {
   S.night = n; S.date = n.date; nightT = Date.now();
   $('sTitle').textContent = n.nice;
-  $('sSub').innerHTML = (n.event ? esc(n.event) + ' ' : '') + '<span class="chip">' + stateLabel(n.cfg) + '</span>';
+  $('sSub').innerHTML = (eventLabel(n) ? esc(eventLabel(n)) + ' · ' : '') + (n.event ? esc(n.event) + ' ' : '') + '<span class="chip">' + stateLabel(n.cfg) + '</span>';
   $('sToday').hidden = n.date === n.today;
   $('sT').querySelector('b').innerHTML = n.peak + ' <i>/ ' + n.cfg.cap + '</i>';
   $('sN').querySelector('b').innerHTML = n.nightPax + ' <i>/ ' + n.cfg.max + '</i>';
@@ -1134,7 +1141,7 @@ setInterval(() => { if (VIEW === 'serata' && !document.hidden && $('sheet').hidd
 /* scheda prenotazione: contatti e stati */
 function openBooking(b, from) {
   const chat = /^https:\/\/wa\.me\/\d{8,15}(?:\?text=[^\s]*)?$/.test(b.wa || '') ? b.wa : '';
-  const ph = String(b.phone || '').replace(/[^0-9+]/g, ''), ok = TICKET.indexOf(b.status) >= 0;
+  const ph = String(b.phone || '').replace(/[^0-9+]/g, ''), ok = !oper() && TICKET.indexOf(b.status) >= 0;
   const gl = (b.guests || []).map(g => g.name + (g.phone ? ', ' + g.phone : '') + (g.email ? ', ' + g.email : ''));
   const note = [gl.length ? 'Con:\n' + gl.join('\n') : '', b.notes ? 'Cliente: ' + b.notes : '', b.staff ? 'Staff: ' + b.staff : ''].filter(Boolean).join('\n\n');
   const pendingWA=reviewWA(b);
@@ -1202,7 +1209,7 @@ function find() {
       return '<div class="card"><h3>' + esc(b.name) + '</h3><p>' + (b.tonight ? 'Stasera' : esc(cap(b.nice))) + ', ' + (b.kind === 'table' ? 'ore ' + esc(b.time) : 'lista') + ', ' + people(b.people) + '. Codice <span class="nw">' + esc(b.id) + '</span></p>'
         + (b.guests && b.guests.length ? '<p>Con ' + esc(b.guests.map(g => g.name).join(', ')) + '</p>' : '')
         + '<p><span class="st ' + (KIND[b.status] || 'wait') + '">' + esc(b.status || 'Senza stato') + '</span></p>'
-        + (already || ['Annullata','Scaduta','Rifiutata'].includes(b.status) ? '' : '<button class="btn' + (off || !b.tonight ? ' ghost' : '') + '" type="button" data-in="' + i + '">Segna ' + done.toLowerCase() + '</button>')
+        + (already || (oper() && (!b.tonight || !TICKET.includes(b.status))) || ['Annullata','Scaduta','Rifiutata'].includes(b.status) ? '' : '<button class="btn' + (off || !b.tonight ? ' ghost' : '') + '" type="button" data-in="' + i + '">Segna ' + done.toLowerCase() + '</button>')
         + (oper() || ['Annullata','Scaduta','Rifiutata'].includes(b.status) ? '' : '<button class="btn ghost" type="button" data-cancel="' + i + '">Annulla prenotazione</button>')
         + (already || off || oper() ? '' : '<button class="btn ghost" type="button" data-ns="' + i + '">No-show</button>') + '</div>';
     }).join('');
@@ -1279,7 +1286,7 @@ function openDayEditor(d, from) {
   let st = d.s || '';
   const inList = d.lpax != null ? ', in lista ' + d.lpax : '';
   const evCal = d.evCal || (d.ev && !d.evSet ? d.ev : '');
-  openSheet(head(cap(nice(d.d)), esc((d.ext ? 'Serata di altri organizzatori nel calendario eventi: senza impostazioni resta chiusa. ' : 'Senza impostazioni: ' + def + '. ') + (d.pax ? 'Già dentro: ' + people(d.pax) + inList + '.' : '')))
+  openSheet(head(cap(nice(d.d)), esc((eventLabel(d) ? eventLabel(d)+" · " : "") + (d.ext ? 'Serata di altri organizzatori nel calendario eventi: senza impostazioni resta chiusa. ' : 'Senza impostazioni: ' + def + '. ') + (d.pax ? 'Già dentro: ' + people(d.pax) + inList + '.' : '')))
     + '<div class="seg" id="eState" style="margin-top:14px">' + ['Aperta', 'Solo tavoli', 'Solo lista', 'Chiusa'].map(s => '<button type="button" data-s="' + s + '" aria-pressed="' + (s === st) + '">' + s + '</button>').join('') + '</div>'
     + '<label class="field"><span>Evento</span><input id="eEv" maxlength="60" value="' + esc(d.evSet || '') + '" placeholder="' + esc(evCal ? evCal + ' (dal calendario eventi)' : 'Nome della serata') + '"></label>'
     + '<p class="hint">Vale l\'ultima modifica: se dopo cambiate il nome nel calendario eventi, si vede quello del calendario.</p>'
@@ -1358,14 +1365,73 @@ $('nSave').addEventListener('click', () => saveNew(false));
 
 /* ====================== INCASSI ====================== */
 const I = { tab: 'serate', ym: null, month: null, fmts: null, tot: null, season: null, costs: null, cseason: null, night: null, rimb: null, rf: 'owed' };
+const eventLabel = n => (n.eventIds || []).join(' · ');
+let reportSeq = 0;
+async function loadReport() {
+  if (!socio()) return;
+  const block = $('i-report'), seq = ++reportSeq;
+  block.textContent = 'Aggiorno il rendiconto…';
+  try {
+    const data = await call('soci','report');
+    if (!socio() || seq !== reportSeq) return;
+    paintReport(data);
+  } catch (e) {
+    if (seq === reportSeq) block.textContent = 'Rendiconto non disponibile. Riapri la scheda per riprovare.';
+    fail(e);
+  }
+}
+function paintReport(data) {
+  const block = $('i-report');
+  const link = (url, label) => /^https:\/\/docs\.google\.com\/spreadsheets\/d\/[\w-]+\/edit#gid=\d+(?:&range=[A-Z]+\d+)?$/.test(url)
+    ? '<a class="linkbtn" target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(label)+'</a>' : '';
+  const row = (label,value) => '<div class="repRow"><span>'+esc(label)+'</span><b>'+esc(value)+'</b></div>';
+  const items = data.nights.slice().sort((a,b)=>b.date.localeCompare(a.date));
+  block.innerHTML = '<div class="card"><h2>Direzione artistica</h2><p class="hint">Dati del foglio Costi. Il marketing è già detratto dal compenso della direzione. I totali stagionali dei soci restano separati.</p>'
+    + '<div class="repNav">'+Object.entries(data.links).map(([label,url])=>link(url,label)).join('')+'<button type="button" class="linkbtn" id="repReload">Aggiorna</button></div>'
+    + '<label>Periodo <select id="repPeriod">'+data.rows[0].slice(1).map((v,i)=>'<option value="'+(i+1)+'"'+(i===1?' selected':'')+'>'+esc(v)+'</option>').join('')+'</select></label><div id="repRows"></div></div>'
+    + '<h2 style="margin-top:24px">Margini per serata</h2>'
+    + (data.duplicates.length ? '<p class="alert">ID mancante o ripetuto in Costi. Controlla le righe '+esc(data.duplicates.join(', '))+'.</p>' : '')
+    + (items.map((n,i)=>{
+      const pct = c => n.gross>0 ? (100*c/n.gross).toLocaleString('it-IT',{maximumFractionDigits:1})+'%' : 'n.d.';
+      const cost = c => eur(c)+' · '+pct(c);
+      const edit = n.included && n.dj>0 && n.flag!=='Da verificare' && !data.duplicates.length;
+      return '<details class="card"><summary>'+esc(n.date.split('-').reverse().join('/')+' · '+n.name)+'<br><small>'+esc(n.id+' · '+n.status+(n.included?'':' · fuori dal totale'))+'</small><br><b>'+esc(n.included?'Margine '+cost(n.margin):'Da verificare')+'</b></summary>'
+      +row('Lordo',eur(n.gross))+row('Format / DJ',cost(n.dj))+row('SIAE',cost(n.siae))+row('Altri costi',cost(n.other))+row('Marketing',cost(n.marketing))
+      +row('Compenso lordo DA',eur(n.fee))+row('Netto proprietà',eur(n.owner))+row('Netto direzione',eur(n.net))
+      +(n.included?row('Incassato DA',eur(n.received))+row('Da ricevere DA',eur(n.due)):'')
+      +(n.dj>0?row('Pagamento DJ',n.flag):'')
+      +'<div class="repNav">'+link(data.links.Costi+'&range=A'+n.row,'Apri in Costi')
+      +(edit?'<button class="btn ghost" type="button" data-dj="'+i+'">'+(n.flag==='Pagato'?'Segna da pagare':'Segna pagato')+'</button>':'')+'</div></details>';
+    }).join('') || '<p class="hint">Nessuna serata registrata in Costi.</p>');
+  const period = $('repPeriod');
+  period.onchange = () => {
+    $('repRows').innerHTML = data.rows.slice(1).map(r=>!r[0]?'':r[0].trim()==='Incidenza sul lordo'?'<h3 style="margin-top:18px">Incidenza sul lordo</h3>':row(r[0].trim(),r[+period.value])).join('');
+  };
+  period.onchange();
+  $('repReload').onclick=loadReport;
+  block.querySelectorAll('[data-dj]').forEach(btn=>{
+    const n=items[+btn.getAttribute('data-dj')], paid=n.flag!=='Pagato';
+    btn.onclick=()=>armOnce(btn,'Conferma stato · '+eur(n.dj),async()=>{
+      if (!socio() || btn.disabled) return;
+      btn.disabled=true;
+      try {
+        await call('soci','djPaid',[n.id,paid,n.dj]);
+        toast(n.id+' · '+(paid?'Pagato':'Da pagare'));
+      } catch(e) {fail(e);}
+      if(socio() && VIEW==='incassi' && I.tab==='report') loadReport();
+    });
+  });
+}
+
 function openIncassi(arg) {
-  const tab = ['serate', 'costi', 'format', 'totali'].indexOf(arg) >= 0 ? arg : I.tab;
+  const tab = ['serate', 'costi', 'format', 'totali', 'report'].indexOf(arg) >= 0 ? arg : I.tab;
   I.tab = tab;
   document.querySelectorAll('.tabs2 a').forEach(a => { if (a.getAttribute('data-t') === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-  ['serate', 'costi', 'format', 'totali'].forEach(x => { $('i-' + x).hidden = x !== tab; });
+  ['serate', 'costi', 'format', 'totali', 'report'].forEach(x => { $('i-' + x).hidden = x !== tab; });
   if (location.hash !== '#incassi/' + tab) history.replaceState(null, '', '#incassi/' + tab);
   const nav = document.querySelector('.tabs2'), on = nav.querySelector('a[aria-current=page]');   // sui telefoni stretti la scheda scelta resta in vista
   if (on && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = Math.max(0, on.offsetLeft - (nav.clientWidth - on.offsetWidth) / 2);
+  if (tab === 'report') loadReport();
   if (tab === 'serate') loadIMonth(I.ym || ME.today.slice(0, 7));
   if (tab === 'costi') loadCosts(I.cseason);
   if (tab === 'format') loadFmts();
@@ -1411,7 +1477,7 @@ function paintIMonth(m) {
     + '<div class="kpi"><b>' + (t.costN + t.onceN ? eurK(t.costN + t.onceN) : '–') + '</b><small>Costi vostri<br>serate e una tantum</small></div>';
   $('iRows').innerHTML = m.nights.length ? m.nights.map(x => '<li><button class="row night' + (x.excl ? ' off' : '') + '" data-d="' + x.d + '">'
     + '<span class="dd"><b>' + (+x.d.slice(8)) + '</b><small>' + GG[x.wd] + '</small></span>'
-    + '<span style="display:flex;flex-direction:column;gap:2px;min-width:0"><span class="n">' + esc(fmName(x)) + '</span><span class="m">' + esc(numsLine(x)) + '</span></span>'
+    + '<span style="display:flex;flex-direction:column;gap:2px;min-width:0"><span class="n">' + esc(fmName(x)) + '</span><span class="m">' + esc([eventLabel(x),numsLine(x)].filter(Boolean).join(" · ")) + '</span></span>'
     + '<span class="amt">' + amtHtml(x) + '</span></button></li>').join('') : '<li class="empty">Nessuna serata in questo mese.</li>';
 }
 $('iRows').addEventListener('click', e => { const b = e.target.closest('.row'); if (b) openINight(b.getAttribute('data-d'), b); });
@@ -1449,7 +1515,7 @@ function paintINight(n, from, keep) {
   I.night = n;
   E = keep || { fm: n.fm.map(x => ({ n: x.n, f: x.f, p: x.p, src: x.src })), exclTouched: false, inc: inEur(n.inc), note: n.note, excl: n.excl };
   const c = n.nums;
-  let h = head(n.nice, n.cal.length ? 'Nel calendario: ' + esc(n.cal.join(' + ')) : 'Nessun format nel calendario')
+  let h = head([n.nice,eventLabel(n)].filter(Boolean).join(" · "), n.cal.length ? 'Nel calendario: ' + esc(n.cal.join(' + ')) : 'Nessun format nel calendario')
     + '<div class="kpi4"><div><small>Tavoli</small><b>' + c.tav.pax + '</b><em>' + (n.future ? c.tav.n + ' prenot.' : c.tav.arr + ' arrivati' + (c.tav.ns ? ', ' + c.tav.ns + ' no-show' : '')) + '</em></div>'
     + '<div><small>Lista</small><b>' + c.lst.pax + '</b><em>' + (n.future ? c.lst.n + ' richieste' : c.lst.in + ' entrati' + (c.lst.ns ? ', ' + c.lst.ns + ' no-show' : '')) + '</em></div>'
     + '<div><small>Entrati</small><b>' + c.ent + '</b><em>tavoli e lista</em></div><div><small>Serata</small><b>' + c.tot + '<i>/' + c.max + '</i></b><em>prenotati</em></div></div>';
