@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-QgpuH4Eh1mDrrKef/jn3IgsMXO/FGFAW+G5eG86k9ac='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-HjWZfExnVoXY89ouU7vpLtM9hSdTH1+UldSA+ZjUObo='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
@@ -440,6 +440,23 @@ h3.sec2{margin:22px 0 0;font-size:17px;font-weight:800;font-stretch:112%}
 #sRows .t{font-size:14px}
 #pFound[aria-busy=true]{opacity:.64}
 @media(max-width:520px){.nightSearch{grid-template-columns:1fr}.nightSummary{font-size:13px}.nightTools{padding:9px}#sRows .row{grid-template-columns:48px 1fr}#sRows .m{grid-column:2}#sRows .st{grid-column:2;justify-self:start}}
+/* Consultazione serata e rendiconto */
+.quickOps{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:10px 0}
+.quickOps button,.quickOps input{padding:8px 12px;border:1px solid var(--line2);border-radius:11px;font-weight:650;min-height:44px;background:var(--card)}
+.quickOps input{font-size:16px;flex:1}
+.quickOps button[aria-pressed=true]{background:var(--petrol);color:var(--ivory)}
+.quickOps button b{font-variant-numeric:tabular-nums;margin-left:5px}
+#sRows .row:disabled{opacity:.6}
+#bActs button[data-s="Annullata"]:not(.armed),#pFound [data-cancel]:not(.armed){color:var(--red);border-color:var(--red)}
+#bActs button[data-s="Annullata"]{grid-column:1/-1;min-height:48px}
+#repMatches{margin:12px 0;font-weight:600}
+#i-report summary{cursor:pointer;overflow-wrap:anywhere}
+#i-report summary small{color:var(--mut)}
+#repBalance{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border-radius:14px;overflow:hidden;margin:12px 0}
+#repBalance span{background:var(--petrol);padding:14px;color:var(--ivory);font-size:13px}
+#repBalance b{display:block;font-size:clamp(16px,2.4vw,25px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#i-report .nightSearch>*{background:var(--card)}
+@media(max-width:540px){.quickOps input{width:100%;flex:auto}.quickOps button{flex:1;font-size:14px}#repBalance span{padding:10px}}
 </style></head>
 <body>
 <div class="busy" id="busy" hidden></div>
@@ -532,13 +549,19 @@ h3.sec2{margin:22px 0 0;font-size:17px;font-weight:800;font-stretch:112%}
    <div class="stat" id="sL"><small>Lista</small><b>–</b></div>
   </div>
   <div class="seg" id="sKind"><button data-k="table" aria-pressed="true">Tavoli</button><button data-k="list" aria-pressed="false">Lista</button><button data-k="all" aria-pressed="false">Tutti</button></div>
+  <div class="quickOps" id="sQuick">
+   <input id="sDate" type="date" aria-label="Vai alla data">
+   <button type="button" data-filter="wa">WhatsApp <b id="sWa">–</b></button>
+   <button type="button" data-filter="expected">Attesi <b id="sExpected">–</b></button>
+   <button type="button" data-filter="cancelled">Annullate <b id="sCancel">–</b></button>
+  </div>
   <div class="nightTools">
    <div class="nightSearch">
     <input id="sQuery" type="search" autocomplete="off" placeholder="Nome, codice o telefono" aria-label="Cerca nella selezione per nome, codice, telefono o tavolo">
     <select id="sFilter" aria-label="Stato della prenotazione">
      <option value="">Tutti gli stati</option><option value="review">Da confermare</option><option value="wa">Verifica WhatsApp</option>
      <option value="expected">Attesi</option><option value="in">Arrivati ed entrati</option>
-     <option value="missing">No-show</option><option value="off">Annullati, rifiutati e scaduti</option>
+     <option value="missing">No-show</option><option value="cancelled">Solo annullate</option><option value="off">Annullati, rifiutati e scaduti</option>
     </select>
    </div>
    <div class="nightSummary"><button id="sReset">Azzera filtri</button><span id="sTime"></span><button id="sRefresh">Aggiorna</button></div>
@@ -714,20 +737,23 @@ const inPct = p => p == null ? '' : String(Math.round(p * 100) / 100).replace('.
 const deal = x => { const a = []; if (x.f) a.push(eur(x.f)); if (x.p) a.push(pctTxt(x.p) + " dell'incasso"); return a.length ? a.join(' + ') : 'nessun compenso'; };
 const serate = n => n === 1 ? '1 serata' : n + ' serate';
 /* "1.234,50" "1234,5" "1234.50" "1.234" → centesimi; vuoto → null; sbagliato → NaN */
-function parseEur(s) {
-  s = String(s == null ? '' : s).replace(/[€\s]/g, '');
+function parseEur(raw) {
+  let s=String(raw ?? '').trim();
   if (!s) return null;
-  if (s.indexOf(',') >= 0) s = s.replace(/\./g, '').replace(',', '.');
-  else if (/^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, '');
-  if (!/^\d+(\.\d{1,2})?$/.test(s)) return NaN;
-  return Math.round(parseFloat(s) * 100);
+  if (s.startsWith('€')) s=s.slice(1).trim();
+  else if (s.endsWith('€')) s=s.slice(0,-1).trim();
+  if (/^\d{1,3}([ \u00a0\u202f]\d{3})+([,.]\d{1,2})?$/.test(s)) s=s.replace(/\s/g,'');
+  if (/^\d{1,3}(\.\d{3})+(,\d{1,2})?$/.test(s)) s=s.replace(/\./g,'');
+  if (!/^\d+([,.]\d{1,2})?$/.test(s)) return NaN;
+  const [whole,dec='']=s.split(/[,.]/);
+  const c=Number(whole+dec.padEnd(2,'0'));
+  return Number.isSafeInteger(c) ? c : NaN;
 }
-function parsePct(s) {
-  s = String(s == null ? '' : s).replace(/[%\s]/g, '').replace(',', '.');
+function parsePct(raw) {
+  let s=String(raw ?? '').trim();
   if (!s) return null;
-  if (!/^\d+(\.\d{1,2})?$/.test(s)) return NaN;
-  const p = parseFloat(s);
-  return p > 100 ? NaN : p;
+  s=s.replace(/\s*%$/,'').replace(',','.');
+  return /^\d+(\.\d{1,2})?$/.test(s) && Number(s)<=100 ? Number(s) : NaN;
 }
 /* stesso calcolo del server degli incassi, stessi arrotondamenti */
 function r6(x) { return Math.round(Number(x.toFixed(6))); }
@@ -874,6 +900,7 @@ function route() {
     $('sFilter').value = parts[2] === 'verifica' ? 'review' : '';
     $('sQuery').value = '';
   }
+  ++editorSeq;
   VIEW = v;
   VIEWS.forEach(x => { $('v-' + x).hidden = x !== v; });
   document.querySelectorAll('[data-v]').forEach(a => { if (a.getAttribute('data-v') === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
@@ -1052,6 +1079,7 @@ function matchesState(b, filter) {
     case 'expected': return TICKET.includes(b.status);
     case 'in': return ['Arrivati','Entrati'].includes(b.status);
     case 'missing': return b.status === 'No-show';
+    case 'cancelled': return b.status==='Annullata';
     case 'off': return ['Annullata','Rifiutata','Scaduta'].includes(b.status);
     default: return true;
   }
@@ -1067,10 +1095,25 @@ $('sRefresh').addEventListener('click',()=>loadNight(S.date));
 $('sReset').addEventListener('click',()=>{
   S.kind='all'; $('sQuery').value=''; $('sFilter').value=''; paintRows();
 });
+$('sDate').addEventListener('change',()=>{
+  const d=$('sDate').value;
+  if (d && $('sDate').validity.valid && d.length===10) loadNight(d);
+  else $('sDate').value=S.date;
+});
+$('sQuick').addEventListener('click',e=>{
+  const btn=e.target.closest('button[data-filter]');
+  if(!btn || !S.night) return;
+  const f=btn.getAttribute('data-filter');
+  $('sFilter').value=S.kind==='all' && $('sFilter').value===f && !$('sQuery').value ? '' : f;
+  S.kind='all'; $('sQuery').value=''; paintRows();
+});
 function loadNight(d) {
+  $('sDate').value=d;
   const request = ++nightRequest;
   if (!S.night || S.night.date !== d) {
-    S.night = null;
+    S.night = null; S.shown=[];
+    ['sWa','sExpected','sCancel'].forEach(id=>$(id).textContent='–');
+    document.querySelectorAll('#sQuick button').forEach(b=>b.setAttribute('aria-pressed','false'));
     $('sRows').innerHTML = '';
     $('sMatch').textContent = '';
     $('sTitle').textContent = cap(nice(d)); $('sSub').textContent = '';
@@ -1101,6 +1144,10 @@ function paintNight(n) {
   const kb = document.querySelectorAll('#sKind button');
   kb[0].textContent = 'Tavoli ' + n.tables.filter(b => OFF.indexOf(b.status) < 0).length;
   kb[1].textContent = 'Lista ' + n.list.filter(b => OFF.indexOf(b.status) < 0).length;
+  const all=n.tables.concat(n.list);
+  kb[2].textContent='Tutti '+all.length;
+  for(const [id,f] of [['sWa','wa'],['sExpected','expected'],['sCancel','cancelled']])
+    $(id).textContent=all.filter(b=>matchesState(b,f)).length;
   paintRows();
 }
 function paintRows() {
@@ -1108,6 +1155,7 @@ function paintRows() {
   document.querySelectorAll('#sKind button').forEach(b => b.setAttribute('aria-pressed', b.getAttribute('data-k') === S.kind ? 'true' : 'false'));
   const list = S.kind==='all' ? n.tables.concat(n.list) : S.kind==='table' ? n.tables : n.list;
   const q = normalizeSearch($('sQuery').value), filter = $('sFilter').value;
+  document.querySelectorAll('#sQuick button').forEach(b=>b.setAttribute('aria-pressed',String(!q && S.kind==='all' && b.getAttribute('data-filter')===filter)));
   const shown = list.filter(b=>matchesState(b,filter) && matchesGuest(b,q));
   S.shown = shown;
   const active = shown.filter(b=>!OFF.includes(b.status));
@@ -1115,6 +1163,7 @@ function paintRows() {
   $('sMatch').textContent = shown.length+' risultati · '+sum(active)+' persone attive · '+shown.filter(reviewWA).length+' da verificare su WhatsApp';
   if (!shown.length) { $('sRows').innerHTML = '<li class="empty">Nessun risultato nella selezione</li>'; return; }
   $('sRows').innerHTML = shown.map((b, i) => {
+    if (doorWrites.has(b.id)) return '<li><button class="row" disabled><span class="t">···</span><span class="n">'+esc(b.name)+'</span><span class="m">Aggiornamento in corso…</span></button></li>';
     const meta = [people(b.people), b.id];
     if (b.guests && b.guests.length) meta.push('con ' + b.guests.map(g => g.name).join(', '));
     if (b.table) meta.push('tavolo ' + b.table); if (b.notes) meta.push(b.notes); if (b.staff) meta.push(b.staff);
@@ -1174,18 +1223,40 @@ function openBooking(b, from) {
 }
 function setStatus(b, s) {
   const id = b.id;
+  if (!ME || oper() || doorWrites.has(id) || b.status===s) return;
+  if(doorWrites.size) reconcileNight=true;
+  doorWrites.add(id);
   closeSheet();
+  if (VIEW==='serata') paintRows();
   call('book', 'setStatus', [id, s]).then(n => {
+    if (!ME) return;
+    const updated=(n.tables||[]).concat(n.list||[]).find(x=>x.id===id);
+    if(!updated || updated.status!==s) throw Error('Stato non confermato per '+id+'. Verifica la serata aggiornata.');
     toast(id + ': ' + s); nightT=0;
     if (VIEW === 'serata' && S.date===n.date) { ++nightRequest; paintNight(n); } else if (VIEW === 'porta') find();
     homeT = 0;
     if (VIEW==='serata' && S.date===n.date && $('sheet').hidden && TICKET.indexOf(s) >= 0) { const hit = (n.tables || []).concat(n.list || []).filter(x => x.id === id)[0]; if (hit && hit.wa) openBooking(hit); }
-  }).catch(fail);
+  }).catch(e=>{
+    homeT=nightT=0;
+    if(ME && VIEW==='serata' && S.date===b.date) loadNight(b.date);
+    fail(e);
+  }).finally(()=>{
+    finishStatus(id);
+    if (ME && VIEW==='serata') paintRows();
+  });
 }
 
 /* ====================== PORTA ====================== */
 let FOUND = [], findRequest=0;
 const doorWrites=new Set();
+let reconcileNight=false;
+function finishStatus(id){
+  doorWrites.delete(id);
+  if(!doorWrites.size && reconcileNight){
+    reconcileNight=false;
+    if(ME && VIEW==='serata' && S.date) loadNight(S.date);
+  }
+}
 function clearDoor(){
   ++findRequest; FOUND=[]; $('pFound').innerHTML=''; $('pFound').removeAttribute('aria-busy');
 }
@@ -1242,16 +1313,24 @@ $('pFound').addEventListener('click', e => {
   statusFound(x, done);
 });
 function statusFound(x,s) {
-  if (doorWrites.has(x.id)) return;
+  if (!ME || doorWrites.has(x.id) || (oper() && !['Arrivati','Entrati'].includes(s))) return;
   const request=findRequest;
+  if(doorWrites.size) reconcileNight=true;
   doorWrites.add(x.id);
   $('pFound').setAttribute('aria-busy','true');
-  call('book','setStatus',[x.id,s]).then(()=>{
+  call('book','setStatus',[x.id,s]).then(n=>{
+    if(!ME) return;
+    if(!(n.tables||[]).concat(n.list||[]).some(b=>b.id===x.id && b.status===s))
+      throw Error('Stato non confermato. Ripeti la ricerca prima di procedere.');
     homeT=0; nightT=0;
     toast(x.name+': '+s.toLowerCase());
     if(request===findRequest) find();
-  }).catch(fail).finally(()=>{
-    doorWrites.delete(x.id);
+  }).catch(e=>{
+    if (request===findRequest && ME) clearDoor();
+    fail(e);
+  }).finally(()=>{
+    finishStatus(x.id);
+    if(ME && VIEW==='serata' && S.date===x.date) loadNight(S.date);
     if(request===findRequest) $('pFound').removeAttribute('aria-busy');
   });
 }
@@ -1370,6 +1449,32 @@ $('nSave').addEventListener('click', () => saveNew(false));
 const I = { tab: 'serate', ym: null, month: null, fmts: null, tot: null, season: null, costs: null, cseason: null, night: null, rimb: null, rf: 'owed' };
 const eventLabel = n => (n.eventIds || []).join(' · ');
 let reportSeq = 0;
+const reportView={period:'2',month:'',mode:'',query:''};
+function reportSelection(items,view){
+  const q=normalizeSearch(view.query);
+  return items.filter(n=>{
+    if(view.month && !n.date.startsWith(view.month+'-')) return false;
+    if(q && !normalizeSearch(n.id+' '+n.name).includes(q)) return false;
+    switch(view.mode){
+      case 'dj': return n.included && n.dj>0 && n.flag==='Da pagare';
+      case 'due': return n.included && n.due>0;
+      case 'check': return !n.included || (n.dj>0 && n.flag==='Da verificare');
+      case 'loss': return n.included && n.margin<0;
+      default: return true;
+    }
+  });
+}
+function reportBalance(selected){
+  const b={count:0,margin:0,gross:0,due:0,dj:0,check:0};
+  for(const n of selected){
+    if(!n.included) continue;
+    b.count++; b.gross+=n.gross; b.margin+=n.margin;
+    if(n.due>0) b.due+=n.due;
+    if(n.dj>0 && n.flag==='Da pagare') b.dj+=n.dj;
+    if(n.dj>0 && n.flag==='Da verificare') b.check++;
+  }
+  return b;
+}
 async function loadReport() {
   if (!socio()) return;
   const block = $('i-report'), seq = ++reportSeq;
@@ -1379,7 +1484,9 @@ async function loadReport() {
     if (!socio() || seq !== reportSeq) return;
     paintReport(data);
   } catch (e) {
-    if (seq === reportSeq) block.textContent = 'Rendiconto non disponibile. Riapri la scheda per riprovare.';
+    if (seq !== reportSeq || !socio()) return;
+    block.innerHTML='<p class="alert">Rendiconto non disponibile.</p><button class="btn ghost" id="repRetry">Riprova</button>';
+    $('repRetry').onclick=loadReport;
     fail(e);
   }
 }
@@ -1389,16 +1496,23 @@ function paintReport(data) {
     ? '<a class="linkbtn" target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(label)+'</a>' : '';
   const row = (label,value) => '<div class="repRow"><span>'+esc(label)+'</span><b>'+esc(value)+'</b></div>';
   const items = data.nights.slice().sort((a,b)=>b.date.localeCompare(a.date));
+  const months=[...new Set(items.map(n=>n.date.slice(0,7)))];
+  if(!months.includes(reportView.month)) reportView.month='';
   block.innerHTML = '<div class="card"><h2>Direzione artistica</h2><p class="hint">Dati del foglio Costi. Il marketing è già detratto dal compenso della direzione. I totali stagionali dei soci restano separati.</p>'
     + '<div class="repNav">'+Object.entries(data.links).map(([label,url])=>link(url,label)).join('')+'<button type="button" class="linkbtn" id="repReload">Aggiorna</button></div>'
-    + '<label>Periodo <select id="repPeriod">'+data.rows[0].slice(1).map((v,i)=>'<option value="'+(i+1)+'"'+(i===1?' selected':'')+'>'+esc(v)+'</option>').join('')+'</select></label><div id="repRows"></div></div>'
+    + '<label>Periodo del riepilogo <select id="repPeriod">'+data.rows[0].slice(1).map((v,i)=>'<option value="'+(i+1)+'"'+(i===1?' selected':'')+'>'+esc(v)+'</option>').join('')+'</select></label><div id="repRows"></div></div>'
     + '<h2 style="margin-top:24px">Margini per serata</h2>'
+    + '<p class="hint">Filtri indipendenti dal riepilogo. Gli importi includono solo le serate contabilizzate.</p>'
+    + '<div class="nightSearch"><select id="repMonth" aria-label="Mese delle serate"><option value="">Tutti i mesi</option>'+months.map(m=>'<option value="'+esc(m)+'">'+esc(ymName(m))+'</option>').join('')+'</select>'
+    + '<select id="repMode" aria-label="Situazione economica"><option value="">Tutte le serate</option><option value="due">Direzione da incassare</option><option value="dj">DJ / format da pagare</option><option value="check">Da verificare o escluse</option><option value="loss">Margine negativo</option></select>'
+    + '<input type="search" autocomplete="off" id="repQuery" aria-label="Nome o ID evento" placeholder="Nome o ID evento"><button type="button" id="repReset">Azzera filtri</button></div>'
+    + '<p id="repMatches" role="status"></p><div id="repBalance"></div>'
     + (data.duplicates.length ? '<p class="alert">ID mancante o ripetuto in Costi. Controlla le righe '+esc(data.duplicates.join(', '))+'.</p>' : '')
     + (items.map((n,i)=>{
       const pct = c => n.gross>0 ? (100*c/n.gross).toLocaleString('it-IT',{maximumFractionDigits:1})+'%' : 'n.d.';
       const cost = c => eur(c)+' · '+pct(c);
       const edit = n.included && n.dj>0 && n.flag!=='Da verificare' && !data.duplicates.length;
-      return '<details class="card"><summary>'+esc(n.date.split('-').reverse().join('/')+' · '+n.name)+'<br><small>'+esc(n.id+' · '+n.status+(n.included?'':' · fuori dal totale'))+'</small><br><b>'+esc(n.included?'Margine '+cost(n.margin):'Da verificare')+'</b></summary>'
+      return '<details class="card" data-night="'+i+'"><summary>'+esc(n.date.split('-').reverse().join('/')+' · '+n.name)+'<br><small>'+esc(n.id+' · '+n.status+(n.included?'':' · fuori dal totale'))+'</small><br><b>'+esc(n.included?'Margine '+cost(n.margin):'Da verificare')+'</b></summary>'
       +row('Lordo',eur(n.gross))+row('Format / DJ',cost(n.dj))+row('SIAE',cost(n.siae))+row('Altri costi',cost(n.other))+row('Marketing',cost(n.marketing))
       +row('Compenso lordo DA',eur(n.fee))+row('Netto proprietà',eur(n.owner))+row('Netto direzione',eur(n.net))
       +(n.included?row('Incassato DA',eur(n.received))+row('Da ricevere DA',eur(n.due)):'')
@@ -1407,10 +1521,34 @@ function paintReport(data) {
       +(edit?'<button class="btn ghost" type="button" data-dj="'+i+'">'+(n.flag==='Pagato'?'Segna da pagare':'Segna pagato')+'</button>':'')+'</div></details>';
     }).join('') || '<p class="hint">Nessuna serata registrata in Costi.</p>');
   const period = $('repPeriod');
+  period.value=reportView.period;
   period.onchange = () => {
+    reportView.period=period.value;
     $('repRows').innerHTML = data.rows.slice(1).map(r=>!r[0]?'':r[0].trim()==='Incidenza sul lordo'?'<h3 style="margin-top:18px">Incidenza sul lordo</h3>':row(r[0].trim(),r[+period.value])).join('');
   };
   period.onchange();
+  const cards=block.querySelectorAll('[data-night]');
+  function filterReport(){
+    const selected=new Set(reportSelection(items,reportView));
+    cards.forEach(card=>{card.hidden=!selected.has(items[+card.getAttribute('data-night')]);});
+    const b=reportBalance(selected);
+    $('repMatches').textContent=selected.size ? selected.size+' serate trovate · '+b.count+' contabilizzate'+(b.check?' · '+b.check+' pagamenti da verificare esclusi dal saldo DJ':'') : 'Nessuna serata trovata';
+    $('repBalance').innerHTML=(!b.count || data.duplicates.length)?'':[
+      ['Incasso lordo',b.gross],['Margine netto',b.margin],['Direzione da incassare',b.due],['DJ / format da pagare',b.dj]
+    ].map(([label,v])=>'<span>'+label+'<b>'+esc(eur(v))+'</b></span>').join('');
+  }
+  const fields={repMonth:'month',repMode:'mode',repQuery:'query'};
+  for(const [id,key] of Object.entries(fields)){
+    $(id).value=reportView[key];
+    $(id).addEventListener(key==='query'?'input':'change',()=>{
+      reportView[key]=$(id).value; filterReport();
+    });
+  }
+  $('repReset').onclick=()=>{
+    for(const [id,key] of Object.entries(fields)) $(id).value=reportView[key]='';
+    filterReport();
+  };
+  filterReport();
   $('repReload').onclick=loadReport;
   block.querySelectorAll('[data-dj]').forEach(btn=>{
     const n=items[+btn.getAttribute('data-dj')], paid=n.flag!=='Pagato';
@@ -1443,7 +1581,32 @@ function openIncassi(arg) {
 function dirtyMoney() { I.fmts = null; I.tot = null; MONEY = null; homeT = 0; }
 
 /* --- serate --- */
-function loadIMonth(ym) { call('soci', 'month', [ym]).then(paintIMonth).catch(fail); }
+let moneySeq=0, editorSeq=0;
+async function loadIMonth(ym) {
+  if(!socio()) return;
+  const seq=++moneySeq;
+  ++editorSeq;
+  $('iPrev').disabled=$('iNext').disabled=true;
+  $('iTitle').textContent=ymName(ym);
+  $('iRows').innerHTML=''; $('iKpi').innerHTML=''; $('iNoProp').hidden=true;
+  $('iSub').textContent='Aggiorno gli incassi…';
+  try {
+    const m=await call('soci','month',[ym]);
+    if(seq!==moneySeq || !socio()) return;
+    if(m.ym!==ym) throw Error('Mese non corrispondente');
+    paintIMonth(m);
+  } catch(e) {
+    if(seq!==moneySeq || !socio()) return;
+    $('iSub').innerHTML='Dati non aggiornati. <button class="linkbtn" id="iRetry">Riprova</button>';
+    $('iRetry').onclick=()=>loadIMonth(ym);
+    if(I.month) {
+      $('iPrev').disabled=ym<=I.month.first;
+      $('iNext').disabled=ym>=addMonth(I.month.today.slice(0,7),3);
+      I.ym=ym;
+    }
+    fail(e);
+  }
+}
 function numsLine(x) {
   const n = x.nums;
   if (!n.tot && !n.ent) return x.closed ? 'Chiusa al pubblico' : x.future || x.tonight ? 'Nessuna prenotazione per ora' : 'Nessuna prenotazione nel gestionale';
@@ -1512,7 +1675,14 @@ $('iPriv').addEventListener('click', () => {
 
 /* --- scheda della serata: incasso, format, costi --- */
 let E = null;
-function openINight(d, from) { call('soci', 'night', [d]).then(n => paintINight(n, from, null)).catch(fail); }
+async function openINight(d, from) {
+  if(!socio()) return;
+  const seq=++editorSeq,tab=I.tab;
+  try {
+    const n=await call('soci','night',[d]);
+    if(seq===editorSeq && VIEW==='incassi' && tab===I.tab && socio() && $('sheet').hidden) paintINight(n,from,null);
+  } catch(e) { if(seq===editorSeq) fail(e); }
+}
 function defOf(name) { const k = name.toLowerCase(); return (I.night && I.night.known || []).filter(x => x.n.toLowerCase() === k)[0] || null; }
 function paintINight(n, from, keep) {
   I.night = n;
@@ -1546,7 +1716,7 @@ function paintINight(n, from, keep) {
   $('fmAddBtn').addEventListener('click', addFm);
   $('fmAdd').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addFm(); } });
   $('fSave').addEventListener('click', saveINight);
-  if ($('fClear')) $('fClear').addEventListener('click', () => armOnce($('fClear'), 'Tocca di nuovo per togliere', clearINight));
+  if ($('fClear')) $('fClear').addEventListener('click', () => armOnce($('fClear'), 'Conferma rimozione di incasso, accordi, note ed esclusione', clearINight));
 }
 function costsBlock(n) {
   return '<h3 class="sec2">Costi della serata</h3><p class="hint">A carico vostro si tolgono dal ricavo; della proprietà dal suo conto.</p>'
@@ -1583,7 +1753,7 @@ function costForm(n, c) {
     $('cSave').disabled = true;
     call('soci', 'saveCost', [o]).then(r => { toast(c ? 'Costo aggiornato' : 'Costo aggiunto'); dirtyMoney(); paintINight(r.night, null, keep()); refreshIMonth(); }).catch(e => { if ($('cSave')) $('cSave').disabled = false; fail(e); });
   });
-  if (c) $('cDel').addEventListener('click', () => armOnce($('cDel'), 'Tocca di nuovo per togliere', () => {
+  if (c) $('cDel').addEventListener('click', () => armOnce($('cDel'), 'Conferma rimozione di incasso, accordi, note ed esclusione', () => {
     call('soci', 'delCost', [c.id]).then(r => { toast('Costo tolto'); dirtyMoney(); paintINight(r.night, null, keep()); refreshIMonth(); }).catch(fail);
   }));
 }
@@ -1623,6 +1793,7 @@ $('shBody').addEventListener('click', e => {
 function addFm() {
   const v = $('fmAdd').value.replace(/\s+/g, ' ').trim();
   if (!v) return;
+  if(E.fm.length>=6 || v.length>60){ toast('Massimo 6 format per serata e 60 caratteri per nome',true); return; }
   if (E.fm.some(x => x.n.toLowerCase() === v.toLowerCase())) { toast(v + ' è già nella serata', true); return; }
   const d = defOf(v);
   E.fm.push(d ? { n: d.n, f: d.f, p: d.p, src: d.set ? 'fmt' : 'none' } : { n: v, f: 0, p: 0, src: 'none' });
@@ -1634,10 +1805,18 @@ function curExcl() {
   if (!E.exclTouched) return n.exclSet ? n.excl : null;
   return E.excl === n.exclDef && !n.exclSet ? null : E.excl;
 }
+function badDeal(){
+  return Array.from(document.querySelectorAll('#fmList .fm')).some(box=>{
+    const f=parseEur(box.querySelector('[data-f]').value), p=parsePct(box.querySelector('[data-p]').value);
+    return Number.isNaN(f) || f>10000000 || Number.isNaN(p);
+  });
+}
 function paintCalc() {
   const n = I.night, inc = parseEur($('fInc').value), el = $('calc');
   if (!el) return;
-  $('fInc').setAttribute('aria-invalid', isNaN(inc) ? 'true' : 'false');
+  if(badDeal()){ el.textContent='Verifica il fisso (massimo 100.000 €) e la percentuale dei format prima di calcolare.'; return; }
+  $('fInc').setAttribute('aria-invalid', isNaN(inc) || inc>100000000 ? 'true' : 'false');
+  if (inc>100000000) { el.textContent='Incasso massimo 1.000.000 €'; return; }
   if (isNaN(inc)) { el.innerHTML = '<p>Scrivi l\'incasso in euro, per esempio 2450 oppure 2.450,50.</p>'; return; }
   if (inc == null) { el.innerHTML = '<p class="e">Scrivi l\'incasso per vedere quanto resta ai soci.</p>'; return; }
   if (n.pp == null) { el.innerHTML = '<div class="ln"><span>Incasso lordo</span><b>' + eur(inc) + '</b></div><p>Manca la percentuale della proprietà valida per questa data: impostala in Totali. L\'incasso si può salvare lo stesso.</p>'; return; }
@@ -1650,6 +1829,10 @@ function paintCalc() {
   E.fm.forEach((x, i) => { h += '<div class="ln"><span>' + esc(x.n) + (x.f || x.p ? ', ' + esc(deal(x)) : '') + '</span><b>− ' + eur(c.comps[i]) + '</b></div>'; });
   n.costs.filter(x => x.who === 'prop').forEach(x => { h += '<div class="ln"><span>' + esc(x.cat) + (x.desc ? ', ' + esc(x.desc) : '') + '</span><b>− ' + eur(x.amt) + '</b></div>'; });
   h += '<div class="ln last"><span>Resta alla proprietà</span><b' + (c.prop < 0 ? ' class="neg"' : '') + '>' + eur(c.prop) + '</b></div>';
+  const costs=c.costN+c.costP+c.comp;
+  const share=inc>0 ? (100*costs/inc).toLocaleString('it-IT',{maximumFractionDigits:2})+'% del lordo' : 'incidenza non calcolabile';
+  h+='<div class="psec">Risultato della serata</div><div class="ln"><span>Costi e format · '+share+'</span><b>'+eur(costs)+'</b></div>'
+    +'<div class="ln tot"><span>Residuo soci e proprietà</span><b>'+eur(c.ric+c.prop)+'</b></div><p>Prima dei costi una tantum. La quota soci è già ripartita.</p>';
   const none = E.fm.filter(x => x.src === 'none').map(x => x.n);
   if (none.length) h += '<p>Accordo da impostare per ' + esc(none.join(', ')) + ': nel conto della proprietà per ora conta 0 €. Non cambia il vostro ricavo.</p>';
   if ($('fExcl') && $('fExcl').checked) h += '<p>Serata esclusa: non entra nei totali.</p>';
@@ -1657,18 +1840,33 @@ function paintCalc() {
 }
 function saveINight() {
   const n = I.night, inc = parseEur($('fInc').value);
-  if (isNaN(inc)) { toast('Incasso non valido', true); $('fInc').focus(); return; }
-  let bad = false;
-  document.querySelectorAll('#fmList .fm').forEach(box => { if (isNaN(parseEur(box.querySelector('[data-f]').value)) || isNaN(parsePct(box.querySelector('[data-p]').value))) bad = true; });
-  if (bad) { toast('Controlla fisso e percentuale dei format', true); return; }
-  $('fSave').disabled = true;
-  call('soci', 'saveNight', [{ d: n.d, inc: inc, fm: E.fm, excl: curExcl(), note: $('fNote').value }]).then(r => {
-    toast('Salvato'); dirtyMoney(); paintINight(r, null, null); refreshIMonth();
-  }).catch(e => { if ($('fSave')) $('fSave').disabled = false; fail(e); });
+  if (isNaN(inc) || inc>100000000) { toast('Incasso non valido, massimo 1.000.000 €',true); $('fInc').focus(); return; }
+  if (inc==null && n.inc!=null) { toast('Inserisci un importo oppure usa “Togli l’incasso”.',true); return; }
+  if (badDeal() || E.fm.length>6 || E.fm.some(x=>x.n.length>60)) { toast('Controlla importi e nomi dei format. Massimo 6 format.',true); return; }
+  if ($('fmAdd').value.trim()) { toast('Aggiungi il format o svuota il campo del nome.',true); return; }
+  if(inc==null && curExcl()==null && !$('fNote').value.trim()){toast('Inserisci un incasso o una nota prima di salvare.',true); return;}
+  writeNight({ d:n.d, inc, fm:E.fm, excl:curExcl(), note:$('fNote').value },'Serata salvata');
 }
 function clearINight() {
-  const n = I.night;
-  call('soci', 'saveNight', [{ d: n.d, inc: null, fm: [], excl: null, note: '' }]).then(r => { toast('Incasso tolto'); dirtyMoney(); paintINight(r, null, null); refreshIMonth(); }).catch(fail);
+  writeNight({d:I.night.d,inc:null,fm:[],excl:null,note:''},'Registrazione rimossa');
+}
+const savingDays=new Set();
+async function writeNight(payload,message){
+  const day=payload.d, sheet=SH;
+  if(!socio() || savingDays.has(day)) return;
+  savingDays.add(day);
+  const controls=Array.from($('shBody').querySelectorAll('input,textarea,select,button:not(#shClose)')).filter(el=>!el.disabled);
+  controls.forEach(el=>el.disabled=true);
+  try{
+    const r=await call('soci','saveNight',[payload]);
+    if(!socio()) return;
+    dirtyMoney();
+    if(r.d!==day || r.inc!==payload.inc) throw Error('Verifica i dati salvati riaprendo la serata.');
+    toast(day+' · '+message);
+    if(sheet===SH && !$('sheet').hidden) paintINight(r,null,null);
+    if(VIEW==='incassi' && I.tab==='serate') refreshIMonth();
+  }catch(e){fail(e);}
+  finally{savingDays.delete(day); controls.forEach(el=>el.disabled=false);}
 }
 
 /* --- costi una tantum --- */
@@ -1696,7 +1894,7 @@ function onceForm(c, from) {
     $('cSave').disabled = true;
     call('soci', 'saveCost', [o]).then(r => { toast(c ? 'Costo aggiornato' : 'Costo aggiunto'); dirtyMoney(); closeSheet(); paintCosts(r.costs); }).catch(e => { if ($('cSave')) $('cSave').disabled = false; fail(e); });
   });
-  if (c) $('cDel').addEventListener('click', () => armOnce($('cDel'), 'Tocca di nuovo per togliere', () => {
+  if (c) $('cDel').addEventListener('click', () => armOnce($('cDel'), 'Conferma rimozione di incasso, accordi, note ed esclusione', () => {
     call('soci', 'delCost', [c.id]).then(r => { toast('Costo tolto'); dirtyMoney(); closeSheet(); paintCosts(r.costs); }).catch(fail);
   }));
 }
@@ -1755,7 +1953,7 @@ function rimbForm(x, from) {
       .then(r => { toast(!x ? 'Rimborso aggiunto' : isPaid && !x.paid ? 'Segnato come rimborsato' : 'Rimborso aggiornato'); I.tot = null; closeSheet(); paintRimb(r); })
       .catch(e => { if ($('rSave')) $('rSave').disabled = false; fail(e); });
   });
-  if (x) $('rDel').addEventListener('click', () => armOnce($('rDel'), 'Tocca di nuovo per togliere', () => {
+  if (x) $('rDel').addEventListener('click', () => armOnce($('rDel'), 'Conferma rimozione di incasso, accordi, note ed esclusione', () => {
     call('soci', 'delRimborso', [x.id]).then(r => { toast('Rimborso tolto'); I.tot = null; closeSheet(); paintRimb(r); }).catch(fail);
   }));
   if (!x) $('rWhy').focus();
@@ -1872,7 +2070,7 @@ function openProp(from, el) {
     }).catch(fail);
   };
   $('pSave').addEventListener('click', () => send(false));
-  if ($('pDel')) $('pDel').addEventListener('click', () => armOnce($('pDel'), 'Tocca di nuovo per togliere', () => send(true)));
+  if ($('pDel')) $('pDel').addEventListener('click', () => armOnce($('pDel'), 'Conferma rimozione di incasso, accordi, note ed esclusione', () => send(true)));
 }
 
 /* ====================== PAGINE E FOGLI ====================== */
