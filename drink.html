@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-J2pWPG5udG2b5kctLiOQMGObow2lTYuZY0HzSDuK1rM='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-3pDKxzHY48uS+iy6A6his78c9WU719qUuuTgQFm128w=' 'sha256-J2pWPG5udG2b5kctLiOQMGObow2lTYuZY0HzSDuK1rM='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Drink list · Cocktail, vini e birre a Bologna | Bamboo Lounge</title>
 <meta name="description" content="Drink list del Bamboo Lounge Bistrot, Via Alfredo Testoni 5/A, Bologna: long drink, sour, spritz, cocktail, bollicine, vini, birre e bottiglie.">
@@ -35,6 +35,12 @@ svg{display:block}
 .defs{position:absolute;width:0;height:0;overflow:hidden}
 button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--azz);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>if(new URLSearchParams(location.search).has('qr')) document.documentElement.classList.add('menu-only');</script>
+<style>
+html.menu-only .hero .bam,html.menu-only .home,html.menu-only .links,html.menu-only .hero .addr,html.menu-only .hero .logo{display:none}
+html.menu-only .hero .top{justify-content:flex-end;margin-bottom:0}
+html.menu-only .hero{min-height:0;padding-block:12px}
 </style>
 </head>
 <body>
