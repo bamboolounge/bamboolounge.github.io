@@ -53,8 +53,10 @@ menu: [
  ]},
  {id:'bollicine', glass:'flute', it:"Bollicine", en:"Sparkling", lab:true, items:[
   {it:["Franciacorta Terre d'Aenòr", "Franciacorta DOCG, metodo classico"], en:["Franciacorta Terre d'Aenòr", "Franciacorta DOCG, traditional method"], p:40, pc:10, a:[12]},
-  {it:["Bollinger", "Champagne, Francia"], en:["Bollinger", "Champagne, France"], p:180, a:[12]},
-  {it:["Veuve Clicquot", "Champagne, Francia"], en:["Veuve Clicquot", "Champagne, France"], p:200, a:[12]}
+  {it:["Franciacorta", "Metodo classico, Italia"], en:["Franciacorta", "Traditional method, Italy"], p:80, a:[12]},
+  {it:["Bellavista", "Franciacorta, Italia"], en:["Bellavista", "Franciacorta, Italy"], p:90, a:[12]},
+  {it:["Bollinger", "Champagne, Francia"], en:["Bollinger", "Champagne, France"], p:200, a:[12]},
+  {it:["Veuve Clicquot", "Champagne, Francia"], en:["Veuve Clicquot", "Champagne, France"], p:150, a:[12]}
  ]},
  {id:'bianchi', glass:'white', it:"Bianchi", en:"White wines", lab:true, items:[
   {it:["Ribolla Gialla", "Vitigno del Friuli"], en:["Ribolla Gialla", "Grape from Friuli"], p:30, pc:6, a:[12]},
@@ -72,11 +74,14 @@ menu: [
   {it:["Saint Benoît Blanche", "Birra di frumento belga"], en:["Saint Benoît Blanche", "Belgian wheat beer"], p:8, a:[1]}
  ]},
  {id:'bottiglie', glass:'bottle', it:"Bottiglie", en:"Bottles", items:[
-  {it:["Moskovskaya", "Vodka"], en:["Moskovskaya", "Vodka"], p:120, a:[]},
+  {it:["SKY", "Vodka"], en:["SKY", "Vodka"], p:100, a:[]},
+  {it:["Moskovskaya", "Vodka"], en:["Moskovskaya", "Vodka"], p:100, a:[]},
   {it:["42 Below", "Vodka"], en:["42 Below", "Vodka"], p:80, a:[]},
-  {it:["Gin Mare", "Gin"], en:["Gin Mare", "Gin"], p:120, a:[]},
-  {it:["Bombay", "Gin"], en:["Bombay", "Gin"], p:80, a:[]},
+  {it:["Gin Mare", "Gin"], en:["Gin Mare", "Gin"], p:150, a:[]},
+  {it:["Bombay", "Gin"], en:["Bombay", "Gin"], p:100, a:[]},
   {it:["Malfy", "Gin"], en:["Malfy", "Gin"], p:120, a:[]},
+  {it:["Havana Club Especial", "Rum cubano"], en:["Havana Club Especial", "Cuban rum"], p:100, a:[]},
+  {it:["Tequila", "Messico"], en:["Tequila", "Mexico"], p:100, a:[]},
   {it:["Patrón", "Tequila"], en:["Patrón", "Tequila"], p:150, a:[]},
   {it:["Ferrari", "Trento DOC, metodo classico"], en:["Ferrari", "Trento DOC, traditional method"], p:50, a:[12]},
   {it:["Ferrari Black", "Trento DOC, metodo classico"], en:["Ferrari Black", "Trento DOC, traditional method"], p:80, a:[12]}
