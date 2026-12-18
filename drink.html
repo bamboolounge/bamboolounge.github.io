@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-3pDKxzHY48uS+iy6A6his78c9WU719qUuuTgQFm128w=' 'sha256-J2pWPG5udG2b5kctLiOQMGObow2lTYuZY0HzSDuK1rM='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-3pDKxzHY48uS+iy6A6his78c9WU719qUuuTgQFm128w=' 'sha256-rAu8pzUfK+OHrQ3sdchZewZeSISHLXKEmWN6IxD33c8='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Drink list · Cocktail, vini e birre a Bologna | Bamboo Lounge</title>
 <meta name="description" content="Drink list del Bamboo Lounge Bistrot, Via Alfredo Testoni 5/A, Bologna: long drink, sour, spritz, cocktail, bollicine, vini, birre e bottiglie.">
@@ -23,7 +23,7 @@
 button{text-transform:inherit}input,textarea,select,.fmt,.keep{text-transform:none}
 /* Drink list di Bamboo (indirizzo fisso dei QR sui tavoli: bamboobologna.it/drink).
    Stessi colori del sito: bordeaux, avorio e arancio per asterisco, prezzi e categoria attiva.
-   I drink stanno in /assets/drinks.js?v=b2e5b6e7: si cambiano lì e valgono anche per la home. */
+   I drink stanno in /assets/drinks.js?v=8181110aa6: si cambiano lì e valgono anche per la home. */
 :root{color-scheme:dark;--bg:#200e12;--deep:#15090a;--ink:#fff0d6;--mut:rgba(255,240,214,.79);--line:rgba(244,234,214,.16);--line2:rgba(244,234,214,.4);--azz:#e7c89e;--chip:rgba(244,234,214,.09);--f:"Archivo","Helvetica Neue",Helvetica,Arial,system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:76px;background:var(--bg);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
@@ -181,7 +181,7 @@ ol{columns:2 14em;margin:0 0 14px;padding-left:22px;font-size:15px}
  <p><span class="fmt">Bamboo Lounge Bistrot</span> · Via Alfredo Testoni 5/A, 40123 Bologna<br><span class="keep">BESTIA S.r.l. · P.IVA 03804601205</span></p>
 </div></footer>
 
-<script src="/assets/drinks.js?v=b2e5b6e7"></script>
+<script src="/assets/drinks.js?v=8181110aa6"></script>
 <script>
 {
 const D = window.BAMBOO_DRINKS || {menu: [], allergens: {it: [], en: []}};
@@ -225,7 +225,7 @@ function render(){
    const [n, d] = i[lang];
    const al = i.a.length ? `<span>${t.alg}: ${i.a.join(', ')}</span>` : '';
    const na = i.na ? `<span class="na">${t.na}</span>` : '';
-   const main = i.p != null ? pr(i.p, 'p', t.pb) : pr(i.pc, 'p', t.pc), glass = i.p != null && i.pc != null ? pr(i.pc, 'pc', t.pc) : '';
+   const main = i.p == null && i.pc == null ? '<span class="p"><small>' + (lang === 'it' ? 'Chiedi al banco' : 'Ask at the bar') + '</small></span>' : i.p != null ? pr(i.p, 'p', t.pb) : pr(i.pc, 'p', t.pc), glass = i.p != null && i.pc != null ? pr(i.pc, 'pc', t.pc) : '';
    return `<li><div class="row"><span class="n">${esc(n)}</span>${main}</div><div class="row2"><p class="d">${esc(d)}</p>${glass}</div>${(al||na) ? `<div class="m">${na}${al}</div>` : ''}</li>`;
   }).join('');
   const note = c.note ? `<p class="cnote">${esc(c.note[lang])}</p>` : '';
