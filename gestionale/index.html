@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-o9iWWxc2IKhyUnDjB2Nc+XNNqYOaOJpCTbH8J0QAZfE='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-Uu+uGS5mCWpFL9T+0UlHswlVLReDf98WiPwdcinV7Tc='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
@@ -635,9 +635,9 @@ h3.sec2{margin:22px 0 0;font-size:17px;font-weight:800;font-stretch:112%}
    <div class="stat" id="sL"><small>In lista</small><b>–</b></div>
   </div>
   <div class="nightTools" data-socio hidden>
-   <button class="btn" type="button" id="sExcel" disabled>Esporta tavoli e liste · Excel</button>
-   <p class="hint">Intera serata, indipendentemente dai filtri. Solo confermati dal sito, inclusi gli ingressi registrati. Senza contatti né note.</p>
-   <div role="status" id="sFile"></div>
+   <button class="btn" type="button" id="sExcel" disabled>Aggiorna e scarica Excel</button>
+   <p class="hint">Tavoli e liste dell’intera serata. A ogni clic scarichi un nuovo file con i confermati dal sito, inclusi gli ingressi registrati. Senza contatti né note.</p>
+   <div role="status" id="sFile" class="hint"></div>
   </div>
   <div id="sDemand" class="nightTools" hidden></div>
   <div class="seg" id="sKind"><button data-k="table" aria-pressed="true">Tavoli</button><button data-k="list" aria-pressed="false">Lista</button><button data-k="all" aria-pressed="false">Tutti</button></div>
@@ -935,7 +935,7 @@ async function call(which, fn, a) {
   busy(true);
   try {
     let r;
-    try { r = await fetch(API[which], { method: 'POST', body: JSON.stringify(body), signal: ctl ? ctl.signal : undefined }); }   /* text/plain: niente preflight */
+    try { r = await fetch(API[which], { method: 'POST', cache: fn==='webRoster' ? 'no-store' : 'default', body: JSON.stringify(body), signal: ctl ? ctl.signal : undefined }); }   /* text/plain: niente preflight */
     catch (e) { throw e && e.name === 'AbortError' ? late() : new Error('Connessione assente: riprova tra poco'); }
     let j;
     try { j = await r.json(); } catch (e) { throw e && e.name === 'AbortError' ? late() : new Error('Il server non ha risposto bene: riprova'); }
@@ -1212,7 +1212,11 @@ $('sQuick').addEventListener('click',e=>{
   $('sFilter').value=S.kind==='all' && $('sFilter').value===f && !$('sQuery').value ? '' : f;
   S.kind='all'; $('sQuery').value=''; paintRows();
 });
-let exportingNight=false;
+let exportingNight=false, rosterRevision=0;
+function invalidateRoster(){
+  rosterRevision++;
+  $('sFile').textContent='';
+}
 async function exportNight(){
   const date=S.date, btn=$('sExcel'), out=$('sFile');
   if(!socio() || exportingNight || VIEW!=='serata' || !date || S.night?.date!==date) return;
@@ -1221,31 +1225,36 @@ async function exportNight(){
   btn.disabled=true;
   btn.textContent='Preparo il file…';
   out.textContent='';
+  const revision=rosterRevision;
   const active=()=>socio() && VIEW==='serata' && S.date===date && S.night?.date===date;
   try {
     const n=await call('book','webRoster',[date]);
     if(!active()) return;
-    if(n.date!==date || doorWrites.size) throw Error('Serata in aggiornamento. Riprova.');
+    if(n.date!==date || doorWrites.size || revision!==rosterRevision) throw Error('Serata in aggiornamento. Riprova.');
     if(!n.tables.length && !n.list.length){
       out.textContent='Nessuna prenotazione confermata dal sito per questa data.';
       return;
     }
     if(!window.BambooRoster) throw Error('Modulo Excel non disponibile. Ricarica la pagina.');
+    const now=new Date();
+    const clock=now.toLocaleTimeString('it-IT',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+    const stamp=clock.replace(/[^0-9]/g,'')+'-'+String(now.getMilliseconds()).padStart(3,'0');
     const url=URL.createObjectURL(window.BambooRoster(n));
     const a=document.createElement('a');
     a.href=url;
-    a.download='Bamboo-'+date+'-Tavoli-Liste.xlsx';
-    a.textContent='Scarica di nuovo · '+n.at;
-    a.className='linkbtn';
-    out.appendChild(a);
-    setTimeout(()=>{a.remove();URL.revokeObjectURL(url);},60000);
-    a.click();
+    a.download='Bamboo-'+date+'-Tavoli-Liste-'+stamp+'.xlsx';
+    a.hidden=true;
+    document.body.appendChild(a);
+    try { a.click(); }
+    finally { a.remove(); setTimeout(()=>URL.revokeObjectURL(url),60000); }
+    const pax=rows=>rows.reduce((sum,b)=>sum+b.people,0);
+    out.textContent='Ultimo export alle '+clock+' · '+pax(n.tables)+' ai tavoli · '+pax(n.list)+' in lista';
   } catch(e) {
     if(active()) out.textContent=e.message || 'Download non riuscito. Riprova.';
   } finally {
     exportingNight=false;
     btn.disabled=!S.night || S.night.date!==S.date;
-    btn.textContent='Esporta tavoli e liste · Excel';
+    btn.textContent='Aggiorna e scarica Excel';
   }
 }
 $('sExcel').addEventListener('click',exportNight);
@@ -1253,7 +1262,7 @@ function loadNight(d) {
   $('sDate').value=d;
   const request = ++nightRequest;
   if (!S.night || S.night.date !== d) {
-    $('sExcel').disabled=true; $('sFile').textContent='';
+    $('sExcel').disabled=true; invalidateRoster();
     S.night = null; S.shown=[]; $('sDemand').hidden=true;
     ['sWa','sExpected','sCancel'].forEach(id=>$(id).textContent='–');
     document.querySelectorAll('#sQuick button').forEach(b=>b.setAttribute('aria-pressed','false'));
@@ -1382,6 +1391,7 @@ function setStatus(b, s) {
   const id = b.id;
   if (!ME || oper() || doorWrites.has(id) || b.status===s) return;
   if(doorWrites.size) reconcileNight=true;
+  invalidateRoster();
   doorWrites.add(id);
   closeSheet();
   if (VIEW==='serata') paintRows();
@@ -1474,6 +1484,7 @@ function statusFound(x,s) {
   if (!ME || doorWrites.has(x.id) || (oper() && !['Arrivati','Entrati'].includes(s))) return;
   const request=findRequest;
   if(doorWrites.size) reconcileNight=true;
+  invalidateRoster();
   doorWrites.add(x.id);
   $('pFound').setAttribute('aria-busy','true');
   call('book','setStatus',[x.id,s]).then(n=>{
