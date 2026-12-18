@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-ko5sEW3SV5A0gRnJZO7pijyeZtlWXAamOkRZZjwn1PA='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-o9iWWxc2IKhyUnDjB2Nc+XNNqYOaOJpCTbH8J0QAZfE='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
@@ -446,6 +446,12 @@ h3.sec2{margin:22px 0 0;font-size:17px;font-weight:800;font-stretch:112%}
 .quickOps input{font-size:16px;flex:1}
 .quickOps button[aria-pressed=true]{background:var(--petrol);color:var(--ivory)}
 .quickOps button b{font-variant-numeric:tabular-nums;margin-left:5px}
+#sRows .row.withPax{grid-template-columns:52px minmax(0,1fr) auto max-content}
+#sRows .listPax{grid-column:-2/-1;grid-row:1/3;justify-self:end;align-self:center;white-space:nowrap;color:#551417;font-size:21px;font-weight:900;line-height:1.15;font-variant-numeric:tabular-nums}
+@media(max-width:520px){
+ #sRows .row.withPax{grid-template-columns:48px minmax(0,1fr) max-content}
+ #sRows .listPax{grid-row:1/4}
+}
 #sRows .row:disabled{opacity:.6}
 #bActs button[data-s="Annullata"]:not(.armed),#pFound [data-cancel]:not(.armed){color:var(--red);border-color:var(--red)}
 #bActs button[data-s="Annullata"]{grid-column:1/-1;min-height:48px}
@@ -1310,12 +1316,16 @@ function paintRows() {
   $('sMatch').textContent = shown.length+' risultati · '+sum(active)+' persone attive · '+shown.filter(reviewWA).length+' da verificare su WhatsApp';
   if (!shown.length) { $('sRows').innerHTML = '<li class="empty">Nessun risultato nella selezione</li>'; return; }
   $('sRows').innerHTML = shown.map((b, i) => {
-    if (doorWrites.has(b.id)) return '<li><button class="row" disabled><span class="t">···</span><span class="n">'+esc(b.name)+'</span><span class="m">Aggiornamento in corso…</span></button></li>';
+    const count = Number(b.people);
+    const pax = b.kind === 'list' && Number.isSafeInteger(count) && count > 0
+      ? '<strong class="listPax" aria-hidden="true">X' + count + '</strong>' : '';
+    const rowClass = 'row' + (pax ? ' withPax' : '');
+    if (doorWrites.has(b.id)) return '<li><button class="' + rowClass + '" disabled><span class="t">···</span><span class="n">'+esc(b.name)+'</span><span class="m">Aggiornamento in corso…</span>'+pax+'</button></li>';
     const meta = [people(b.people), b.id];
     if (b.guests && b.guests.length) meta.push('con ' + b.guests.map(g => g.name).join(', '));
     if (b.table) meta.push('tavolo ' + b.table); if (b.notes) meta.push(b.notes); if (b.staff) meta.push(b.staff);
-    return '<li><button class="row' + (OFF.indexOf(b.status) >= 0 ? ' off' : '') + '" data-i="' + i + '"><span class="t">' + (b.kind === 'table' ? esc(b.time) : 'Lista') + '</span><span class="n">' + esc(b.name) + '</span>'
-      + '<span class="st ' + (KIND[b.status] || 'wait') + '">' + esc(b.status || 'Senza stato') + '</span><span class="m">' + esc(meta.join(', ')) + '</span></button></li>';
+    return '<li><button class="' + rowClass + (OFF.indexOf(b.status) >= 0 ? ' off' : '') + '" data-i="' + i + '"><span class="t">' + (b.kind === 'table' ? esc(b.time) : 'Lista') + '</span><span class="n">' + esc(b.name) + '</span>'
+      + '<span class="st ' + (KIND[b.status] || 'wait') + '">' + esc(b.status || 'Senza stato') + '</span><span class="m">' + esc(meta.join(', ')) + '</span>' + pax + '</button></li>';
   }).join('');
 }
 $('sKind').addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if (b) { S.kind = b.getAttribute('data-k'); paintRows(); } });
