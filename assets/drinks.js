@@ -42,12 +42,12 @@ menu: [
   {it:["Spritz Hugo", "Sciroppo di fiori di sambuco, prosecco, soda, menta, lime"], en:["Hugo Spritz", "Elderflower syrup, prosecco, soda, mint, lime"], p:10, a:[12]}
  ]},
  {id:'sour', glass:'rocks', it:"Sour", en:"Sours", items:[
-  {it:["Vodka Sour", "Vodka, succo di limone, zucchero, albume"], en:["Vodka Sour", "Vodka, lemon juice, sugar, egg white"], p:10, a:[3]},
-  {it:["Vodka Sour Maracuja", "Vodka, maracuja, succo di limone, zucchero, albume"], en:["Passion Fruit Vodka Sour", "Vodka, passion fruit, lemon juice, sugar, egg white"], p:10, a:[3]},
-  {it:["Vodka Sour Cranberry", "Vodka, cranberry, succo di limone, zucchero, albume"], en:["Cranberry Vodka Sour", "Vodka, cranberry, lemon juice, sugar, egg white"], p:10, a:[3]},
-  {it:["Vodka Sour Fragola", "Vodka, fragola, succo di limone, zucchero, albume"], en:["Strawberry Vodka Sour", "Vodka, strawberry, lemon juice, sugar, egg white"], p:10, a:[3]},
-  {it:["Whiskey Sour", "Whiskey, succo di limone, zucchero, albume"], en:["Whiskey Sour", "Whiskey, lemon juice, sugar, egg white"], p:10, a:[3]},
-  {it:["Clover Club", "London dry gin, succo di limone, sciroppo di lampone, albume pastorizzato"], en:["Clover Club", "London dry gin, lemon juice, raspberry syrup, pasteurised egg white"], p:13, a:[3]}
+  {it:["Vodka Sour", "Vodka, succo di limone, zucchero, albume"], en:["Vodka Sour", "Vodka, lemon juice, sugar, egg white"], p:12, a:[3]},
+  {it:["Vodka Sour Maracuja", "Vodka, maracuja, succo di limone, zucchero, albume"], en:["Passion Fruit Vodka Sour", "Vodka, passion fruit, lemon juice, sugar, egg white"], p:12, a:[3]},
+  {it:["Vodka Sour Cranberry", "Vodka, cranberry, succo di limone, zucchero, albume"], en:["Cranberry Vodka Sour", "Vodka, cranberry, lemon juice, sugar, egg white"], p:12, a:[3]},
+  {it:["Vodka Sour Fragola", "Vodka, fragola, succo di limone, zucchero, albume"], en:["Strawberry Vodka Sour", "Vodka, strawberry, lemon juice, sugar, egg white"], p:12, a:[3]},
+  {it:["Whiskey Sour", "Whiskey, succo di limone, zucchero, albume"], en:["Whiskey Sour", "Whiskey, lemon juice, sugar, egg white"], p:12, a:[3]},
+  {it:["Clover Club", "London dry gin, succo di limone, sciroppo di lampone, albume pastorizzato"], en:["Clover Club", "London dry gin, lemon juice, raspberry syrup, pasteurised egg white"], p:12, a:[3]}
  ]},
  {id:'bollicine', glass:'flute', it:"Bollicine", en:"Sparkling", lab:true, items:[
   {it:["Franciacorta Terre d'Aenòr", "Franciacorta DOCG, metodo classico"], en:["Franciacorta Terre d'Aenòr", "Franciacorta DOCG, traditional method"], p:40, pc:10, a:[12]},
