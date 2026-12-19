@@ -2,7 +2,8 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-3pDKxzHY48uS+iy6A6his78c9WU719qUuuTgQFm128w=' 'sha256-fyM65T7gPWj/f/Sl2pw+dFY8YKCbQPQMOZ2di8205p4='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-3pDKxzHY48uS+iy6A6his78c9WU719qUuuTgQFm128w=' 'sha256-RtMT2MrVQBqKD3kG5olZurAGx70kD7j/2bxwcwHPFGk='; worker-src 'none'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self'; connect-src 'none'; frame-src 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Drink list · Cocktail, vini e birre a Bologna | Bamboo Lounge</title>
 <meta name="description" content="Drink list del Bamboo Lounge Bistrot, Via Alfredo Testoni 5/A, Bologna: long drink, sour, spritz, cocktail, bollicine, vini, birre e bottiglie.">
@@ -256,15 +257,22 @@ function scene(yaw,pitch){
 const stage=$('stage');
 stage.innerHTML=scene(.08,.27);
 if(window.matchMedia?.('(prefers-reduced-motion:no-preference)').matches){
- let frame;
- const start=performance.now();
+ let frame,start;
  function reveal(now){
   const progress=Math.min(1,Math.max(0,(now-start)/1750));
   const tilt=(1-progress)**3;
   stage.innerHTML=scene(.08-.29*tilt,.27+.115*tilt);
   if(progress<1)frame=requestAnimationFrame(reveal);
  }
- frame=requestAnimationFrame(reveal);
+ if('IntersectionObserver' in window){
+  const observer=new IntersectionObserver(([entry])=>{
+   if(!entry.isIntersecting)return;
+   observer.disconnect();
+   start=performance.now();
+   frame=requestAnimationFrame(reveal);
+  });
+  observer.observe(stage);
+ }
  function move(yaw,pitch){
   cancelAnimationFrame(frame);
   frame=requestAnimationFrame(()=>{stage.innerHTML=scene(yaw,pitch)});

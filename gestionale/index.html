@@ -2,10 +2,12 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-Uu+uGS5mCWpFL9T+0UlHswlVLReDf98WiPwdcinV7Tc='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-xaRDAn5+m/d3GdHpHoDjAkXWqvSS51bGO4j5tW60y9w='; worker-src 'none'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://script.googleusercontent.com">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="robots" content="noindex,nofollow">
-<meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#2C0D0E">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -477,6 +479,7 @@ h3.sec2{margin:22px 0 0;font-size:17px;font-weight:800;font-stretch:112%}
 .rail nav a[aria-current=page]::before,.lock .mark::after,.lock::before{display:none}
 .rail .foot{padding-top:20px}
 .lock,.hero{background:linear-gradient(104deg,#360b0fec,#551417bf 64%,#55141770),#551417 url(/assets/img/banco-matite.webp?v=047c9ccb) center/cover}
+.lock,.hero{background:linear-gradient(104deg,#360b0fec,#551417bf 64%,#55141770),#551417 image-set(url(/assets/img/banco-matite.avif) type("image/avif"),url(/assets/img/banco-matite.webp?v=047c9ccb) type("image/webp")) center/cover}
 .lock{display:grid;grid-template-columns:1fr .9fr;grid-template-rows:auto auto;align-content:center;align-items:center;gap:40px 5vw;padding:clamp(28px,8vw,156px)}
 .lock .mark{width:min(39vw,540px)}
 .stamp{margin-top:20px;letter-spacing:.22em}
@@ -525,6 +528,7 @@ h3.sec2{margin:22px 0 0;font-size:17px;font-weight:800;font-stretch:112%}
 @media(min-width:760px){.hero .big{grid-row:2/5}.hero .wrap{column-gap:24px;grid-template-columns:1fr 1.15fr}}
 @media(max-width:759px){
  .lock,.hero{background-image:linear-gradient(130deg,#34070cde,#551417a8 40%,#36080bf0),url(/assets/img/banco-matite-mobile.webp?v=82fcbf13)}
+ .lock,.hero{background-image:linear-gradient(130deg,#34070cde,#551417a8 40%,#36080bf0),image-set(url(/assets/img/banco-matite-mobile.avif) type("image/avif"),url(/assets/img/banco-matite-mobile.webp?v=82fcbf13) type("image/webp"))}
  .lock{display:flex;align-items:start;gap:28px;padding:calc(38px + env(safe-area-inset-top)) 7vw calc(38px + env(safe-area-inset-bottom))}
  .lock .mark{width:min(71vw,320px)}
  .turntable{align-self:center}
@@ -783,10 +787,11 @@ h3.sec2{margin:22px 0 0;font-size:17px;font-weight:800;font-stretch:112%}
 <div class="sheet" id="sheet" hidden><div role="dialog" aria-modal="true" aria-labelledby="shTitle" id="shBody"></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="/gestionale/serata-xlsx.js?v=029c7ea3"></script>
-<script src="/assets/bamboo.js?v=e7deaac8"></script>
+<script integrity="sha384-affyHNcgzwzPrfXNNRfNttRnB1Aq46NeHxQROgShNjrrZZ+fLilx8MoOMlw6/TQq" src="/gestionale/serata-xlsx.js?v=029c7ea3"></script>
+<script src="/assets/bamboo.js?v=8e059d708e"></script>
 <script>
 'use strict';
+if (window.top && window.top !== window) { document.documentElement.hidden=true; throw new Error('Apri Bamboo direttamente nel browser'); }
 /* ====================== configurazione ====================== */
 const API = { book: Bamboo.ENDPOINT, soci: '' };
 const LINKS = {
@@ -892,6 +897,8 @@ function lockOut(kind) {
   document.body.classList.add('locked');
   $('lock').hidden = false;
   if (kind === 'revoked') {
+    if(store.get(KEY)===TOK)store.set(KEY,null);
+    TOK='';activeReads.clear();
     $('lockT').textContent = 'Questo link non è più attivo';
     $('lockP').textContent = 'È stato sostituito o disattivato. Chiedi al responsabile il link nuovo e aprilo da questo telefono.';
     ['bamboo_gest_dash', 'bamboo_gest_me'].forEach(x => store.set(x, null));   /* i dati salvati sul telefono spariscono subito */
@@ -927,7 +934,18 @@ $('railOff').addEventListener('click', () => armOnce($('railOff'), 'Tocca di nuo
 let pending = 0;
 function busy(on) { pending += on ? 1 : -1; $('busy').hidden = pending <= 0; }
 const WRITES = ['djPaid', 'setStatus', 'saveDay', 'add', 'saveNight', 'saveFormat', 'saveProp', 'saveCost', 'delCost', 'saveRimborso', 'delRimborso'];
-async function call(which, fn, a) {
+const activeReads = new Map();
+const shareable = new Set(['dash','night','month','info','totals','formats','report','costs','rimborsi']);
+function call(which, fn, a) {
+  if (WRITES.includes(fn)) activeReads.clear();
+  if (!shareable.has(fn)) return sendCall(which,fn,a);
+  const key = JSON.stringify([which,fn,a]);
+  if (activeReads.has(key)) return activeReads.get(key);
+  const job = sendCall(which,fn,a).finally(()=>{if(activeReads.get(key)===job)activeReads.delete(key);});
+  activeReads.set(key,job);
+  return job;
+}
+async function sendCall(which, fn, a) {
   if (!API[which]) throw Error('Servizio non disponibile');
   const body = which === 'book' ? { g: 1, k: TOK, fn: fn, a: a || [] } : { k: TOK, fn: fn, a: a || [] };
   const ctl = window.AbortController ? new AbortController() : null, timer = ctl ? setTimeout(() => ctl.abort(), 35000) : 0;   /* alla porta non si aspetta all'infinito */
@@ -935,10 +953,11 @@ async function call(which, fn, a) {
   busy(true);
   try {
     let r;
-    try { r = await fetch(API[which], { method: 'POST', cache: fn==='webRoster' ? 'no-store' : 'default', body: JSON.stringify(body), signal: ctl ? ctl.signal : undefined }); }   /* text/plain: niente preflight */
+    try { r = await fetch(API[which], { method: 'POST', cache:'no-store', credentials:'omit', referrerPolicy:'no-referrer', body: JSON.stringify(body), signal: ctl ? ctl.signal : undefined }); }   /* text/plain: niente preflight */
     catch (e) { throw e && e.name === 'AbortError' ? late() : new Error('Connessione assente: riprova tra poco'); }
     let j;
     try { j = await r.json(); } catch (e) { throw e && e.name === 'AbortError' ? late() : new Error('Il server non ha risposto bene: riprova'); }
+    if (!TOK || TOK !== body.k || store.get(KEY)!==TOK) throw Error("Sessione terminata");
     if (!j.ok) {
       if (j.denied && /Link non valido/.test(j.error || '')) lockOut('revoked');
       const err = new Error(j.error || 'Errore'); err.denied = !!j.denied; throw err;
@@ -1074,13 +1093,17 @@ function loadHome(force) {
   if (!force && DASH && Date.now() - homeT < 45000 && DASH.today===ME.today) return;
   const seq=++homeSeq;
   $('hUpd').textContent='Aggiornamento…';
-  const money=socio()?call('soci','totals',['']).catch(e=>{if(seq===homeSeq) fail(e);return null;}):null;
-  Promise.all([call('book','dash'),money]).then(([d,m])=>{
-    if(!ME || seq!==homeSeq || oper()) return;
-    DASH=d; MONEY=socio()?m:null;
-    DASH.at=homeT=Date.now();
+  MONEY=null;
+  paintMoneyHome();
+  const valid=()=>ME && seq===homeSeq && !oper();
+  call('book','dash').then(d=>{
+    if(!valid()) return;
+    DASH=d; DASH.at=homeT=Date.now();
     paintHome(false);
-  }).catch(e=>{if(seq===homeSeq){homeT=0;$('hUpd').textContent='Dati non aggiornati';fail(e);}});
+  }).catch(e=>{if(valid()){homeT=0;$('hUpd').textContent='Dati non aggiornati';fail(e);}});
+  if(socio())call('soci','totals',['']).then(m=>{
+    if(valid() && socio()){MONEY=m;paintMoneyHome();}
+  }).catch(e=>{if(valid())fail(e);});
 }
 $('hRef').addEventListener('click', () => loadHome(true));
 function demand(t,confirmed){
@@ -1747,7 +1770,7 @@ function openIncassi(arg) {
   if (tab === 'format') loadFmts();
   if (tab === 'totali') loadTot(I.season);
 }
-function dirtyMoney() { I.fmts = null; I.tot = null; MONEY = null; homeT = 0; }
+function dirtyMoney() { ++homeSeq; I.fmts = null; I.tot = null; MONEY = null; homeT = 0; }
 
 /* --- serate --- */
 let moneySeq=0, editorSeq=0;
@@ -2278,6 +2301,7 @@ function boot() {
   ['bamboo_gest_me','bamboo_gest_dash'].forEach(k=>store.set(k,null));
   if (!TOK) { lockOut('none'); return; }
   call('book', 'me').then(me => {
+    if(!me || !['socio','staff','oper'].includes(me.role)) throw Error('Ruolo non riconosciuto');
     const first = !ME, was = ME && ME.role;
     API.soci = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(me.service || '') ? me.service : '';
     SOCI = Array.isArray(me.partners) ? me.partners : [];

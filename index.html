@@ -2,11 +2,13 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-vwYmVpA0iOU2rdgHZaaMTZ+9vciv6au6HQoVMkNZNZk=' 'sha256-T+85SrcwL4rH8dFymTOhw92cIcPXUCQMcg4M4LLyZdU='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-vwYmVpA0iOU2rdgHZaaMTZ+9vciv6au6HQoVMkNZNZk=' 'sha256-T+85SrcwL4rH8dFymTOhw92cIcPXUCQMcg4M4LLyZdU='; worker-src 'none'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://script.googleusercontent.com">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bamboo Lounge · Cocktail bar, musica e serate a Bologna</title>
 <meta name="description" content="Bamboo Lounge Bistrot, Via Alfredo Testoni 5/A, Bologna. Drink, DJ set e serate da mercoledì a domenica, dalle 19.">
-<meta name="referrer" content="strict-origin">
 <meta name="theme-color" content="#170707">
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://bamboobologna.it/">
@@ -23,9 +25,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/icon-180.png?v=796f4ce3">
-<link rel="preconnect" href="https://script.google.com">
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2?v=258a93fe" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=6c13697f80">
+<link rel="stylesheet" href="/assets/site.css?v=e4319a1645">
 <script>(function(d){d.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('rm');setTimeout(function(){if(!window.__bamboo)d.classList.add('ready')},3500)})(document.documentElement)</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BarOrPub","name":"Bamboo Lounge Bistrot","alternateName":"Bamboo Lounge","url":"https://bamboobologna.it/","image":"https://bamboobologna.it/assets/img/og.jpg?v=f5a714a5","telephone":"+39 371 660 9596","email":"bambooprenotazioni@gmail.com","address":{"@type":"PostalAddress","streetAddress":"Via Alfredo Testoni 5/A","postalCode":"40123","addressLocality":"Bologna","addressRegion":"BO","addressCountry":"IT"},"acceptsReservations":"https://bamboobologna.it/prenota/","hasMenu":"https://bamboobologna.it/drink","sameAs":["https://www.instagram.com/bamboo.bologna/"]}
@@ -75,6 +76,8 @@
 <section class="hero" id="hero">
  <div class="deck">
   <picture class="cover">
+   <source type="image/avif" media="(max-width: 640px)" srcset="/assets/img/banco-matite-mobile.avif">
+   <source type="image/avif" srcset="/assets/img/banco-matite.avif">
    <source media="(max-width: 640px)" srcset="/assets/img/banco-matite-mobile.webp?v=82fcbf13">
    <img width="1536" height="1024" src="/assets/img/banco-matite.webp?v=047c9ccb" alt="" fetchpriority="high">
   </picture>
@@ -228,9 +231,9 @@
  </div>
 </div>
 
-<script src="/assets/bamboo.js?v=e7deaac8" defer></script>
+<script src="/assets/bamboo.js?v=8e059d708e" defer></script>
 <script src="/assets/drinks.js?v=a56e5ff6da" defer></script>
 
-<script src="/assets/site.js?v=527283ab4b" defer></script>
+<script src="/assets/site.js?v=33a41365d6" defer></script>
 </body>
 </html>

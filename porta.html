@@ -2,10 +2,12 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-KdKyp98DswkfSDlXeGKd7Q8e/HYQ84UhFv6P24W3tCk='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-v2TWlifvYI3OQ3MUTaymq1fuSKxAhUhhj9I+69IsEPA='; worker-src 'none'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://script.googleusercontent.com">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#551417">
 <title>Bamboo · Ingresso Mirage</title>
 <link rel="stylesheet" href="/assets/fonts.css">
@@ -64,10 +66,11 @@ li button{border:0;font-size:21px;color:#551417;padding-right:2px;white-space:no
 <ul id="rows"></ul>
 </section>
 </main>
-<script src="/assets/bamboo.js"></script>
-<script src="/assets/jsQR.js"></script>
+<script src="/assets/bamboo.js?v=8e059d708e"></script>
+
 <script>
 'use strict';
+if (window.top && window.top !== window) { document.documentElement.hidden=true; throw new Error('Apri Bamboo direttamente nel browser'); }
 const $=id=>document.getElementById(id);
 const key=location.hash.slice(1), end=Date.parse('2026-12-19T06:00:00+01:00');
 const clock=()=>new Date().toLocaleTimeString('it-IT',{timeZone:'Europe/Rome'});
@@ -121,6 +124,7 @@ async function refresh(){
  loading=true;$('reload').disabled=true;$('info').textContent='Aggiornamento…';
  try{
   const j=await request({});if(!Array.isArray(j.rows))throw Error();
+  if(closed)return;
   data=j.rows;draw();stamp=clock();$('info').textContent='Aggiornato alle '+stamp;
   $('locked').hidden=true;$('gate').hidden=false;
  }catch(e){
@@ -164,6 +168,18 @@ $('code').oninput=()=>{version++;$('feedback').hidden=true};
 $('search').oninput=draw;
 for(const k of ['table','list'])$(k).onclick=()=>{kind=k;$('search').value='';draw()};
 $('reload').onclick=refresh;$('stop').onclick=stop;
+let decoder;
+function loadDecoder(){
+ if(!decoder)decoder=new Promise((resolve,reject)=>{
+  const script=document.createElement('script');
+  script.src='/assets/jsQR.js?v=3325b0888f';
+  script.integrity='sha384-cZTKky7cz5Oq0xyzxf7MB8E+03uCPGEe6K+lSuL2ozIvIaDDEhBkA8CmFyncqXwm';
+  script.onload=()=>resolve(window.jsQR);
+  script.onerror=()=>{decoder=null;script.remove();reject(Error('Scanner non disponibile'));};
+  document.head.appendChild(script);
+ });
+ return decoder;
+}
 $('scan').onclick=async()=>{
  stop();version++;$('feedback').hidden=true;$('code').value='';
  const id=camera,v=$('video'),canvas=document.createElement('canvas'),ctx=canvas.getContext('2d',{willReadFrequently:true});
@@ -172,7 +188,7 @@ $('scan').onclick=async()=>{
  try{
   const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});
   if(id!==camera){stream.getTracks().forEach(t=>t.stop());return}
-  v.srcObject=stream;await v.play();
+  v.srcObject=stream;const [jsQR]=await Promise.all([loadDecoder(),v.play()]);
   function frame(){
    if(id!==camera)return;
    try{

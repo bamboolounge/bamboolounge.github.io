@@ -244,17 +244,20 @@ function decorate(){
  Object.entries(tags).forEach(([k,v])=>u.searchParams.set(k,v));a.href=u.href;});
 }
 decorate();
+let calendarSeq=0;
 async function loadEvents(){
+ const seq=++calendarSeq;
  try {
   const c = JSON.parse(sessionStorage.getItem('bamboo-events') || 'null');
   if (c && Date.now() - c.at < 6e4) { EV = c.ev || {}; CAL = c.ca || {}; AV = c.av || {}; LI = c.ls || {}; NIGHT = c.nt || null; evState = 'ok'; renderNights(); measure(); return; }
  } catch (e) {}
  try {
   const j = await Bamboo.read(ENDPOINT + '?events=1');
+  if(seq!==calendarSeq)return;
   if(!j.events) throw Error('events');
   EV = j.events || {}; CAL = j.cal || {}; AV = j.avail || {}; LI = j.list || {}; NIGHT = j.night || null; evState = 'ok';
   try { sessionStorage.setItem('bamboo-events', JSON.stringify({at: Date.now(), campaigns:j.campaigns===true, ev: EV, ns: 'cal' in j, ca: CAL, vf: !!j.verify, vm: j.vmin || 10, av: AV, ls: LI, nt:NIGHT})); } catch (e) {}
- } catch (e) { evState = 'err'; }
+ } catch (e) { if(seq!==calendarSeq)return; evState = 'err'; }
  renderNights(); measure();
 }
 
@@ -287,7 +290,7 @@ $('#stairs').addEventListener('click', e => {
 /* ---------- comparse all'ingresso nello schermo ---------- */
 const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
  if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-}), {rootMargin: '0px 0px -12% 0px', threshold: .12}) : null;
+}), {rootMargin: '0px 0px 100px 0px', threshold: 0}) : null;
 function watchReveal(){ $$('[data-r], .ttl, .stairs, .steps, .foot-logo').forEach(el => io ? io.observe(el) : el.classList.add('in')); }
 
 /* Layout e aggiornamenti durante lo scorrimento. */
@@ -381,6 +384,7 @@ document.addEventListener('click', e => {
 function openDrawer(href){
  if (!menu.hidden) closeMenu();
  const u = new URL(href, location.href);
+ if(u.origin!==location.origin || !u.pathname.startsWith('/prenota/')) return;
  u.searchParams.set('embed', '1');
  u.searchParams.set('v','6');
  if (frame.dataset.src !== u.href || frame.dataset.done || frame.dataset.lang !== lang) { frame.dataset.lang=lang; delete frame.dataset.done; frame.src = u.href; frame.dataset.src = u.href; }
@@ -395,6 +399,7 @@ function openDrawer(href){
 addEventListener('message',e=>{
  if(e.origin!==location.origin || e.source!==frame.contentWindow || e.data?.bamboo!=='requested') return;
  frame.dataset.done='1';
+ Bamboo.invalidate?.();
  loadEvents();
 });
 // Nel riquadro desktop solo URL precompilati indirizzati al numero del locale.

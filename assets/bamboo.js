@@ -1,4 +1,6 @@
 /* Regole pubbliche condivise. Il server convalida ogni richiesta. */
+(() => {
+const pendingReads = new Map();
 window.Bamboo = Object.freeze({
   ENDPOINT: 'https://script.google.com/macros/s/AKfycbyup0K-Ax47_W6V7t8PPlKfhcSndTQp_Dv0ziS3rJmuCmx7FhwI0ik1_knVBswGGTTM/exec',
   OPEN_DAYS: [0,3,4,5,6],
@@ -16,16 +18,23 @@ window.Bamboo = Object.freeze({
   RENAME: {'sofa events':'Sofa'},
   NO_BOOKING_EVENTS: ['fabulosa'],
 
-  async read(url) {
-    const ctl = new AbortController();
-    const timer = setTimeout(() => ctl.abort(), 12000);
+  read(url) {
+    const shared = url === this.ENDPOINT + '?events=1' || url === this.ENDPOINT + '?avail=1';
+    if (!shared) return readJSON(url);
+    // Solo richieste pubbliche in corso. Nessuna risposta privata in cache.
     try {
-      const r = await fetch(url, {signal:ctl.signal, referrerPolicy:'no-referrer'});
-      if (!r.ok) throw Error('HTTP '+r.status);
-      const data = await r.json();
-      if (!data || !data.ok) throw Error('Calendario non disponibile');
-      return data;
-    } finally { clearTimeout(timer); }
+      if (window.parent && window.parent !== window && window.parent.location.origin === location.origin &&
+          window.parent.Bamboo?.ENDPOINT === this.ENDPOINT) return window.parent.Bamboo.read(url);
+    } catch {}
+    if (!pendingReads.has(url)) {
+      const job = readJSON(url).finally(() => { if (pendingReads.get(url) === job) pendingReads.delete(url); });
+      pendingReads.set(url,job);
+    }
+    return pendingReads.get(url);
+  },
+  invalidate(){
+    pendingReads.clear();
+    try { sessionStorage.removeItem('bamboo-events'); } catch {}
   },
   campaign() {
     const q = new URLSearchParams(location.search), tags = {};
@@ -36,3 +45,16 @@ window.Bamboo = Object.freeze({
     return tags;
   }
 });
+
+async function readJSON(url){
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), 12000);
+    try {
+      const r = await fetch(url, {signal:ctl.signal, cache:'no-store', credentials:'omit', referrerPolicy:'no-referrer'});
+      if (!r.ok) throw Error('HTTP '+r.status);
+      const data = await r.json();
+      if (!data || !data.ok) throw Error('Calendario non disponibile');
+      return data;
+    } finally { clearTimeout(timer); }
+}
+})();
