@@ -40,7 +40,7 @@ const T = {
   s3t: 'Invia su WhatsApp', s3p: 'Premi Invia nella chat e attendi la nostra conferma.',
   s4t: 'QR alla porta', s4p: 'Dopo la conferma, mostra il QR code all’ingresso.',
   lT: 'Niente tavolo? Chiedi la guest list', lP: 'Per il dopo cena. Posti limitati, fino a 5 persone per lista.', lCta: 'Entra in lista',
-  kFind: 'Bologna', tFind: 'Ci trovi qui', hours: 'Orari', hoursP: 'Mercoledì–domenica, dalle 19.', hoursP2: 'Lunedì e martedì si riposa.',
+  backTop: 'Torna in alto', kFind: 'Bologna', tFind: 'Ci trovi qui', hours: 'Orari', hoursP: 'Mercoledì – domenica\ndalle 19', hoursP2: 'Lunedì e martedì chiuso',
   contacts: 'Scrivici', dir: 'Come arrivi', dirCta: 'Apri la mappa',
   resp: 'Bevi responsabilmente. Alcol solo dai 18 anni in su.', priv: 'Privacy', close: 'Chiudi', bookTitle: 'Tavoli e lista',
   title: 'Bamboo Lounge · Cocktail bar, musica e serate a Bologna', locale: 'it-IT'
@@ -64,8 +64,8 @@ const T = {
   s3t: 'Send on WhatsApp', s3p: 'Tap Send in the chat and wait for our confirmation.',
   s4t: 'QR at the door', s4p: 'Once confirmed, show your QR code at the door.',
   lT: 'No table? Get on the guest list', lP: 'For after dinner. Limited spots, up to 5 people per list.', lCta: 'Get on the list',
-  kFind: 'Bologna', tFind: 'Find us', hours: 'Hours', hoursP: 'Wednesday to Sunday, from 7 pm.', hoursP2: 'Monday and Tuesday we rest.',
-  contacts: 'Hit us up', dir: 'Getting here', dirCta: 'Open the map',
+  backTop: 'Back to top', kFind: 'Bologna', tFind: 'Find us', hours: 'Hours', hoursP: 'Wednesday to Sunday\nfrom 7 pm', hoursP2: 'Closed on Mondays and Tuesdays',
+  contacts: 'Get in touch', dir: 'Getting here', dirCta: 'Open the map',
   resp: 'Drink responsibly. Alcohol 18+ only.', priv: 'Privacy', close: 'Close', bookTitle: 'Tables and guest list',
   title: 'Bamboo Lounge · Drinks and DJ nights in Bologna', locale: 'en-GB'
  }

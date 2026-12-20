@@ -529,3 +529,51 @@ body .band .ttl,.js body .band .ttl.in,.js:not(.rm) body .band .ttl{
 .story-photo.duet{object-position:23% center}
 .story-group:before{content:"";position:absolute;inset:-24px;background:url(/assets/img/stories/8128.webp) center/cover;filter:blur(16px) brightness(.6)}
 .story-group .story-photo{object-fit:contain}
+
+/* Contatti */
+#dove{background:#440f18;padding:0;display:grid;grid-template-columns:1fr 1fr;isolation:isolate}
+#dove .place{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:clamp(48px,5vw,88px) var(--pad);overflow:hidden}
+.place img,.place:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 53%;z-index:-2}
+.place:after{content:"";z-index:-1;background:linear-gradient(180deg,#1d080b99,transparent 42%,#14040844 53%,#160508ed)}
+#dove .section-tag{margin:0 0 12px;color:#edc89b;letter-spacing:.16em}
+#dove #t-find{font:400 clamp(50px,7vw,119px)/1 var(--serif);letter-spacing:-.05em;text-transform:none}
+#dove address{font:550 clamp(21px,1.9vw,34px)/1.2 var(--f);letter-spacing:-.025em;margin:0 0 20px}
+#dove address span{display:block;font:400 16px/1.5 var(--f);letter-spacing:0;margin-top:3px}
+#dove .details{padding:clamp(48px,6.1vw,110px) var(--pad);align-self:center;max-width:780px;width:100%}
+#dove h3{margin:0 0 10px}
+#dove .schedule{font:400 clamp(27px,3vw,54px)/1.07 var(--serif);letter-spacing:-.032em;margin:0 0 12px;text-wrap:balance}
+#dove .closed{margin:0 0 clamp(32px,3.8vw,60px);color:var(--mut);font-size:16px}
+#dove .contacts li{border-top:1px solid #fff3da3b}
+#dove .contacts li:last-child{border-bottom:1px solid #fff3da3b}
+#dove .contacts a{padding:17px 0;gap:16px;text-decoration:none}
+#dove .contacts b{font:550 18px/1.35 var(--f);gap:2px}
+#dove .contacts span{font-size:15px}
+#dove .contacts .ico{color:inherit;width:23px;height:23px}
+#dove .contacts .arr{margin-left:auto;width:24px;height:24px;flex:none;stroke:currentColor;stroke-width:1.55;fill:none;transition:transform .25s}
+#dove .contacts a:hover .arr{transform:translate(3px,-3px)}
+.foot.end{background:#200a0c;padding:0 0 env(safe-area-inset-bottom,0px)}
+.end-bar,.end-line{display:flex;align-items:center;gap:24px;justify-content:space-between}
+.end-bar{padding:32px 0}
+.end-brand{width:clamp(128px,12vw,215px);color:var(--ivory)}
+.end-brand svg{width:100%;height:auto}
+.end-bar nav{margin-left:auto;gap:clamp(14px,2.4vw,36px);font-size:15px}
+.end-bar nav a{min-height:44px}
+.end-bar .up{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line2);border-radius:50%;flex:none}
+.end-bar .up:hover{background:var(--ivory);color:var(--art)}
+.up svg{width:22px;fill:none;stroke:currentColor;stroke-width:1.6}
+.end-line{border-top:1px solid var(--line);font-size:13px;color:#d4bdaf;padding:20px 0}
+@media(max-width:800px){
+ #dove{display:block}
+ #dove .place{min-height:clamp(420px,112vw,510px);padding-block:36px 29px}
+ #dove #t-find{font-size:clamp(50px,14vw,80px)}
+ #dove .details{padding-block:38px}
+ #dove .schedule{font-size:clamp(30px,7.6vw,42px)}
+ #dove .contacts a{padding:14px 0;gap:12px}
+ #dove .contacts span{font-size:clamp(12px,3.65vw,15px)}
+ #dove .contacts .arr{width:19px}
+ .end-bar{flex-wrap:wrap;gap:14px;padding-block:26px 12px}
+ .end-bar nav{order:3;flex:0 0 100%;margin:0;gap:22px;font-size:14px}
+ .end-line{align-items:flex-start;flex-direction:column-reverse;gap:6px;padding:18px 0 26px;font-size:12px}
+}
+#dove .schedule{white-space:pre-line}
+#dove address a{text-decoration:none}#dove address a:hover{text-decoration:underline;text-underline-offset:4px}
