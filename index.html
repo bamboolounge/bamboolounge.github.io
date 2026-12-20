@@ -26,7 +26,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/icon-180.png?v=796f4ce3">
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2?v=258a93fe" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=fb867872bd">
+<link rel="stylesheet" href="/assets/site.css?v=7df291f1f5">
 <script>(function(d){d.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('rm');setTimeout(function(){if(!window.__bamboo)d.classList.add('ready')},3500)})(document.documentElement)</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BarOrPub","name":"Bamboo Lounge Bistrot","alternateName":"Bamboo Lounge","url":"https://bamboobologna.it/","image":"https://bamboobologna.it/assets/img/og.jpg?v=f5a714a5","telephone":"+39 371 660 9596","email":"bambooprenotazioni@gmail.com","address":{"@type":"PostalAddress","streetAddress":"Via Alfredo Testoni 5/A","postalCode":"40123","addressLocality":"Bologna","addressRegion":"BO","addressCountry":"IT"},"acceptsReservations":"https://bamboobologna.it/prenota/","hasMenu":"https://bamboobologna.it/drink","sameAs":["https://www.instagram.com/bamboo.bologna/"]}
@@ -76,7 +76,10 @@
 <section class="hero" id="hero">
  <div class="deck">
   <picture class="cover">
-   <img width="1536" height="1024" src="/assets/img/sala.webp" alt="" fetchpriority="high">
+   <source type="image/avif" media="(max-width: 640px)" srcset="/assets/img/banco-matite-mobile.avif">
+   <source type="image/avif" srcset="/assets/img/banco-matite.avif">
+   <source media="(max-width: 640px)" srcset="/assets/img/banco-matite-mobile.webp?v=82fcbf13">
+   <img width="1536" height="1024" src="/assets/img/banco-matite.webp?v=047c9ccb" alt="" fetchpriority="high">
   </picture>
   <div class="hero-in">
    <h1 class="wordmark"><span class="sr">Bamboo Lounge Bistrot</span><svg viewBox="0 0 3900 1429" fill="currentColor" aria-hidden="true"><use href="#logo"/></svg></h1>
