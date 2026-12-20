@@ -364,7 +364,7 @@ li.open .st-body{grid-template-rows:1fr}
 
 /* la notte: video verticale a tutta altezza, sfondo sfocato dallo stesso video */
 .reel{position:relative;z-index:1;min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,72px);padding:6vh var(--pad);overflow:hidden;background:var(--deep)}
-.reel-bg{position:absolute;inset:-60px;background:url(/assets/img/night-blur.webp?v=551addfe) center/cover no-repeat}
+.reel-bg{position:absolute;inset:-60px;background:url(/assets/img/IMG_7527.webp) center/cover no-repeat}
 .reel-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 50% 50%,rgba(23,7,7,.15),rgba(23,7,7,.75))}
 .reel-w{position:relative;margin:0;writing-mode:vertical-rl;font-size:clamp(56px,10vh,140px);font-weight:900;font-stretch:125%;letter-spacing:-.04em;line-height:.85;color:transparent;-webkit-text-stroke:1.5px rgba(244,234,214,.6)}
 .reel-l{justify-self:end;transform:rotate(180deg)}
@@ -420,7 +420,7 @@ li.open .st-body{grid-template-rows:1fr}
 #slider[hidden],.slider-ctl[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){.card.skel::after{animation:none}}
 
-#promoNight:not([hidden]){position:relative;z-index:3;display:grid;align-items:center;min-height:90svh;padding:120px var(--pad) 60px;background:linear-gradient(90deg,#170707fa,#17070770),url(/assets/img/corner.webp) center/cover;color:var(--ivory)}
+#promoNight:not([hidden]){position:relative;z-index:3;display:grid;align-items:center;min-height:90svh;padding:120px var(--pad) 60px;background:linear-gradient(90deg,#170707fa,#17070770),url(/assets/img/IMG_7533.webp) center/cover;color:var(--ivory)}
 #promoNight h2{font-size:clamp(46px,9vw,140px);letter-spacing:-.05em;line-height:1;overflow-wrap:anywhere;margin:22px 0}
 #promoNight p{font-size:clamp(17px,2vw,26px);margin:8px 0}
 #promoNight a{display:inline-flex;align-items:center;border:1px solid;border-radius:60px;padding:14px 20px;margin:16px 8px 0 0;font-weight:700}
@@ -502,3 +502,8 @@ body .band .ttl,.js body .band .ttl.in,.js:not(.rm) body .band .ttl{
  .stairs .st-name{font-size:clamp(24px,6.5vw,36px)}
  body .band .ttl,.js body .band .ttl.in,.js:not(.rm) body .band .ttl{font-size:clamp(43px,13vw,88px)}
 }
+
+.cover{overflow:hidden}
+.cover img{position:absolute;bottom:0;height:max(145%,62.5vw);transform:translateY(31%);object-position:55% center}
+@media(max-width:740px){.cover img{bottom:32%;height:max(98.6%,62.5vw);object-position:40% center}}
+.reel-bg{filter:blur(24px)}
