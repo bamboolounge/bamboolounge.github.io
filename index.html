@@ -26,7 +26,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/icon-180.png?v=796f4ce3">
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2?v=258a93fe" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=1473880d9f">
+<link rel="stylesheet" href="/assets/site.css?v=6de65e1ce1">
 <script>(function(d){d.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('rm');setTimeout(function(){if(!window.__bamboo)d.classList.add('ready')},3500)})(document.documentElement)</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BarOrPub","name":"Bamboo Lounge Bistrot","alternateName":"Bamboo Lounge","url":"https://bamboobologna.it/","image":"https://bamboobologna.it/assets/img/og.jpg?v=f5a714a5","telephone":"+39 371 660 9596","email":"bambooprenotazioni@gmail.com","address":{"@type":"PostalAddress","streetAddress":"Via Alfredo Testoni 5/A","postalCode":"40123","addressLocality":"Bologna","addressRegion":"BO","addressCountry":"IT"},"acceptsReservations":"https://bamboobologna.it/prenota/","hasMenu":"https://bamboobologna.it/drink","sameAs":["https://www.instagram.com/bamboo.bologna/"]}
@@ -149,7 +149,11 @@
 <section class="reel" id="notte" aria-label="Una serata a Bamboo" data-ta="reelLbl">
  <div class="reel-bg" aria-hidden="true"></div>
  <p class="reel-w reel-l" aria-hidden="true">lounge</p>
- <div class="reel-frame" data-r>
+ <div class="reel-frame" role="group" data-r>
+  <div class="story-track" aria-hidden="true"></div>
+  <button type="button" class="story-prev" aria-label="Storia precedente"></button>
+  <button type="button" class="story-next" aria-label="Storia successiva"></button>
+  <button type="button" class="story-toggle" aria-label="Pausa"></button>
   <video id="reelVid" src="/assets/img/night.mp4?v=74647dda" poster="/assets/img/IMG_7532.webp" width="720" height="1280" muted loop playsinline preload="none" data-auto></video>
   <button class="reel-snd" id="reelSnd" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="off" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg><span data-t="sndOn">alza il volume</span></button>
  </div>
@@ -231,6 +235,6 @@
 <script src="/assets/bamboo.js?v=8e059d708e" defer></script>
 <script src="/assets/drinks.js?v=20261219-sour12" defer></script>
 
-<script src="/assets/site.js?v=460cb0c8d0" defer></script>
+<script src="/assets/site.js?v=6344d0ea23" defer></script>
 </body>
 </html>

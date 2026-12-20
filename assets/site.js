@@ -447,16 +447,118 @@ burger.addEventListener('click', () => menu.hidden ? openMenu() : closeMenu());
 /* ---------- avvio ---------- */
 
 
-/* video: parte solo quando è a schermo e si ferma quando esce; con "riduci movimento" resta la copertina */
-const vid = $('#reelVid'), snd = $('#reelSnd');
-if (vid && 'IntersectionObserver' in window) {
- new IntersectionObserver(([en]) => {
-  if (en.isIntersecting && en.intersectionRatio >= .35) { if ((!reduce && !navigator.connection?.saveData) || !vid.muted) vid.play().catch(() => {}); }
-  else vid.pause();
- }, {threshold: .35}).observe(vid);
-}
 function sndLabel(){ const snd = document.getElementById('reelSnd'), vid = document.getElementById('reelVid'); if (snd && vid) { const on = !vid.muted; snd.setAttribute('aria-pressed', String(on)); snd.classList.toggle('is-on', on); $('span', snd).textContent = T[lang][on ? 'sndOff' : 'sndOn']; } }
-if (snd && vid) snd.addEventListener('click', () => { vid.muted = !vid.muted; if (!vid.muted) { vid.play().catch(() => {}); } sndLabel(); });
+/* Stories: keep the original video and defer photos until the reel is visible. */
+(function stories(){
+ const frame=$('.reel-frame'), bg=$('.reel-bg'), video=$('#reelVid'), sound=$('#reelSnd');
+ const deck=[
+  [null,'Una notte al Bamboo','A night at Bamboo'],
+  ['IMG_7533','Un drink tra amiche','Drinks with friends'],
+  ['stories/8047','DJ alla console','DJ at the decks'],
+  ['stories/8171','Amici intorno al tavolo','Friends around the table'],
+  ['stories/8074','Luci sul mixer','Lights on the mixer'],
+  ['stories/8225','DJ set al Bamboo','DJ set at Bamboo'],
+  ['IMG_7527','La pista sotto le luci blu','Blue lights on the dance floor'],
+  ['stories/8066','DJ tra le scie di luce','Light trails around the DJ']
+ ];
+ const pause=$('.story-toggle'), prev=$('.story-prev'), next=$('.story-next'), track=$('.story-track');
+ const bars=deck.map(()=>track.appendChild(document.createElement('i')).appendChild(document.createElement('b')));
+ const cache=[],save=navigator.connection?.saveData;
+ let i=0, paused=!!(reduce||save), visible=false, held=false, elapsed=0, raf, last, photo, fallback=false, attempt=0;
+ const running=()=>visible&&!document.hidden&&!paused&&!held;
+ const label=(it,en)=>lang==='en'?en:it;
+ function labels(){
+  prev.setAttribute('aria-label',label('Storia precedente','Previous story'));
+  next.setAttribute('aria-label',label('Storia successiva','Next story'));
+  pause.setAttribute('aria-label',paused?label('Riproduci','Play'):label('Pausa','Pause'));
+  pause.classList.toggle('stopped',paused);
+  frame.setAttribute('aria-label',(i+1)+' / '+deck.length+' · '+deck[i][lang==='en'?2:1]);
+  if(photo)photo.alt=deck[i][lang==='en'?2:1];
+ }
+ new MutationObserver(labels).observe(root,{attributes:true,attributeFilter:['lang']});
+ function load(n){
+  if(!cache[n]){
+   const img=new Image();img.className='story-photo';img.decoding='async';img.draggable=false;
+   img.onload=()=>{if(photo===img)sync()};
+   img.onerror=()=>{if(photo===img)show(0)};
+   cache[n]=img;img.src='/assets/img/'+deck[n][0]+'.webp';
+  }
+  return cache[n];
+ }
+ function tick(t){
+  if(!running())return;
+  elapsed+=Math.max(0,Math.min(t-last,150));last=t;
+  let progress=elapsed/5000;
+  if(!i&&!fallback){
+   progress=video.duration?video.currentTime/video.duration:0;
+   if(elapsed>12000){show(1);return}
+  }
+  bars[i].style.transform='scaleX('+Math.min(1,progress)+')';
+  if(progress>=1)show(i+1);else raf=requestAnimationFrame(tick);
+ }
+ function sync(){
+  const token=++attempt;
+  cancelAnimationFrame(raf);labels();
+  if(!running()||i||fallback)video.pause();
+  if(!running())return;
+  if(!i&&!fallback)video.play().catch(e=>{
+   if(token!==attempt)return;
+   if(e.name==='NotAllowedError'){paused=true;sync()}
+   else if(e.name!=='AbortError'){fallback=true;sound.hidden=true;sync()}
+  });
+  if(photo&&!photo.complete)return;
+  if(!save&&i+1<deck.length)load(i+1);
+  last=performance.now();raf=requestAnimationFrame(tick);
+ }
+ function show(n){
+  i=(n+deck.length)%deck.length;elapsed=0;
+  photo?.remove();photo=null;
+  video.hidden=!!i;sound.hidden=!!i||fallback;
+  if(i){
+   photo=load(i);photo.classList.toggle('duet',i===1);
+   if(photo.complete&&!photo.naturalWidth){show(0);return}
+   frame.insertBefore(photo,video);
+   bg.style.backgroundImage='url("'+photo.src+'")';
+  }else{
+   if(video.readyState)video.currentTime=0;
+   bg.style.backgroundImage='';
+  }
+  bars.forEach((b,j)=>b.style.transform='scaleX('+(j<i?1:0)+')');
+  sync();
+ }
+ video.loop=false;
+ video.addEventListener('ended',()=>{if(!i&&running())show(1)});
+ video.addEventListener('error',()=>{fallback=true;sound.hidden=true;if(!i)sync()});
+ sound.onclick=()=>{video.muted=!video.muted;sndLabel();if(!video.muted)paused=false;sync()};
+ pause.onclick=()=>{paused=!paused;sync()};
+ let start;
+ function release(e){
+  if(!start||start.id!==e.pointerId)return;
+  const dx=e.clientX-start.x,dy=e.clientY-start.y,ms=performance.now()-start.t;
+  start=null;held=false;
+  if(e.type==='pointerup'&&Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))show(i+(dx<0?1:-1));
+  else if(e.type==='pointerup'&&ms<320&&Math.hypot(dx,dy)<20)show(i+(e.currentTarget===prev?-1:1));
+  else sync();
+ }
+ for(const button of [prev,next]){
+  button.onpointerdown=e=>{
+   if(!e.isPrimary||e.button!==0)return;
+   start={x:e.clientX,y:e.clientY,id:e.pointerId,t:performance.now()};
+   button.setPointerCapture(e.pointerId);held=true;sync();
+  };
+  button.onpointerup=button.onpointercancel=button.onlostpointercapture=release;
+  button.onclick=e=>{if(!e.detail)show(i+(button===prev?-1:1))};
+ }
+ frame.onkeydown=e=>{
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();show(i+(e.key==='ArrowRight'?1:-1))}
+ };
+ document.addEventListener('visibilitychange',sync);
+ labels();
+ if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{
+  visible=entry.intersectionRatio>=.35;sync()
+ },{threshold:[0,.35]}).observe(frame);
+ else{visible=true;sync()}
+})();
 /* foto del locale: la piccola scorre un filo più veloce della grande */
 var PARS = null;
 function parTick(){

@@ -507,3 +507,23 @@ body .band .ttl,.js body .band .ttl.in,.js:not(.rm) body .band .ttl{
 .cover img{position:absolute;bottom:0;height:max(145%,62.5vw);transform:translateY(31%);object-position:55% center}
 @media(max-width:740px){.cover img{bottom:32%;height:max(98.6%,62.5vw);object-position:40% center}}
 .reel-bg{filter:blur(24px)}
+
+/* Bamboo Stories */
+.reel-frame [hidden]{display:none}
+.story-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.story-track{position:absolute;display:flex;gap:4px;top:var(--track);left:14px;right:14px;pointer-events:none}
+.story-track i{height:3px;flex:1;background:#fff5e25c;overflow:hidden;border-radius:4px}
+.story-track b{height:100%;display:block;background:var(--ivory);transform:scaleX(0);transform-origin:left}
+.reel-frame{--track:max(15px,calc(100px - 6vh))}
+.reel-frame:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#14040880,transparent 23%,transparent 80%,#14040855)}
+.story-track,.story-toggle,.reel-frame .reel-snd{z-index:3}
+.story-prev,.story-next,.story-toggle{position:absolute;background:transparent;border:0;color:#fff5e2;cursor:pointer;touch-action:pan-y pinch-zoom;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none}
+.story-next,.story-prev{top:0;bottom:0;width:50%;z-index:2}
+.story-prev{left:0}.story-next{right:0}
+.story-toggle{top:calc(var(--track) + 7px);right:6px;width:44px;height:44px;display:grid;place-items:center}
+.story-toggle:before{content:"";width:5px;height:15px;border-inline:4px solid;box-sizing:content-box;filter:drop-shadow(0 1px 3px #000)}
+.story-toggle.stopped:before{width:0;height:0;border:9px solid transparent;border-left:14px solid;border-right:0}
+.reel-frame button:focus-visible{outline:2px solid #fff5e2;outline-offset:-4px}
+@media(max-width:700px){.reel-frame{--track:calc(80px + env(safe-area-inset-top,0px))}}
+.reel-frame{background:#1a0505 url(/assets/img/stories/velvet.webp) center/cover}
+.story-photo.duet{object-position:23% center}
