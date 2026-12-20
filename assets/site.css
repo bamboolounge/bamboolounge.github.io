@@ -527,3 +527,5 @@ body .band .ttl,.js body .band .ttl.in,.js:not(.rm) body .band .ttl{
 @media(max-width:700px){.reel-frame{--track:calc(80px + env(safe-area-inset-top,0px))}}
 .reel-frame{background:#1a0505 url(/assets/img/stories/velvet.webp) center/cover}
 .story-photo.duet{object-position:23% center}
+.story-group:before{content:"";position:absolute;inset:-24px;background:url(/assets/img/stories/8128.webp) center/cover;filter:blur(16px) brightness(.6)}
+.story-group .story-photo{object-fit:contain}

@@ -454,10 +454,12 @@ function sndLabel(){ const snd = document.getElementById('reelSnd'), vid = docum
  const deck=[
   [null,'Una notte al Bamboo','A night at Bamboo'],
   ['IMG_7533','Un drink tra amiche','Drinks with friends'],
+  ['stories/8161','Serata al bancone','An evening at the bar'],
   ['stories/8171','Amici intorno al tavolo','Friends around the table'],
   ['stories/8074','Luci sul mixer','Lights on the mixer'],
   ['stories/8225','DJ set al Bamboo','DJ set at Bamboo'],
   ['IMG_7527','La pista sotto le luci blu','Blue lights on the dance floor'],
+  ['stories/8128','Quattro amiche al tavolo','Four friends at a table'],
  ];
  const pause=$('.story-toggle'), prev=$('.story-prev'), next=$('.story-next'), track=$('.story-track');
  const bars=deck.map(()=>track.appendChild(document.createElement('i')).appendChild(document.createElement('b')));
@@ -511,9 +513,11 @@ function sndLabel(){ const snd = document.getElementById('reelSnd'), vid = docum
  function show(n){
   i=(n+deck.length)%deck.length;elapsed=0;
   photo?.remove();photo=null;
+  frame.classList.remove('story-group');
   video.hidden=!!i;sound.hidden=!!i||fallback;
   if(i){
    photo=load(i);photo.classList.toggle('duet',i===1);
+   if(deck[i][0]==='stories/8128')frame.classList.add('story-group');
    if(photo.complete&&!photo.naturalWidth){show(0);return}
    frame.insertBefore(photo,video);
    bg.style.backgroundImage='url("'+photo.src+'")';
