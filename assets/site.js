@@ -456,7 +456,7 @@ function sndLabel(){ const snd = document.getElementById('reelSnd'), vid = docum
   ['IMG_7533','Un drink tra amiche','Drinks with friends'],
   ['stories/palma','La palma tra i tavoli del Bamboo','Palm by the tables at Bamboo'],
   ['stories/8171','Amici intorno al tavolo','Friends around the table'],
-  ['stories/8074','Luci sul mixer','Lights on the mixer'],
+  ['stories/bancone-ig','Due amiche al bancone del Bamboo','Two friends at the Bamboo bar'],
   ['stories/8225','DJ set al Bamboo','DJ set at Bamboo'],
   ['IMG_7527','La pista sotto le luci blu','Blue lights on the dance floor'],
   ['stories/8128','Quattro amiche al tavolo','Four friends at a table'],
@@ -517,6 +517,7 @@ function sndLabel(){ const snd = document.getElementById('reelSnd'), vid = docum
   video.hidden=!!i;sound.hidden=!!i||fallback;
   if(i){
    photo=load(i);photo.classList.toggle('duet',i===1);
+   if(deck[i][0]==='stories/bancone-ig')photo.style.objectPosition='88% center';
    if(deck[i][0]==='stories/8128')frame.classList.add('story-group');
    if(photo.complete&&!photo.naturalWidth){show(0);return}
    frame.insertBefore(photo,video);
