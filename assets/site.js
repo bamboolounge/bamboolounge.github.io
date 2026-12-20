@@ -454,12 +454,10 @@ function sndLabel(){ const snd = document.getElementById('reelSnd'), vid = docum
  const deck=[
   [null,'Una notte al Bamboo','A night at Bamboo'],
   ['IMG_7533','Un drink tra amiche','Drinks with friends'],
-  ['stories/8047','DJ alla console','DJ at the decks'],
   ['stories/8171','Amici intorno al tavolo','Friends around the table'],
   ['stories/8074','Luci sul mixer','Lights on the mixer'],
   ['stories/8225','DJ set al Bamboo','DJ set at Bamboo'],
   ['IMG_7527','La pista sotto le luci blu','Blue lights on the dance floor'],
-  ['stories/8066','DJ tra le scie di luce','Light trails around the DJ']
  ];
  const pause=$('.story-toggle'), prev=$('.story-prev'), next=$('.story-next'), track=$('.story-track');
  const bars=deck.map(()=>track.appendChild(document.createElement('i')).appendChild(document.createElement('b')));
