@@ -454,7 +454,7 @@ function sndLabel(){ const snd = document.getElementById('reelSnd'), vid = docum
  const deck=[
   [null,'Una notte al Bamboo','A night at Bamboo'],
   ['IMG_7533','Un drink tra amiche','Drinks with friends'],
-  ['stories/8161','Serata al bancone','An evening at the bar'],
+  ['stories/palma','La palma tra i tavoli del Bamboo','Palm by the tables at Bamboo'],
   ['stories/8171','Amici intorno al tavolo','Friends around the table'],
   ['stories/8074','Luci sul mixer','Lights on the mixer'],
   ['stories/8225','DJ set al Bamboo','DJ set at Bamboo'],
