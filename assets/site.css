@@ -80,7 +80,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 /* Copertina */
 :root{--accent:#e7c89e;--ink:#221418;--cream:#fff6e8;--deep:#120e0f;--art:#301519;--petrol:#48121c;--ivory:var(--cream);--paper:#f6eee1;--max:1620px;--pad:clamp(20px,5vw,110px)}
 .top{padding-block:calc(21px + env(safe-area-inset-top,0px)) 21px;gap:2.4vw}
-.top::before{background:linear-gradient(180deg,#410719ed,#49091cbb 49%,transparent)}
+.top::before{background:linear-gradient(180deg,#251216ed,#251216bb 49%,transparent)}
 .top.solid{background:#1b090aea;backdrop-filter:blur(16px);padding-block:calc(11px + env(safe-area-inset-top,0px)) 11px}
 .top .brand svg{width:112px}
 .top .nav{gap:clamp(23px,2.7vw,50px);margin-left:clamp(20px,4vw,84px)}
@@ -122,8 +122,9 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 .deck{position:relative;isolation:isolate;flex:1;display:flex;align-items:center;padding:120px var(--pad) 70px}
 .cover,.cover:after{position:absolute;inset:0;z-index:-1}
 .cover img{width:100%;height:100%;object-fit:cover;object-position:74% 43%}
-.deck{background:#4b0719}
-.cover:after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,#4b0719fa,#4b0719e8 37%,#4b0719cc 47%,transparent 68%)}
+.deck,.cover{background:#251216}
+.cover img{filter:grayscale(1) contrast(1.25) sepia(.24) brightness(.94);mix-blend-mode:screen}
+.cover:after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,#251216fa,#251216e8 37%,#251216cc 47%,transparent 68%)}
 .wordmark{width:clamp(460px,43vw,790px);margin:0 0 clamp(26px,2.4vw,48px)}
 .wordmark svg{width:100%;height:auto}
 .hero-cta{margin-top:30px}
@@ -144,7 +145,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 }
 @media(max-width:740px){
  .deck{flex-direction:column;justify-content:flex-end;padding:clamp(170px,32svh,360px) var(--pad) 19px}
- .cover:after{background:linear-gradient(#4b0719e0,transparent 20%,transparent 31%,#4b0719ec 54%,#4b0719 67%)}
+ .cover:after{background:linear-gradient(#251216e0,transparent 20%,transparent 31%,#251216ec 54%,#251216 67%)}
  .cover img{object-position:84% center;height:68%}
  .wordmark{width:100%;margin-bottom:20px}
  .hero-in{width:min(100%,460px)}
