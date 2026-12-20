@@ -481,7 +481,7 @@ function sndLabel(){ const snd = document.getElementById('reelSnd'), vid = docum
    const img=new Image();img.className='story-photo';img.decoding='async';img.draggable=false;
    img.onload=()=>{if(photo===img)sync()};
    img.onerror=()=>{if(photo===img)show(0)};
-   cache[n]=img;img.src='/assets/img/'+deck[n][0]+'.webp';
+   cache[n]=img;img.src='/assets/img/'+deck[n][0]+'.webp'+(deck[n][0]==='stories/palma'?'?v=3370b3ab50':'');
   }
   return cache[n];
  }
