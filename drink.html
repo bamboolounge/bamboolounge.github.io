@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-3pDKxzHY48uS+iy6A6his78c9WU719qUuuTgQFm128w=' 'sha256-RtMT2MrVQBqKD3kG5olZurAGx70kD7j/2bxwcwHPFGk='; worker-src 'none'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self'; connect-src 'none'; frame-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-3pDKxzHY48uS+iy6A6his78c9WU719qUuuTgQFm128w=' 'sha256-f++OAYbByM6s1hZ2J0MpqM0R7Gdb35P+kq8IdjCgsZY='; worker-src 'none'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self'; connect-src 'none'; frame-src 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Drink list · Cocktail, vini e birre a Bologna | Bamboo Lounge</title>
@@ -58,7 +58,6 @@ section{scroll-margin-top:56px;padding-top:clamp(17px,4vw,40px)}
 .ch{gap:14px;border-bottom:1px solid #fff6e873;padding-bottom:9px}
 
 h2{font:normal clamp(30px,5vw,52px)/1.1 Georgia,serif;letter-spacing:-.05em}
-.cnt{margin-left:auto;color:var(--paper);font-size:12px;font-weight:650;letter-spacing:.09em;text-transform:uppercase;white-space:nowrap}
 ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:6%}
 ul li{padding:20px 0;border-bottom:1px solid var(--rule)}
 .row{align-items:baseline;gap:12px}
@@ -102,13 +101,11 @@ h1 em{display:block;margin-left:.86em}
  .stage{width:min(95%,390px);stroke-width:1.8}
  .ch svg{stroke-width:3}
 }
-@media(max-width:365px){.cnt{display:none}}
 
 .stage,.ch svg{color:#e7c89e}
 .hero{background:#251216}
 .bar{background:#251216}
 .cats a.on{color:#e7c89e}
-.cnt{color:#e7c89e}
 .row,.row2{font-variant-numeric:tabular-nums}
 
 </style>
@@ -163,8 +160,8 @@ h1 em{display:block;margin-left:.86em}
 const D = window.BAMBOO_DRINKS || {menu: [], allergens: {it: [], en: []}};
 const SAMPLE = false;
 const T = {
- it:{na:'Analcolico',alg:'Allergeni',none:'Nessun drink in questa sezione.',all:'Legenda allergeni (Reg. UE 1169/2011)',info:'Per allergie o intolleranze chiedi al personale prima di ordinare.',resp:'Bevi responsabilmente. Non serviamo alcolici ai minori di 18 anni.',pb:'bottiglia',pc:'calice',sample:'Lista di esempio: drink, prezzi e allergeni sono segnaposto da sostituire.',home:'bamboobologna.it',book:'Prenota un tavolo',site:'Il sito',cnt:n=>n===1?'1 drink':n+' drink',locale:'it-IT'},
- en:{na:'Alcohol-free',alg:'Allergens',none:'No drinks in this section.',all:'Allergen key (EU Reg. 1169/2011)',info:'If you have allergies or intolerances, please ask our staff before ordering.',resp:'Please drink responsibly. No alcohol served to anyone under 18.',pb:'bottle',pc:'glass',sample:'Sample list: drinks, prices and allergens are placeholders.',home:'bamboobologna.it',book:'Book a table',site:'Website',cnt:n=>n===1?'1 drink':n+' drinks',locale:'en-GB'}
+ it:{na:'Analcolico',alg:'Allergeni',none:'Nessun drink in questa sezione.',all:'Legenda allergeni (Reg. UE 1169/2011)',info:'Per allergie o intolleranze chiedi al personale prima di ordinare.',resp:'Bevi responsabilmente. Non serviamo alcolici ai minori di 18 anni.',pb:'bottiglia',pc:'calice',sample:'Lista di esempio: drink, prezzi e allergeni sono segnaposto da sostituire.',home:'bamboobologna.it',book:'Prenota un tavolo',site:'Il sito',locale:'it-IT'},
+ en:{na:'Alcohol-free',alg:'Allergens',none:'No drinks in this section.',all:'Allergen key (EU Reg. 1169/2011)',info:'If you have allergies or intolerances, please ask our staff before ordering.',resp:'Please drink responsibly. No alcohol served to anyone under 18.',pb:'bottle',pc:'glass',sample:'Sample list: drinks, prices and allergens are placeholders.',home:'bamboobologna.it',book:'Book a table',site:'Website',locale:'en-GB'}
 };
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
@@ -173,16 +170,25 @@ try { lang = localStorage.getItem('bamboo-lang') || ((navigator.language||'it').
 if (lang !== 'en') lang = 'it';
 const price = (p, l) => new Intl.NumberFormat(T[l].locale, {style:'currency', currency:'EUR', minimumFractionDigits: p % 1 ? 2 : 0}).format(p);
 // Orthographic camera. Glass profiles use radius and elevation, with Z up.
-function vessel(type,x,y,k,yaw,pitch,detail){
+function vessel(type,x,y,k,yaw,pitch,detail,nodes){
  const {sin,cos}=Math, a=sin(pitch), b=cos(pitch), c=cos(yaw), d=sin(yaw);
  const n=v=>+v.toFixed(2);
  const project=([u,v,z])=>[n(k*(c*u-d*v)),n(k*(a*(d*u+c*v)-b*z))];
  const side=(r,z)=>[n(k*r),n(-k*b*z)];
- let svg='';
- function path(coords){svg+='<path d="'+coords+'"/>'}
+ let svg='',cursor=0;
+ function attr(node,name,value){
+  if(node.getAttribute(name)!==String(value))node.setAttribute(name,value);
+ }
+ function path(coords){
+  if(nodes){attr(nodes[cursor++],'d',coords);return}
+  svg+='<path d="'+coords+'"/>'}
  function line(...points){path('M'+points.map(project).join('L'))}
  function oval(p,r,h){
   const [cx,cy]=project(p);
+  if(nodes){
+   const el=nodes[cursor++];
+   attr(el,'cx',cx);attr(el,'cy',cy);attr(el,'ry',n(k*h));return;
+  }
   svg+='<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+n(k*r)+'" ry="'+n(k*h)+'"/>';
  }
  const ring=(r,z)=>oval([0,0,z],r,r*a);
@@ -217,7 +223,7 @@ function vessel(type,x,y,k,yaw,pitch,detail){
    if(detail)ice(.39,-.08,short?1.55:1.75,.33,-.54);
    if(high){citrus(-.78,h);line([.18,.1,1],[.64,.1,4.16])}
    if(detail)for(let i=-3;i<=3;i++){
-    const t=yaw+i*.38;
+    const t=i*.38;
     line([r*sin(t),r*cos(t),.27],[r*sin(t),r*cos(t),short?.83:1.03]);
    }
   }else{
@@ -264,32 +270,48 @@ function scene(yaw,pitch){
 }
 const stage=$('stage');
 stage.innerHTML=scene(.08,.27);
-if(window.matchMedia?.('(prefers-reduced-motion:no-preference)').matches){
- let frame,start;
- function reveal(now){
-  const progress=Math.min(1,Math.max(0,(now-start)/1750));
-  const tilt=(1-progress)**3;
-  stage.innerHTML=scene(.08-.29*tilt,.27+.115*tilt);
-  if(progress<1)frame=requestAnimationFrame(reveal);
+{
+ const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+ const groups=Array.from(stage.children,g=>Array.from(g.children));
+ let visible=!('IntersectionObserver' in window),frame=0,last=null,angle=0;
+ let pan=0,tilt=0,targetPan=0,targetTilt=0;
+ function draw(yaw,pitch){
+  vessel('coupe',89,190,43,yaw,pitch,true,groups[0]);
+  vessel('wine',354,181,40,yaw,pitch,true,groups[1]);
+  vessel('rocks',218,202,48,yaw,pitch,true,groups[2]);
+ }
+ function spin(now){
+  const dt=last===null?0:Math.min(now-last,100);
+  last=now;
+  angle=(angle+dt*2*Math.PI/12000)%(2*Math.PI);
+  const ease=1-Math.exp(-dt/130);
+  pan+=(targetPan-pan)*ease;
+  tilt+=(targetTilt-tilt)*ease;
+  draw(.08+angle+pan,.27+tilt);
+  frame=requestAnimationFrame(spin);
+ }
+ function playback(){
+  if(visible && !document.hidden && !motion.matches){
+   if(!frame)frame=requestAnimationFrame(spin);
+  }else{
+   cancelAnimationFrame(frame);
+   frame=0;last=null;
+   if(motion.matches){angle=pan=tilt=targetPan=targetTilt=0;draw(.08,.27)}
+  }
  }
  if('IntersectionObserver' in window){
-  const observer=new IntersectionObserver(([entry])=>{
-   if(!entry.isIntersecting)return;
-   observer.disconnect();
-   start=performance.now();
-   frame=requestAnimationFrame(reveal);
-  });
-  observer.observe(stage);
+  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;playback()}).observe(stage);
  }
- function move(yaw,pitch){
-  cancelAnimationFrame(frame);
-  frame=requestAnimationFrame(()=>{stage.innerHTML=scene(yaw,pitch)});
- }
+ document.addEventListener('visibilitychange',playback);
+ motion.addEventListener?.('change',playback);
  stage.addEventListener('pointermove',e=>{
+  if(motion.matches || e.pointerType==='touch')return;
   const box=stage.getBoundingClientRect();
-  move(.08+.48*((e.clientX-box.left)/box.width-.5),.18+.18*(e.clientY-box.top)/box.height);
+  targetPan=.48*((e.clientX-box.left)/box.width-.5);
+  targetTilt=.18*((e.clientY-box.top)/box.height-.5);
  });
- stage.addEventListener('pointerleave',()=>move(.08,.27));
+ stage.addEventListener('pointerleave',()=>{targetPan=targetTilt=0});
+ playback();
 }
 const fold = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
 const categories = [...D.menu].sort((a,b)=>Number(b.id==='cocktail')-Number(a.id==='cocktail'));
@@ -364,7 +386,7 @@ function render(){
    return `<li><div class="row"><span class="n">${esc(n)}</span>${main}</div><div class="row2"><p class="d">${esc(d)}</p>${glass}</div>${(al||na) ? `<div class="m">${na}${al}</div>` : ''}</li>`;
   }).join('');
   const note = c.note ? `<p class="cnote">${esc(c.note[lang])}</p>` : '';
-  return `<section id="${c.id}"><div class="ch"><svg width="60" height="78" viewBox="0 0 120 156" aria-hidden="true">${categoryArt(c.glass)}</svg><h2>${esc(c[lang])}</h2><span class="cnt">${esc(t.cnt(c.items.length))}</span></div>${note}<ul>${lis || `<li class="empty">${t.none}</li>`}</ul></section>`;
+  return `<section id="${c.id}"><div class="ch"><svg width="60" height="78" viewBox="0 0 120 156" aria-hidden="true">${categoryArt(c.glass)}</svg><h2>${esc(c[lang])}</h2></div>${note}<ul>${lis || `<li class="empty">${t.none}</li>`}</ul></section>`;
  }).join('');
  $('alg').innerHTML = (D.allergens[lang] || []).map(a => `<li>${esc(a)}</li>`).join('');
  syncCategory();
