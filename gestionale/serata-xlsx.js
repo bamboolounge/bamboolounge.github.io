@@ -37,8 +37,8 @@ window.BambooRoster = (() => {
   }
 
   function styles(){
-    const fonts=[['321416',11,false],['F4EAD6',15,true],['551417',11,true],['FFFFFF',11,true]];
-    const fills=['551417','F4EAD6','7A2228','FFF7EE'];
+    const fonts=[['221418',11,false],['FFF6E8',15,true],['251216',11,true],['FFFFFF',11,true]];
+    const fills=['251216','FFF6E8','48121C','F6EEE1'];
     const formats=[[0,0],[1,2],[2,3],[3,4],[0,5],[2,3]];
     return '<styleSheet xmlns="'+ns+'"><fonts count="4">'+fonts.map(([c,n,b])=>
       '<font>'+(b?'<b/>':'')+'<sz val="'+n+'"/><color rgb="FF'+c+'"/><name val="Calibri"/></font>').join('')+
