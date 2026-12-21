@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-xaRDAn5+m/d3GdHpHoDjAkXWqvSS51bGO4j5tW60y9w='; worker-src 'none'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-tVN795R1cFOnke+Gxy7LYcSq/p/BphofmIKpMke794g='; worker-src 'none'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://script.google.com">
 <link rel="preconnect" href="https://script.googleusercontent.com">
@@ -1789,7 +1789,45 @@ function openIncassi(arg) {
 function dirtyMoney() { ++homeSeq; I.fmts = null; I.tot = null; MONEY = null; homeT = 0; }
 
 /* --- serate --- */
-let moneySeq=0, editorSeq=0;
+let moneySeq=0, editorSeq=0, lastMoneyRead=0;
+async function syncMoneyView(force){
+  if(document.hidden || !socio() || VIEW!=='incassi' || pending>0 || savingDays.size || !['serate','report','totali'].includes(I.tab))return;
+  if(!force && Date.now()-lastMoneyRead<40000)return;
+  const tab=I.tab, seq=moneySeq, ed=editorSeq, ym=I.ym, season=I.season, sheet=SH;
+  if(!$('sheet').hidden && (sheet?.kind!=='inight' || !$('fInc')))return;
+  if(tab==='report' && $('i-report').querySelector('details[open],input:focus,select:focus'))return;
+  lastMoneyRead=Date.now();
+  const valid=()=>socio() && VIEW==='incassi' && tab===I.tab && ym===I.ym && season===I.season && seq===moneySeq && ed===editorSeq && !savingDays.size;
+  try{
+    if(!$('sheet').hidden){
+      const n=I.night, r=await call('soci','night',[n.d]);
+      if(!valid() || n!==I.night || sheet!==SH || $('sheet').hidden || !r.sync || n.sync?.key===r.sync.key)return;
+      const hint=$('grossHint');
+      if(!hint)return;
+      if(document.activeElement===$('fInc') || parseEur($('fInc').value)!==n.inc || r.sync.blocked){
+        hint.textContent='Il foglio è cambiato. Riapri la serata prima di salvare.';return;
+      }
+      n.inc=r.inc;n.sync=r.sync;n.saved=r.saved;E.inc=inEur(r.inc);$('fInc').value=E.inc;hint.textContent=syncLabel(n);paintCalc();homeT=0;
+    }else{
+      const data=await call('soci',tab==='serate'?'month':tab==='report'?'report':'totals',tab==='serate'?[ym]:tab==='report'?[]:[season??'']);
+      if(!valid() || !$('sheet').hidden)return;
+      if(tab==='serate' && data.ym===ym && JSON.stringify(data)!==JSON.stringify(I.month))paintIMonth(data);
+      if(tab==='totali' && JSON.stringify(data)!==JSON.stringify(I.tot))paintTot(data);
+      if(tab==='report' && !$('i-report').querySelector('details[open],input:focus,select:focus'))paintReport(data);
+      homeT=0;
+    }
+  }catch(e){if(valid())toast('Aggiornamento non riuscito. Riapri Incassi per riprovare.',true);}
+}
+function syncLabel(n){
+ const x=n.sync;
+ if(!x)return '';
+ if(x.blocked)return x.blocked;
+ if(!x.id)return 'Serata privata senza ID evento. Salvataggio solo nel foglio Soci.';
+ return (x.previous!=null?'Ultimo importo registrato in Soci '+eur(x.previous)+'. Il lordo mostrato proviene dal foglio. ':'')+'Rendicontazione · '+x.id+' · '+(x.row?'Costi, riga '+x.row:'Nuova riga in Costi')+'. Le variazioni del lordo aggiornano Bar. Ingressi, Tavoli e Sponsor restano invariati.';
+}
+setInterval(()=>syncMoneyView(false),45000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncMoneyView(true);});
+window.addEventListener('focus',()=>syncMoneyView(true));
 async function loadIMonth(ym) {
   if(!socio()) return;
   const seq=++moneySeq;
@@ -1823,6 +1861,7 @@ function numsLine(x) {
   return cap(a.join(', '));
 }
 function amtHtml(x) {
+  if(x.sync?.blocked)return '<span class="st wait">Da verificare</span>';
   if (x.excl) return '<span class="st off">Esclusa</span>' + (x.inc != null ? '<small>' + eur(x.inc) + '</small>' : '');
   if (x.inc != null) {
     if (!x.calc) return '<b>' + eur(x.inc) + '</b><small style="color:var(--amber)">manca la % della proprietà</small>';
@@ -1835,7 +1874,7 @@ function amtHtml(x) {
 }
 const fmName = x => x.fm.length ? x.fm.map(f => f.n).join(' + ') : 'Bamboo Lounge';
 function paintIMonth(m) {
-  I.month = m; I.ym = m.ym;
+  I.month = m; I.ym = m.ym; lastMoneyRead=Date.now();
   $('iTitle').textContent = ymName(m.ym);
   $('iPrev').disabled = m.ym <= m.first;
   $('iNext').disabled = m.ym >= addMonth(m.today.slice(0, 7), 3);
@@ -1893,6 +1932,10 @@ async function openINight(d, from) {
 }
 function defOf(name) { const k = name.toLowerCase(); return (I.night && I.night.known || []).filter(x => x.n.toLowerCase() === k)[0] || null; }
 function paintINight(n, from, keep) {
+  if(keep && I.night?.d===n.d && I.night.sync?.key!==n.sync?.key && I.night.sync){
+    if(keep.inc===inEur(I.night.inc))keep.inc=inEur(n.inc);
+    else n.sync=I.night.sync;
+  }
   I.night = n;
   E = keep || { fm: n.fm.map(x => ({ n: x.n, f: x.f, p: x.p, src: x.src })), exclTouched: false, inc: inEur(n.inc), note: n.note, excl: n.excl };
   const c = n.nums;
@@ -1902,6 +1945,7 @@ function paintINight(n, from, keep) {
     + '<div><small>Entrati</small><b>' + c.ent + '</b><em>tavoli e lista</em></div><div><small>Serata</small><b>' + c.tot + '<i>/' + c.max + '</i></b><em>richieste attive</em></div></div>';
   if (n.future) { h += '<p class="info">La serata deve ancora arrivare: l\'incasso si inserisce dalla sera stessa. I costi si possono già segnare.</p>' + costsBlock(n); openSheet(h, from); wireCosts(n); return; }
   h += '<label class="field"><span>Incasso lordo, IVA inclusa</span><span class="money-in"><input id="fInc" inputmode="decimal" autocomplete="off" placeholder="0,00" value="' + esc(E.inc) + '"><em>€</em></span></label>'
+    + '<p class="hint" id="grossHint" role="status">'+esc(syncLabel(n))+'</p>'
     + '<h3 class="sec2">Format della serata</h3><p class="hint">Li paga la proprietà: non cambiano il vostro ricavo. Fisso più percentuale dell\'incasso lordo; cambiati qui valgono solo per questa serata.</p>'
     + '<div id="fmList"></div>'
     + '<div class="addrow"><input id="fmAdd" list="fmKnown" placeholder="Aggiungi un format" autocomplete="off" aria-label="Nome del format da aggiungere"><button id="fmAddBtn" type="button">Aggiungi</button></div>'
@@ -2062,6 +2106,9 @@ const savingDays=new Set();
 async function writeNight(payload,message){
   const day=payload.d, sheet=SH;
   if(!socio() || savingDays.has(day)) return;
+  if(I.night?.d!==day || !I.night.sync){toast('Riapri la serata per sincronizzare il foglio.',true);return;}
+  if(I.night.sync.blocked){toast(I.night.sync.blocked,true);return;}
+  payload.grossKey=I.night.sync.key;
   savingDays.add(day);
   const controls=Array.from($('shBody').querySelectorAll('input,textarea,select,button:not(#shClose)')).filter(el=>!el.disabled);
   controls.forEach(el=>el.disabled=true);
@@ -2070,7 +2117,7 @@ async function writeNight(payload,message){
     if(!socio()) return;
     dirtyMoney();
     if(r.d!==day || r.inc!==payload.inc) throw Error('Verifica i dati salvati riaprendo la serata.');
-    toast(day+' · '+message);
+    toast(day+' · '+(r.sync?.row?'Salvato anche in Rendicontazione':message));
     if(sheet===SH && !$('sheet').hidden) paintINight(r,null,null);
     if(VIEW==='incassi' && I.tab==='serate') refreshIMonth();
   }catch(e){fail(e);}
