@@ -579,3 +579,56 @@ scheduleFrame();
 addEventListener('pageshow',e=>{ if(e.persisted){measure(); if(drawer.hidden) loadEvents();} });
 loadEvents();
 }
+
+/* Rilievo del marchio e prospettiva del calendario. */
+(() => {
+ const deck=document.querySelector('.deck'), mark=deck?.querySelector('.wordmark svg'), rail=document.querySelector('#slider');
+ if(!mark || !rail) return;
+ const motion=matchMedia('(prefers-reduced-motion: no-preference)');
+ const layers=[];
+ for(let z=6;z>0;z--){
+  const edge=mark.cloneNode(true);
+  edge.classList.add('edge');
+  edge.style.setProperty('--z',z);
+  layers.push(edge);
+ }
+ let frame=0, x=0, y=0, cardsDirty=true;
+ function render(){
+  frame=0;
+  if(!motion.matches)return;
+  const r=deck.getBoundingClientRect();
+  if(r.bottom>=0 && r.top<=innerHeight){
+   deck.style.setProperty('--sy',Math.min(1,Math.max(0,-r.top/r.height)).toFixed(3));
+   deck.style.setProperty('--mx',x.toFixed(3));
+   deck.style.setProperty('--my',y.toFixed(3));
+  }
+  if(!cardsDirty)return;
+  cardsDirty=false;
+  const half=rail.clientWidth/2, mid=rail.scrollLeft+half;
+  const offsets=Array.from(rail.children,c=>[c,(c.offsetLeft+c.offsetWidth/2-mid)/half]);
+  for(const [card,d] of offsets){
+   const arc=Math.max(-1,Math.min(1,d));
+   card.style.setProperty('--arc',arc.toFixed(3));
+   card.style.setProperty('--away',Math.abs(arc).toFixed(3));
+  }
+ }
+ function update(){if(motion.matches && !frame)frame=requestAnimationFrame(render)}
+ function refresh(){cardsDirty=true;update()}
+ function reset(){x=y=0;update()}
+ function sync(){
+  document.documentElement.classList.toggle('depth-on',motion.matches);
+  if(motion.matches){mark.before(...layers);refresh()}
+  else layers.forEach(l=>l.remove());
+ }
+ deck.addEventListener('pointermove',e=>{
+  if(e.pointerType!=='mouse'||!motion.matches)return;
+  x=e.clientX/innerWidth*2-1;y=e.clientY/innerHeight*2-1;update();
+ },{passive:true});
+ deck.addEventListener('pointerleave',reset);
+ window.addEventListener('scroll',update,{passive:true});
+ rail.addEventListener('scroll',refresh,{passive:true});
+ window.addEventListener('resize',refresh);
+ new MutationObserver(refresh).observe(rail,{childList:true});
+ motion.addEventListener('change',sync);
+ sync();
+})();

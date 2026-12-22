@@ -577,3 +577,44 @@ body .band .ttl,.js body .band .ttl.in,.js:not(.rm) body .band .ttl{
 }
 #dove .schedule{white-space:pre-line}
 #dove address a{text-decoration:none}#dove address a:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* Bamboo – palco e biglietti */
+@media (prefers-reduced-motion:no-preference){
+ .deck{overflow:clip}
+ .band{overflow-x:clip}
+ .cover{overflow:hidden}
+ .cover img{transform:translate3d(calc(var(--mx,0)*-1%),calc(var(--sy,0)*9% - var(--my,0)*1%),0) scale(calc(1.035 + var(--sy,0)*.09));transition:transform .28s ease-out}
+ .wordmark{position:relative;transform-style:preserve-3d;transform:perspective(1050px) translateY(calc(var(--sy,0)*-14%)) rotateX(calc(var(--my,0)*-6deg + var(--sy,0)*21deg)) rotateY(calc(var(--mx,0)*8deg));transition:transform .26s ease-out}
+ .wordmark svg{backface-visibility:hidden}
+ .wordmark .edge{position:absolute;inset:0;pointer-events:none;color:#b78461;transform:translate3d(calc(var(--z)*.34px),calc(var(--z)*.65px),calc(var(--z)*-1.6px))}
+ .wordmark .edge:first-of-type{color:#623126;filter:drop-shadow(0 10px 12px #100305a8)}
+ .wordmark svg:last-child{transform:translateZ(.2px)}
+ .depth-on .wordmark{animation:raise-mark 1.15s cubic-bezier(.16,.76,.22,1)}
+ @keyframes raise-mark{from{transform:perspective(1050px) translateY(11%) rotateX(-39deg) rotateY(12deg) scale(.86)}}
+ .depth-on .slider.in .card:not(.skel){transform:perspective(950px) rotateY(calc(-17deg * var(--arc,0))) scale(calc(1 - var(--away,0)*.072));transition:opacity .45s,box-shadow .3s;box-shadow:0 6px 0 #b99174,0 9px 10px #10050880}
+ .depth-on .slider .card:not(.skel)::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,#41101c21,transparent 35%,#fff9 50%,transparent 65%,#41101c20);background-size:230% 100%;background-position:calc(50% + 50% * var(--arc,0)) 0;opacity:var(--away,0)}
+ .stairs .st-name{transform-origin:left center;transition:transform .38s var(--ease),color .3s}
+ .stairs li.open .st-name{transform:perspective(600px) translateX(7px) rotateY(-9deg)}
+ @media(hover:hover) and (pointer:fine){
+  .depth-on .slider.in .card:not(.skel):hover{translate:0 -8px;box-shadow:0 7px 0 #b99174,0 15px 14px #100508aa}
+  .depth-on .slider.in .card:not(.skel){transition:opacity .45s,box-shadow .3s,translate .32s var(--ease)}
+  .st-row:hover .st-name{transform:perspective(600px) translateX(7px) rotateY(-9deg)}
+ }
+ @supports (animation-timeline:view()){
+  .js:not(.rm) .duo .ph::after{content:none}
+  .duo,.reel,.place{view-timeline-name:--scene}
+  .duo .ph-a,.duo .ph-b,.reel .reel-w,.place img{animation:back-plane linear both;animation-timeline:--scene;animation-range:entry 0% exit 100%}
+  .duo .ph-b{animation-name:front-plane}
+  .reel .reel-l{animation-name:left-type}
+  .reel .reel-r{animation-name:right-type}
+  .place img{animation-name:room}
+  @keyframes back-plane{from{rotate:-4deg;translate:0 8%;scale:.93}50%{rotate:0deg;translate:0 0;scale:1}to{rotate:3deg;translate:0 -4%;scale:.96}}
+  @keyframes front-plane{from{translate:0 19%;rotate:6deg}50%{translate:0 0;rotate:0deg}to{translate:0 -18%;rotate:-5deg}}
+  @keyframes left-type{from{translate:0 -40%}to{translate:0 40%}}
+  @keyframes right-type{from{translate:0 40%}to{translate:0 -40%}}
+  @keyframes room{from{scale:1.14;translate:0 -5%}to{scale:1.14;translate:0 5%}}
+  .band .ttl{animation:title-rise linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+  @keyframes title-rise{from{transform:perspective(700px) translateY(18%) rotateX(-46deg);opacity:.5}to{transform:none;opacity:1}}
+ }
+}
+@media(prefers-reduced-motion:reduce){.wordmark .edge{display:none}}
