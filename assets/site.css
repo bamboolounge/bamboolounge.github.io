@@ -618,3 +618,25 @@ body .band .ttl,.js body .band .ttl.in,.js:not(.rm) body .band .ttl{
  }
 }
 @media(prefers-reduced-motion:reduce){.wordmark .edge{display:none}}
+
+/* Biglietti Bamboo – carta vergata, timbro e linea di strappo */
+.nights .slider .card:not(.skel){
+ border-radius:5px;
+ background-image:linear-gradient(114deg,#ffffff45,transparent 34%,#9f67340e 78%,#fff7e448),
+ repeating-linear-gradient(0deg,#7a451906 0 1px,transparent 1px 3px),
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .39 0 0 0 0 .19 0 0 0 0 .08 0 0 0 .39 -.11'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+ box-shadow:inset 0 1px 1px #fff9,0 1px #d5bc9b,0 2px #876645,0 7px 10px #0f01056b;
+}
+.nights .card:not(.skel)::before{
+ content:"";position:absolute;inset:8px;pointer-events:none;border:1px solid #66152359;outline:1px solid #66152332;outline-offset:2px;border-radius:2px
+}
+.nights .card .c-day{position:relative}
+.c-seal{position:absolute;right:1%;width:43%;max-width:107px;top:56%;transform:translateY(-50%) rotate(-13deg);color:#882336;opacity:.76;mix-blend-mode:multiply;pointer-events:none}
+.card:nth-child(3n+2) .c-seal{transform:translateY(-46%) rotate(9deg);opacity:.69}
+.card:nth-child(3n) .c-seal{transform:translateY(-54%) rotate(-6deg)}
+.nights .card .c-cut{height:3px;border:0;background:radial-gradient(circle at center,#5a251ba1 1px,transparent 1.4px) center/6px 3px repeat-x;box-shadow:0 1px #fff8,0 -1px #96623a1a}
+.nights .card .c-cut:before,.nights .card .c-cut:after{top:-10.5px;box-shadow:0 1px #fff8,inset 0 2px 3px #10030777}
+.nights .slider .card:not(.skel):after{opacity:calc(.36 * var(--away,0))}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .depth-on .nights .slider.in .card:not(.skel):hover{box-shadow:0 1px #d5bc9b,0 2px #876645,0 12px 15px #10050899}
+}
