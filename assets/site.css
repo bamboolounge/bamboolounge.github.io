@@ -631,8 +631,8 @@ body .band .ttl,.js body .band .ttl.in,.js:not(.rm) body .band .ttl{
  content:"";position:absolute;inset:8px;pointer-events:none;border:1px solid #66152359;outline:1px solid #66152332;outline-offset:2px;border-radius:2px
 }
 .nights .card .c-day{position:relative}
-.c-seal{position:absolute;right:1%;width:43%;max-width:107px;top:56%;transform:translateY(-50%) rotate(-13deg);color:#882336;opacity:.76;mix-blend-mode:multiply;pointer-events:none}
-.card:nth-child(3n+2) .c-seal{transform:translateY(-46%) rotate(9deg);opacity:.69}
+.c-seal{position:absolute;right:1%;width:48%;max-width:132px;top:54%;transform:translateY(-50%) rotate(-13deg);color:#b02021;opacity:.86;mix-blend-mode:multiply;pointer-events:none}
+.card:nth-child(3n+2) .c-seal{transform:translateY(-46%) rotate(7deg);opacity:.81}
 .card:nth-child(3n) .c-seal{transform:translateY(-54%) rotate(-6deg)}
 .nights .card .c-cut{height:3px;border:0;background:radial-gradient(circle at center,#5a251ba1 1px,transparent 1.4px) center/6px 3px repeat-x;box-shadow:0 1px #fff8,0 -1px #96623a1a}
 .nights .card .c-cut:before,.nights .card .c-cut:after{top:-10.5px;box-shadow:0 1px #fff8,inset 0 2px 3px #10030777}
