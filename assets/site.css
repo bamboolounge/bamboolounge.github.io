@@ -591,13 +591,9 @@ body .band .ttl,.js body .band .ttl.in,.js:not(.rm) body .band .ttl{
  .wordmark svg:last-child{transform:translateZ(.2px)}
  .depth-on .wordmark{animation:raise-mark 1.15s cubic-bezier(.16,.76,.22,1)}
  @keyframes raise-mark{from{transform:perspective(1050px) translateY(11%) rotateX(-39deg) rotateY(12deg) scale(.86)}}
- .depth-on .slider.in .card:not(.skel){transform:perspective(950px) rotateY(calc(-17deg * var(--arc,0))) scale(calc(1 - var(--away,0)*.072));transition:opacity .45s,box-shadow .3s;box-shadow:0 6px 0 #b99174,0 9px 10px #10050880}
- .depth-on .slider .card:not(.skel)::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,#41101c21,transparent 35%,#fff9 50%,transparent 65%,#41101c20);background-size:230% 100%;background-position:calc(50% + 50% * var(--arc,0)) 0;opacity:var(--away,0)}
  .stairs .st-name{transform-origin:left center;transition:transform .38s var(--ease),color .3s}
  .stairs li.open .st-name{transform:perspective(600px) translateX(7px) rotateY(-9deg)}
  @media(hover:hover) and (pointer:fine){
-  .depth-on .slider.in .card:not(.skel):hover{translate:0 -8px;box-shadow:0 7px 0 #b99174,0 15px 14px #100508aa}
-  .depth-on .slider.in .card:not(.skel){transition:opacity .45s,box-shadow .3s,translate .32s var(--ease)}
   .st-row:hover .st-name{transform:perspective(600px) translateX(7px) rotateY(-9deg)}
  }
  @supports (animation-timeline:view()){
@@ -619,28 +615,6 @@ body .band .ttl,.js body .band .ttl.in,.js:not(.rm) body .band .ttl{
 }
 @media(prefers-reduced-motion:reduce){.wordmark .edge{display:none}}
 
-/* Biglietti Bamboo – carta vergata, timbro e linea di strappo */
-.nights .slider .card:not(.skel){
- border-radius:5px;
- background-image:linear-gradient(114deg,#ffffff45,transparent 34%,#9f67340e 78%,#fff7e448),
- repeating-linear-gradient(0deg,#7a451906 0 1px,transparent 1px 3px),
- url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .39 0 0 0 0 .19 0 0 0 0 .08 0 0 0 .39 -.11'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
- box-shadow:inset 0 1px 1px #fff9,0 1px #d5bc9b,0 2px #876645,0 7px 10px #0f01056b;
-}
-.nights .card:not(.skel)::before{
- content:"";position:absolute;inset:8px;pointer-events:none;border:1px solid #66152359;outline:1px solid #66152332;outline-offset:2px;border-radius:2px
-}
-.nights .card .c-day{position:relative}
-.c-seal{position:absolute;right:1%;width:48%;max-width:132px;top:54%;transform:translateY(-50%) rotate(-13deg);color:#b02021;opacity:.86;mix-blend-mode:multiply;pointer-events:none}
-.card:nth-child(3n+2) .c-seal{transform:translateY(-46%) rotate(7deg);opacity:.81}
-.card:nth-child(3n) .c-seal{transform:translateY(-54%) rotate(-6deg)}
-.nights .card .c-cut{height:3px;border:0;background:radial-gradient(circle at center,#5a251ba1 1px,transparent 1.4px) center/6px 3px repeat-x;box-shadow:0 1px #fff8,0 -1px #96623a1a}
-.nights .card .c-cut:before,.nights .card .c-cut:after{top:-10.5px;box-shadow:0 1px #fff8,inset 0 2px 3px #10030777}
-.nights .slider .card:not(.skel):after{opacity:calc(.36 * var(--away,0))}
-@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
- .depth-on .nights .slider.in .card:not(.skel):hover{box-shadow:0 1px #d5bc9b,0 2px #876645,0 12px 15px #10050899}
-}
-
 /* Accesso al programma e navigazione */
 .jump-events{display:none}
 .menu{background:radial-gradient(ellipse at 98% 6%,#53222b 0,transparent 58%),#251216;gap:22px;padding-top:calc(84px + env(safe-area-inset-top,0px))}
@@ -654,32 +628,6 @@ body .band .ttl,.js body .band .ttl.in,.js:not(.rm) body .band .ttl{
  .hero-cta .jump-events{display:inline-flex;align-items:center;justify-self:end;gap:12px;padding:0 18px;min-height:44px;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:5px}
  .jump-events:after{width:7px;height:7px;transform:rotate(45deg);color:inherit;margin-top:-3px}
  .hero-cta{row-gap:9px}
-}
-.nights.band{padding-block:clamp(42px,5.5vw,94px)}
-.nights .head{display:flex;justify-content:space-between;align-items:end;gap:12px}
-.nights .head .section-tag{margin-bottom:12px;color:var(--accent)}
-.nights .head .ttl{font-size:clamp(50px,8.5vw,132px)}
-.nights .head .more{font-size:clamp(13px,1.2vw,17px);gap:7px;white-space:nowrap}
-.date-strip{position:relative;display:flex;margin-top:clamp(20px,3vw,44px);overflow:auto;overscroll-behavior-x:contain;scrollbar-width:none;border-block:1px solid #fff6e838}
-.date-strip::-webkit-scrollbar{display:none}
-.date-strip button{display:grid;place-content:center;gap:5px;flex:1 0 84px;min-height:77px;position:relative;text-align:center;transition:background .22s,color .22s}
-.date-strip button span{text-transform:uppercase;font-size:11px;font-weight:650;letter-spacing:.14em;color:#e5c7a6}
-.date-strip b{font:400 23px/1 var(--serif);letter-spacing:-.03em}
-.date-strip button:after{content:"";position:absolute;inset:auto 0 0;height:3px;background:var(--accent);transform:scaleX(0);transition:transform .28s var(--ease)}
-.date-strip button:is(:hover,[aria-current]){background:#ffdfab12}
-.date-strip button[aria-current]:after{transform:scaleX(1)}
-.date-strip button:focus-visible{outline-offset:-4px}
-.nights .slider{padding-top:30px}
-.nights .slider-ctl{justify-content:center;margin-top:14px}
-.nights .slider-ctl:before,.nights .slider-ctl:after{content:"";height:1px;flex:1;background:#fff6e82b}
-.nights .slider-ctl .round{width:46px;height:46px}
-@media(max-width:740px){
- .date-strip button{min-height:64px;flex-basis:22%;min-width:69px}
- .date-strip b{font-size:20px}
- .date-strip button span{font-size:10px}
- .nights .slider{padding-top:22px}
- .nights .slider-ctl{margin-top:8px}
- .nights .head .more svg{width:16px}
 }
 .stairs .st-row{grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(10px,1.4vw,25px);padding-block:14px}
 .st-glass{width:clamp(32px,3.55vw,60px);height:auto;color:#842937;fill:none;stroke:currentColor;stroke-width:3.3;stroke-linecap:round;stroke-linejoin:round;transition:transform .4s var(--ease)}
@@ -698,12 +646,4 @@ body .band .ttl,.js body .band .ttl.in,.js:not(.rm) body .band .ttl{
  .drinks-grid{row-gap:32px}
 }
 @media(max-width:360px){.stairs .st-glass{width:24px}.stairs .st-row{gap:6px}.stairs .st-name{font-size:21px}}
-.nights .slider .chosen:not(.skel):before{border-color:#822234b5;outline-color:#82223480}
-.nights .card.chosen .c-day{text-decoration:underline;text-decoration-color:#9c253688;text-decoration-thickness:2px;text-underline-offset:.09em}
-@media(min-width:960px) and (max-height:900px){
- .nights.band{padding-block:46px}
- .nights .head .ttl{font-size:clamp(72px,9vh,86px)}
- .date-strip{margin-top:24px}
- .date-strip button{min-height:63px}
-}
-@media(prefers-reduced-motion:reduce){.date-strip button,.date-strip button:after,.st-glass,.stairs .st-plus{transition:none}}
+@media(prefers-reduced-motion:reduce){.st-glass,.stairs .st-plus{transition:none}}

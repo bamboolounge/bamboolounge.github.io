@@ -195,11 +195,10 @@ function renderNights(){
   else if (n.table) act = `<a class="c-go" href="${bookHref(n.v)}" data-book draggable="false" aria-label="${esc(t.cBook + ': ' + label)}">${esc(t.cBook)}${ARR}</a>` + (n.list ? `<a class="c-li" aria-label="${esc(t.cList+': '+label)}" href="${bookHref(n.v, 1)}" data-book draggable="false">${esc(t.cList)}</a>` : '');
   else act = `<a class="c-go" href="${bookHref(n.v, 1)}" data-book draggable="false" aria-label="${esc(t.cListOnly + ': ' + label)}">${esc(t.cListOnly)}${ARR}</a>`;
   return `<article class="card${today ? ' today' : ''}${full ? ' full' : ''}"><div class="c-top"><span>${esc(wd)}</span>${rel ? `<span class="c-rel">${esc(rel)}</span>` : ''}</div>`
-   + `<p class="c-day"><svg class="c-seal" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><use href="#bb-stamp"/></svg>${n.d.getDate()}</p><p class="c-mon">${esc(mon)}</p><div class="c-cut" aria-hidden="true"></div>`
+   + `<p class="c-day">${n.d.getDate()}</p><p class="c-mon">${esc(mon)}</p><div class="c-cut" aria-hidden="true"></div>`
    + `<h3 class="c-ev${name ? '' : ' none'}${(e && e.name) || !name ? ' fmt' : ''}">${esc(name || t.noEvent)}</h3>${note ? `<p class="c-note">${esc(note)}</p>` : ''}`
    + `${st || full ? `<p class="c-st">${esc(full ? t.soldout : st)}</p>` : ''}<div class="c-act">${act}</div></article>`;
  }).join('');
- renderDays(ns);
  const selected=bill[billIndex]?.v;
  bill=ns.filter(n=>n.table||n.list);
  billIndex=Math.max(0,bill.findIndex(n=>n.v===selected));
@@ -337,61 +336,6 @@ if (navIo) ['serate', 'drink', 'locale', 'prenota', 'dove'].forEach(id => navIo.
 
 /* ---------- slider delle serate: trascinabile col mouse, frecce, tastiera ---------- */
 const slider = $('#slider');
-/* Navigazione del programma: le date derivano dalle stesse serate dei biglietti. */
-const days=$('#days');
-let picked='', pendingDay=0;
-function renderDays(ns){
- days.hidden=!ns.length;
- days.innerHTML=ns.map(n=>{
-  const label=n.d.toLocaleDateString(T[lang].locale,{weekday:'long',day:'numeric',month:'long'});
-  const short=n.d.toLocaleDateString(T[lang].locale,{day:'numeric',month:'short'}).replaceAll('.','');
-  return `<button type="button" data-day="${n.v}" aria-controls="slider" aria-label="${esc(label+' · '+(evOf(n.v)?.name||T[lang].noEvent))}"><span>${esc(n.d.toLocaleDateString(T[lang].locale,{weekday:'short'}).replaceAll('.',''))}</span><b>${esc(short)}</b></button>`;
- }).join('');
- clearTimeout(pendingDay);pendingDay=0;
- const index=Math.max(0,ns.findIndex(n=>n.v===picked));
- if(ns.length) goDay(index,false);
-}
-function pickDay(i,animate){
- const btn=days.children[i];
- if(!btn)return;
- picked=btn.dataset.day;
- slider.querySelector('.chosen')?.classList.remove('chosen');
- slider.children[i]?.classList.add('chosen');
- days.querySelector('[aria-current]')?.removeAttribute('aria-current');
- btn.setAttribute('aria-current','true');
- const left=btn.offsetLeft, right=left+btn.offsetWidth;
- if(left<days.scrollLeft||right>days.scrollLeft+days.clientWidth){
-  days.scrollTo({left:left-(days.clientWidth-btn.offsetWidth)/2,behavior:animate&&!reduce?'smooth':'instant'});
- }
-}
-function followRail(){
- if(pendingDay||!days.children.length)return;
- const i=Math.round(slider.scrollLeft/step());
- if(days.children[i]?.dataset.day!==picked)pickDay(i,true);
-}
-function goDay(i,animate=true){
- if(!days.children[i])return;
- clearTimeout(pendingDay);
- pendingDay=setTimeout(()=>{pendingDay=0},750);
- pickDay(i,animate);
- slider.scrollTo({left:i*step(),behavior:animate&&!reduce?'smooth':'instant'});
-}
-days.addEventListener('click',e=>{
- const btn=e.target.closest('button');
- if(btn)goDay([...days.children].indexOf(btn));
-});
-function resumeRail(){clearTimeout(pendingDay);pendingDay=0}
-for(const type of ['wheel','pointerdown','keydown'])slider.addEventListener(type,resumeRail,{passive:true});
-for(const id of ['sPrev','sNext'])$('#'+id).addEventListener('click',resumeRail);
-slider.addEventListener('scroll',followRail,{passive:true});
-let railWidth=innerWidth;
-window.addEventListener('resize',()=>{
- if(railWidth===innerWidth)return;
- railWidth=innerWidth;
- const i=[...days.children].findIndex(b=>b.dataset.day===picked);
- if(i>=0)goDay(i,false);
-},{passive:true});
-
 const step = () => { const c = $('.card', slider); return c ? c.offsetWidth + 18 : 300; };
 function sliderState(){
  const max = slider.scrollWidth - slider.clientWidth - 2;
@@ -638,10 +582,10 @@ addEventListener('pageshow',e=>{ if(e.persisted){measure(); if(drawer.hidden) lo
 loadEvents();
 }
 
-/* Rilievo del marchio e prospettiva del calendario. */
+/* Rilievo del marchio. */
 (() => {
- const deck=document.querySelector('.deck'), mark=deck?.querySelector('.wordmark svg'), rail=document.querySelector('#slider');
- if(!mark || !rail) return;
+ const deck=document.querySelector('.deck'), mark=deck?.querySelector('.wordmark svg');
+ if(!mark) return;
  const motion=matchMedia('(prefers-reduced-motion: no-preference)');
  const layers=[];
  for(let z=6;z>0;z--){
@@ -650,7 +594,7 @@ loadEvents();
   edge.style.setProperty('--z',z);
   layers.push(edge);
  }
- let frame=0, x=0, y=0, cardsDirty=true;
+ let frame=0, x=0, y=0;
  function render(){
   frame=0;
   if(!motion.matches)return;
@@ -660,22 +604,12 @@ loadEvents();
    deck.style.setProperty('--mx',x.toFixed(3));
    deck.style.setProperty('--my',y.toFixed(3));
   }
-  if(!cardsDirty)return;
-  cardsDirty=false;
-  const half=rail.clientWidth/2, mid=rail.scrollLeft+half;
-  const offsets=Array.from(rail.children,c=>[c,(c.offsetLeft+c.offsetWidth/2-mid)/half]);
-  for(const [card,d] of offsets){
-   const arc=Math.max(-1,Math.min(1,d));
-   card.style.setProperty('--arc',arc.toFixed(3));
-   card.style.setProperty('--away',Math.abs(arc).toFixed(3));
-  }
  }
  function update(){if(motion.matches && !frame)frame=requestAnimationFrame(render)}
- function refresh(){cardsDirty=true;update()}
  function reset(){x=y=0;update()}
  function sync(){
   document.documentElement.classList.toggle('depth-on',motion.matches);
-  if(motion.matches){mark.before(...layers);refresh()}
+  if(motion.matches){mark.before(...layers);update()}
   else layers.forEach(l=>l.remove());
  }
  deck.addEventListener('pointermove',e=>{
@@ -684,9 +618,7 @@ loadEvents();
  },{passive:true});
  deck.addEventListener('pointerleave',reset);
  window.addEventListener('scroll',update,{passive:true});
- rail.addEventListener('scroll',refresh,{passive:true});
- window.addEventListener('resize',refresh);
- new MutationObserver(refresh).observe(rail,{childList:true});
+ window.addEventListener('resize',update);
  motion.addEventListener('change',sync);
  sync();
 })();
