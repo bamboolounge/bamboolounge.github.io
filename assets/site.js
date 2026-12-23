@@ -199,6 +199,7 @@ function renderNights(){
    + `<h3 class="c-ev${name ? '' : ' none'}${(e && e.name) || !name ? ' fmt' : ''}">${esc(name || t.noEvent)}</h3>${note ? `<p class="c-note">${esc(note)}</p>` : ''}`
    + `${st || full ? `<p class="c-st">${esc(full ? t.soldout : st)}</p>` : ''}<div class="c-act">${act}</div></article>`;
  }).join('');
+ renderDays(ns);
  const selected=bill[billIndex]?.v;
  bill=ns.filter(n=>n.table||n.list);
  billIndex=Math.max(0,bill.findIndex(n=>n.v===selected));
@@ -276,13 +277,15 @@ function renderDrinks(){
    return `<li><p class="it-n"><span>${esc(n)}</span><b>${pr}</b></p><p class="it-d">${esc(d)}</p></li>`;
   }).join('');
   const open = openCats.has(c.id);
-  return `<li style="--i:${i}" class="${open ? 'open' : ''}" data-id="${esc(c.id)}"><button class="st-row" type="button" aria-expanded="${open}" aria-controls="cat-${esc(c.id)}"><span class="st-name">${esc(c[lang])}</span><span class="st-meta"><b>${esc(t.from)} ${eur(min)}</b><span class="st-plus" aria-hidden="true"></span></span></button><div class="st-body" id="cat-${esc(c.id)}"><div><ul class="st-items">${items}</ul></div></div></li>`;
+  return `<li style="--i:${i}" class="${open ? 'open' : ''}" data-id="${esc(c.id)}"><button class="st-row" type="button" aria-expanded="${open}" aria-controls="cat-${esc(c.id)}"><svg class="st-glass" viewBox="0 0 120 156" aria-hidden="true"><use href="#cup-${esc(c.glass)}"/></svg><span class="st-name">${esc(c[lang])}</span><span class="st-meta"><b>${esc(t.from)} ${eur(min)}</b><span class="st-plus" aria-hidden="true"></span></span></button><div class="st-body" aria-hidden="${!open}" id="cat-${esc(c.id)}"><div><ul class="st-items">${items}</ul></div></div></li>`;
  }).join('');
 }
 $('#stairs').addEventListener('click', e => {
  const b = e.target.closest('.st-row'); if (!b) return;
  const li = b.parentElement, id = li.dataset.id, open = !li.classList.contains('open');
+ if(!open && li.getBoundingClientRect().top < 66) li.scrollIntoView({block:'start',behavior:'instant'});
  li.classList.toggle('open', open); b.setAttribute('aria-expanded', String(open));
+ b.nextElementSibling.setAttribute('aria-hidden',String(!open));
  open ? openCats.add(id) : openCats.delete(id);
  setTimeout(measure, 600);
 });
@@ -328,13 +331,68 @@ document.addEventListener('click', e => {
 /* sezione attiva nel menu */
 const navIo = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
  if (!e.isIntersecting) return;
- $$('.nav a').forEach(a => { if (a.getAttribute('href') === '#' + e.target.id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+ $$('.nav a,.menu nav a').forEach(a => { if (a.getAttribute('href') === '#' + e.target.id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
 }), {rootMargin: '-45% 0px -50% 0px'}) : null;
 if (navIo) ['serate', 'drink', 'locale', 'prenota', 'dove'].forEach(id => navIo.observe(document.getElementById(id)));
 
 /* ---------- slider delle serate: trascinabile col mouse, frecce, tastiera ---------- */
 const slider = $('#slider');
-const step = () => { const c = $('.card', slider); return c ? c.getBoundingClientRect().width + 18 : 300; };
+/* Navigazione del programma: le date derivano dalle stesse serate dei biglietti. */
+const days=$('#days');
+let picked='', pendingDay=0;
+function renderDays(ns){
+ days.hidden=!ns.length;
+ days.innerHTML=ns.map(n=>{
+  const label=n.d.toLocaleDateString(T[lang].locale,{weekday:'long',day:'numeric',month:'long'});
+  const short=n.d.toLocaleDateString(T[lang].locale,{day:'numeric',month:'short'}).replaceAll('.','');
+  return `<button type="button" data-day="${n.v}" aria-controls="slider" aria-label="${esc(label+' · '+(evOf(n.v)?.name||T[lang].noEvent))}"><span>${esc(n.d.toLocaleDateString(T[lang].locale,{weekday:'short'}).replaceAll('.',''))}</span><b>${esc(short)}</b></button>`;
+ }).join('');
+ clearTimeout(pendingDay);pendingDay=0;
+ const index=Math.max(0,ns.findIndex(n=>n.v===picked));
+ if(ns.length) goDay(index,false);
+}
+function pickDay(i,animate){
+ const btn=days.children[i];
+ if(!btn)return;
+ picked=btn.dataset.day;
+ slider.querySelector('.chosen')?.classList.remove('chosen');
+ slider.children[i]?.classList.add('chosen');
+ days.querySelector('[aria-current]')?.removeAttribute('aria-current');
+ btn.setAttribute('aria-current','true');
+ const left=btn.offsetLeft, right=left+btn.offsetWidth;
+ if(left<days.scrollLeft||right>days.scrollLeft+days.clientWidth){
+  days.scrollTo({left:left-(days.clientWidth-btn.offsetWidth)/2,behavior:animate&&!reduce?'smooth':'instant'});
+ }
+}
+function followRail(){
+ if(pendingDay||!days.children.length)return;
+ const i=Math.round(slider.scrollLeft/step());
+ if(days.children[i]?.dataset.day!==picked)pickDay(i,true);
+}
+function goDay(i,animate=true){
+ if(!days.children[i])return;
+ clearTimeout(pendingDay);
+ pendingDay=setTimeout(()=>{pendingDay=0},750);
+ pickDay(i,animate);
+ slider.scrollTo({left:i*step(),behavior:animate&&!reduce?'smooth':'instant'});
+}
+days.addEventListener('click',e=>{
+ const btn=e.target.closest('button');
+ if(btn)goDay([...days.children].indexOf(btn));
+});
+function resumeRail(){clearTimeout(pendingDay);pendingDay=0}
+for(const type of ['wheel','pointerdown','keydown'])slider.addEventListener(type,resumeRail,{passive:true});
+for(const id of ['sPrev','sNext'])$('#'+id).addEventListener('click',resumeRail);
+slider.addEventListener('scroll',followRail,{passive:true});
+let railWidth=innerWidth;
+window.addEventListener('resize',()=>{
+ if(railWidth===innerWidth)return;
+ railWidth=innerWidth;
+ const i=[...days.children].findIndex(b=>b.dataset.day===picked);
+ if(i>=0)goDay(i,false);
+},{passive:true});
+
+const step = () => { const c = $('.card', slider); return c ? c.offsetWidth + 18 : 300; };
 function sliderState(){
  const max = slider.scrollWidth - slider.clientWidth - 2;
  $('#sPrev').disabled = slider.scrollLeft <= 2;
