@@ -578,42 +578,6 @@ body .band .ttl,.js body .band .ttl.in,.js:not(.rm) body .band .ttl{
 #dove .schedule{white-space:pre-line}
 #dove address a{text-decoration:none}#dove address a:hover{text-decoration:underline;text-underline-offset:4px}
 
-/* Bamboo – palco e biglietti */
-@media (prefers-reduced-motion:no-preference){
- .deck{overflow:clip}
- .band{overflow-x:clip}
- .cover{overflow:hidden}
- .cover img{transform:translate3d(calc(var(--mx,0)*-1%),calc(var(--sy,0)*9% - var(--my,0)*1%),0) scale(calc(1.035 + var(--sy,0)*.09));transition:transform .28s ease-out}
- .wordmark{position:relative;transform-style:preserve-3d;transform:perspective(1050px) translateY(calc(var(--sy,0)*-14%)) rotateX(calc(var(--my,0)*-6deg + var(--sy,0)*21deg)) rotateY(calc(var(--mx,0)*8deg));transition:transform .26s ease-out}
- .wordmark svg{backface-visibility:hidden}
- .wordmark .edge{position:absolute;inset:0;pointer-events:none;color:#b78461;transform:translate3d(calc(var(--z)*.34px),calc(var(--z)*.65px),calc(var(--z)*-1.6px))}
- .wordmark .edge:first-of-type{color:#623126;filter:drop-shadow(0 10px 12px #100305a8)}
- .wordmark svg:last-child{transform:translateZ(.2px)}
- .depth-on .wordmark{animation:raise-mark 1.15s cubic-bezier(.16,.76,.22,1)}
- @keyframes raise-mark{from{transform:perspective(1050px) translateY(11%) rotateX(-39deg) rotateY(12deg) scale(.86)}}
- .stairs .st-name{transform-origin:left center;transition:transform .38s var(--ease),color .3s}
- .stairs li.open .st-name{transform:perspective(600px) translateX(7px) rotateY(-9deg)}
- @media(hover:hover) and (pointer:fine){
-  .st-row:hover .st-name{transform:perspective(600px) translateX(7px) rotateY(-9deg)}
- }
- @supports (animation-timeline:view()){
-  .js:not(.rm) .duo .ph::after{content:none}
-  .duo,.reel,.place{view-timeline-name:--scene}
-  .duo .ph-a,.duo .ph-b,.reel .reel-w,.place img{animation:back-plane linear both;animation-timeline:--scene;animation-range:entry 0% exit 100%}
-  .duo .ph-b{animation-name:front-plane}
-  .reel .reel-l{animation-name:left-type}
-  .reel .reel-r{animation-name:right-type}
-  .place img{animation-name:room}
-  @keyframes back-plane{from{rotate:-4deg;translate:0 8%;scale:.93}50%{rotate:0deg;translate:0 0;scale:1}to{rotate:3deg;translate:0 -4%;scale:.96}}
-  @keyframes front-plane{from{translate:0 19%;rotate:6deg}50%{translate:0 0;rotate:0deg}to{translate:0 -18%;rotate:-5deg}}
-  @keyframes left-type{from{translate:0 -40%}to{translate:0 40%}}
-  @keyframes right-type{from{translate:0 40%}to{translate:0 -40%}}
-  @keyframes room{from{scale:1.14;translate:0 -5%}to{scale:1.14;translate:0 5%}}
-  .band .ttl{animation:title-rise linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
-  @keyframes title-rise{from{transform:perspective(700px) translateY(18%) rotateX(-46deg);opacity:.5}to{transform:none;opacity:1}}
- }
-}
-@media(prefers-reduced-motion:reduce){.wordmark .edge{display:none}}
 
 /* Accesso al programma e navigazione */
 .jump-events{display:none}
@@ -648,49 +612,21 @@ body .band .ttl,.js body .band .ttl.in,.js:not(.rm) body .band .ttl{
 @media(max-width:360px){.stairs .st-glass{width:24px}.stairs .st-row{gap:6px}.stairs .st-name{font-size:21px}}
 @media(prefers-reduced-motion:reduce){.st-glass,.stairs .st-plus{transition:none}}
 
-/* Riccioli, ciliegie e raggi di luce */
-.crown,.flourish,.aperitif{pointer-events:none;display:block;height:auto;color:#eac18a}
-.crown{width:clamp(280px,28vw,510px);margin:0 auto clamp(13px,1.5vw,25px);filter:drop-shadow(0 3px 4px #1b070bcc)}
-.hero-in{width:max-content}
-.wordmark{width:clamp(460px,43vw,790px)}
-.deck{padding-block:102px 46px}
-.flourish{width:clamp(170px,19vw,286px)}
-.menu .flourish{margin:auto;flex:none}
-.how .wrap{position:relative}
-.how .flourish{position:absolute;right:var(--pad);top:3.5vw;color:var(--petrol);width:29%}
-.aperitif{color:var(--petrol);order:5;width:min(90%,420px,38vh);margin:8px 0 0}
-#drink:before,.how:before{content:"";position:absolute;pointer-events:none;inset:-13px 0 auto;height:14px;background:radial-gradient(ellipse 52% 100% at 50% 100%,var(--paper) 97%,transparent 100%) center bottom/44px 14px repeat-x}
-.how:before{background-image:radial-gradient(ellipse 52% 100% at 50% 100%,var(--ivory) 97%,transparent 100%)}
-@media(min-width:961px) and (max-height:740px){.aperitif{width:29vh}.drinks-side{gap:16px;top:88px}}
-@media(max-width:960px){
- .drinks-side{position:relative;top:auto}
- .aperitif{position:absolute;top:-18px;right:-2%;width:clamp(110px,36vw,256px);margin:0}
- .drinks-side .lead{max-width:57%}
- .locale-txt .flourish{align-self:center}
-}
-@media(max-width:740px){
- .hero-in{width:min(100%,460px)} .wordmark{width:100%}
- .deck{padding:clamp(152px,27svh,320px) var(--pad) 19px}
- .crown{width:80%;margin:0 auto 13px}
- .cover:after{background:linear-gradient(#251216dc,transparent 19%,transparent 27%,#251216da 47%,#251216 66%)}
- .how .flourish{top:12vw;width:28%}
- #drink:before,.how:before{height:10px;top:-9px;background-size:32px 10px}
-}
-@media(max-height:700px){.menu .flourish{display:none}}
-@media(prefers-reduced-motion:no-preference){
- .crown{transform:perspective(700px) translateX(calc(var(--mx,0)*7px)) rotateY(calc(var(--mx,0)*-10deg));transition:transform .32s ease-out}
- .fruit{transform-origin:270px 13px;animation:pendant 5s ease-in-out infinite alternate}
- .glint{transform-box:fill-box;transform-origin:center;animation:twinkle 2.8s ease-in-out infinite alternate}
- .glint.later{animation-delay:-2.1s}
- .beams{animation:rays 90s linear infinite}
- .sway{animation:tilt-coupe 6s ease-in-out infinite alternate}
- @keyframes pendant{from{transform:rotate(-6deg)}to{transform:rotate(7deg)}}
- @keyframes rays{to{transform:rotate(360deg)}}
- @keyframes tilt-coupe{from{transform:translateY(-3px) rotate(-6deg)}to{transform:translateY(4px) rotate(5deg)}}
- @keyframes twinkle{from{transform:scale(.62);opacity:.55}to{transform:scale(1.15);opacity:1}}
-}
+/* Bamboo – composizione essenziale */
+.band,.deck{overflow-x:clip}
+.wordmark{width:clamp(420px,40vw,745px);margin-bottom:clamp(28px,3vw,54px)}
+.hero-cta{margin-top:34px}
+.menu{background:#251216}
+.js:not(.rm) .duo .ph::after{content:none}
 @media(min-width:741px) and (max-width:1070px){
  .cover:after{background:linear-gradient(90deg,#251216fa,#251216ed 40%,#251216bb 58%,transparent 84%)}
 }
-@media(min-width:741px){.hero-in{position:relative}.crown{margin-inline:0;position:relative;left:clamp(230px,21.5vw,395px);translate:-50% 0}}
-@media(min-width:961px) and (max-height:620px){.drinks-side{position:static}}
+@media(max-width:740px){
+ .wordmark{width:94%;margin:0 auto 25px}
+ .hero-cta{margin-top:24px}
+ .deck{padding-bottom:22px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .wordmark{animation:bamboo-in .65s var(--ease)}
+ @keyframes bamboo-in{from{opacity:.55;transform:translateY(7px)}}
+}
