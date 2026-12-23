@@ -637,7 +637,8 @@ body .band .ttl,.js body .band .ttl.in,.js:not(.rm) body .band .ttl{
 /* Le locandine restano dietro ai dati aggiornati del calendario. */
 .nights .card.has-poster{background:var(--ink);color:var(--cream)}
 .has-poster .c-poster,.has-poster::before{position:absolute;inset:0;pointer-events:none}
-.has-poster .c-poster{z-index:-2;width:100%;height:100%;object-fit:cover;filter:blur(2.4px);transform:scale(1.05);user-select:none}
+.has-poster .c-poster{z-index:-2;width:100%;height:100%;object-fit:contain;filter:blur(1.8px);user-select:none}
+.has-poster .c-ambient{z-index:-3;object-fit:fill;filter:blur(15px);transform:scale(1.03);opacity:.64}
 .has-poster::before{content:"";z-index:-1;background:radial-gradient(ellipse 66% 57% at 15% 34%,#10070999 5%,transparent 86%),linear-gradient(180deg,#100709a8,#10070959 32%,#10070942 47%,#100709c9 63%,#100709ea)}
 .nights .has-poster .c-rel,.nights .card.has-poster:not(.full) .c-go{background:var(--cream);color:var(--ink)}
 .nights .has-poster.today .c-rel{background:var(--accent)}

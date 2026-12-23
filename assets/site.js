@@ -125,7 +125,13 @@ let EV = {}, CAL = {}, AV = {}, LI = {}, NIGHT = null, evState = 'loading';
 const nowRome = () => new Date(new Date().toLocaleString('en-US', {timeZone: 'Europe/Rome'}));
 const tidy = s => /[a-zà-ù]/.test(s) ? s : s.toLowerCase().replace(/(^|[\s(\-\/])([a-zà-ù])/g, (m, a, b) => a + b.toUpperCase());
 const rename = n => RENAME[String(n).trim().toLowerCase()] || n;
-const evOf = v => { if (CAL[v] && CAL[v].ev) return {name: CAL[v].ev, note: ''}; const e = EV[v]; if (!e) return null; return {name: (e.n || []).map(n => tidy(rename(n))).join(', '), note: e.t || ''}; };
+function evOf(v){
+ const e = EV[v], override = CAL[v]?.ev;
+ if (!override && !e) return null;
+ let name = override || (e.n || []).map(n => tidy(rename(n))).join(', ');
+ if (v === '2026-12-31' && /^(pizza paradise|capodanno paradiso)$/i.test(String(name).trim())) name = 'Capodanno Paradiso';
+ return {name, note: override ? '' : e.t || ''};
+}
 const extNight = v => { const e = EV[v]; return !!e && (e.n || []).some(n => NO_BOOKING_EVENTS.some(k => String(n).toLowerCase().includes(k))); };
 function isOpen(d, m){
  const v = iso(d), k = CAL[v];
@@ -171,7 +177,8 @@ const ARR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l
 // Una locandina vale solo per la data e la serata indicate.
 const posters = {
  '2026-12-23': {name: 'Bamboo Lounge', file: '2026-12-23-bamboo-lounge.webp'},
- '2026-12-24': {name: 'Bamboo Side', file: '2026-12-24-bamboo-side.webp'}
+ '2026-12-24': {name: 'Bamboo Side', file: '2026-12-24-bamboo-side.webp'},
+ '2026-12-31': {name: 'Capodanno Paradiso', file: '2026-12-31-capodanno-paradiso.webp'}
 };
 function renderNights(){
  if (evState === 'loading') {renderBill(); return;}
@@ -202,7 +209,7 @@ function renderNights(){
   else if (n.table) act = `<a class="c-go" href="${bookHref(n.v)}" data-book draggable="false" aria-label="${esc(t.cBook + ': ' + label)}">${esc(t.cBook)}${ARR}</a>` + (n.list ? `<a class="c-li" aria-label="${esc(t.cList+': '+label)}" href="${bookHref(n.v, 1)}" data-book draggable="false">${esc(t.cList)}</a>` : '');
   else act = `<a class="c-go" href="${bookHref(n.v, 1)}" data-book draggable="false" aria-label="${esc(t.cListOnly + ': ' + label)}">${esc(t.cListOnly)}${ARR}</a>`;
   return `<article class="card${hasPoster ? ' has-poster' : ''}${today ? ' today' : ''}${full ? ' full' : ''}">`
-   + (hasPoster ? `<img class="c-poster" src="/assets/img/eventi/${poster.file}" alt="" decoding="async" draggable="false">` : '')
+   + (hasPoster ? `<img class="c-poster c-ambient" src="/assets/img/eventi/${poster.file}" alt="" decoding="async" draggable="false"><img class="c-poster" src="/assets/img/eventi/${poster.file}" alt="" decoding="async" draggable="false">` : '')
    + `<div class="c-top"><span>${esc(wd)}</span>${rel ? `<span class="c-rel">${esc(rel)}</span>` : ''}</div>`
    + `<p class="c-day">${n.d.getDate()}</p><p class="c-mon">${esc(mon)}</p><div class="c-cut" aria-hidden="true"></div>`
    + `<h3 class="c-ev${name ? '' : ' none'}${(e && e.name) || !name ? ' fmt' : ''}">${esc(name || t.noEvent)}</h3>${note ? `<p class="c-note">${esc(note)}</p>` : ''}`
