@@ -647,3 +647,50 @@ body .band .ttl,.js body .band .ttl.in,.js:not(.rm) body .band .ttl{
 }
 @media(max-width:360px){.stairs .st-glass{width:24px}.stairs .st-row{gap:6px}.stairs .st-name{font-size:21px}}
 @media(prefers-reduced-motion:reduce){.st-glass,.stairs .st-plus{transition:none}}
+
+/* Riccioli, ciliegie e raggi di luce */
+.crown,.flourish,.aperitif{pointer-events:none;display:block;height:auto;color:#eac18a}
+.crown{width:clamp(280px,28vw,510px);margin:0 auto clamp(13px,1.5vw,25px);filter:drop-shadow(0 3px 4px #1b070bcc)}
+.hero-in{width:max-content}
+.wordmark{width:clamp(460px,43vw,790px)}
+.deck{padding-block:102px 46px}
+.flourish{width:clamp(170px,19vw,286px)}
+.menu .flourish{margin:auto;flex:none}
+.how .wrap{position:relative}
+.how .flourish{position:absolute;right:var(--pad);top:3.5vw;color:var(--petrol);width:29%}
+.aperitif{color:var(--petrol);order:5;width:min(90%,420px,38vh);margin:8px 0 0}
+#drink:before,.how:before{content:"";position:absolute;pointer-events:none;inset:-13px 0 auto;height:14px;background:radial-gradient(ellipse 52% 100% at 50% 100%,var(--paper) 97%,transparent 100%) center bottom/44px 14px repeat-x}
+.how:before{background-image:radial-gradient(ellipse 52% 100% at 50% 100%,var(--ivory) 97%,transparent 100%)}
+@media(min-width:961px) and (max-height:740px){.aperitif{width:29vh}.drinks-side{gap:16px;top:88px}}
+@media(max-width:960px){
+ .drinks-side{position:relative;top:auto}
+ .aperitif{position:absolute;top:-18px;right:-2%;width:clamp(110px,36vw,256px);margin:0}
+ .drinks-side .lead{max-width:57%}
+ .locale-txt .flourish{align-self:center}
+}
+@media(max-width:740px){
+ .hero-in{width:min(100%,460px)} .wordmark{width:100%}
+ .deck{padding:clamp(152px,27svh,320px) var(--pad) 19px}
+ .crown{width:80%;margin:0 auto 13px}
+ .cover:after{background:linear-gradient(#251216dc,transparent 19%,transparent 27%,#251216da 47%,#251216 66%)}
+ .how .flourish{top:12vw;width:28%}
+ #drink:before,.how:before{height:10px;top:-9px;background-size:32px 10px}
+}
+@media(max-height:700px){.menu .flourish{display:none}}
+@media(prefers-reduced-motion:no-preference){
+ .crown{transform:perspective(700px) translateX(calc(var(--mx,0)*7px)) rotateY(calc(var(--mx,0)*-10deg));transition:transform .32s ease-out}
+ .fruit{transform-origin:270px 13px;animation:pendant 5s ease-in-out infinite alternate}
+ .glint{transform-box:fill-box;transform-origin:center;animation:twinkle 2.8s ease-in-out infinite alternate}
+ .glint.later{animation-delay:-2.1s}
+ .beams{animation:rays 90s linear infinite}
+ .sway{animation:tilt-coupe 6s ease-in-out infinite alternate}
+ @keyframes pendant{from{transform:rotate(-6deg)}to{transform:rotate(7deg)}}
+ @keyframes rays{to{transform:rotate(360deg)}}
+ @keyframes tilt-coupe{from{transform:translateY(-3px) rotate(-6deg)}to{transform:translateY(4px) rotate(5deg)}}
+ @keyframes twinkle{from{transform:scale(.62);opacity:.55}to{transform:scale(1.15);opacity:1}}
+}
+@media(min-width:741px) and (max-width:1070px){
+ .cover:after{background:linear-gradient(90deg,#251216fa,#251216ed 40%,#251216bb 58%,transparent 84%)}
+}
+@media(min-width:741px){.hero-in{position:relative}.crown{margin-inline:0;position:relative;left:clamp(230px,21.5vw,395px);translate:-50% 0}}
+@media(min-width:961px) and (max-height:620px){.drinks-side{position:static}}
