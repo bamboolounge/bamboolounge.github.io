@@ -168,6 +168,11 @@ function relLabel(d){
  return diff === 0 ? T[lang].tonight : diff === 1 ? T[lang].tomorrow : '';
 }
 const ARR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+// Una locandina vale solo per la data e la serata indicate.
+const posters = {
+ '2026-12-23': {name: 'Bamboo Lounge', file: '2026-12-23-bamboo-lounge.webp'},
+ '2026-12-24': {name: 'Bamboo Side', file: '2026-12-24-bamboo-side.webp'}
+};
 function renderNights(){
  if (evState === 'loading') {renderBill(); return;}
  const t = T[lang], ns = evState==='err' ? [] : nightsList(SHOW_NIGHTS);
@@ -185,6 +190,8 @@ function renderNights(){
  $('#slider').innerHTML = ns.map(n => {
   const e = evOf(n.v), rel = relLabel(n.d), today = rel === t.tonight;
   const name = e && (e.name || e.note), note = e && e.name && e.note ? e.note : '';
+  const poster = posters[n.v];
+  const hasPoster = poster && String(name || t.noEvent).trim().toLowerCase() === poster.name.toLowerCase();
   const wd = cap(n.d.toLocaleDateString(t.locale, {weekday: 'long'}));
   const mon = cap(n.d.toLocaleDateString(t.locale, {month: 'long'}));
   const st = n.s === 'Solo lista' ? t.onlyList : n.s === 'Solo tavoli' ? t.onlyTables : !n.table && n.list && isOpen(n.d, 'table') && n.v >= iso(firstNight('table')) ? t.tablesOut : '';
@@ -194,7 +201,9 @@ function renderNights(){
   if (full) act = `<span class="c-go">${esc(t.soldout)}</span>`;
   else if (n.table) act = `<a class="c-go" href="${bookHref(n.v)}" data-book draggable="false" aria-label="${esc(t.cBook + ': ' + label)}">${esc(t.cBook)}${ARR}</a>` + (n.list ? `<a class="c-li" aria-label="${esc(t.cList+': '+label)}" href="${bookHref(n.v, 1)}" data-book draggable="false">${esc(t.cList)}</a>` : '');
   else act = `<a class="c-go" href="${bookHref(n.v, 1)}" data-book draggable="false" aria-label="${esc(t.cListOnly + ': ' + label)}">${esc(t.cListOnly)}${ARR}</a>`;
-  return `<article class="card${today ? ' today' : ''}${full ? ' full' : ''}"><div class="c-top"><span>${esc(wd)}</span>${rel ? `<span class="c-rel">${esc(rel)}</span>` : ''}</div>`
+  return `<article class="card${hasPoster ? ' has-poster' : ''}${today ? ' today' : ''}${full ? ' full' : ''}">`
+   + (hasPoster ? `<img class="c-poster" src="/assets/img/eventi/${poster.file}" alt="" decoding="async" draggable="false">` : '')
+   + `<div class="c-top"><span>${esc(wd)}</span>${rel ? `<span class="c-rel">${esc(rel)}</span>` : ''}</div>`
    + `<p class="c-day">${n.d.getDate()}</p><p class="c-mon">${esc(mon)}</p><div class="c-cut" aria-hidden="true"></div>`
    + `<h3 class="c-ev${name ? '' : ' none'}${(e && e.name) || !name ? ' fmt' : ''}">${esc(name || t.noEvent)}</h3>${note ? `<p class="c-note">${esc(note)}</p>` : ''}`
    + `${st || full ? `<p class="c-st">${esc(full ? t.soldout : st)}</p>` : ''}<div class="c-act">${act}</div></article>`;

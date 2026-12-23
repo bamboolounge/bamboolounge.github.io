@@ -633,3 +633,14 @@ body .band .ttl,.js body .band .ttl.in,.js:not(.rm) body .band .ttl{
 
 .bartender{width:100%;height:clamp(190px,32vh,385px);object-fit:cover;object-position:50% 24%;border-radius:8px}
 @media(max-width:720px){.drinks{padding-block:46px}.drinks-side{gap:16px}.bartender{height:64vw}}
+
+/* Le locandine restano dietro ai dati aggiornati del calendario. */
+.nights .card.has-poster{background:var(--ink);color:var(--cream)}
+.has-poster .c-poster,.has-poster::before{position:absolute;inset:0;pointer-events:none}
+.has-poster .c-poster{z-index:-2;width:100%;height:100%;object-fit:cover;filter:blur(2.4px);transform:scale(1.05);user-select:none}
+.has-poster::before{content:"";z-index:-1;background:radial-gradient(ellipse 66% 57% at 15% 34%,#10070999 5%,transparent 86%),linear-gradient(180deg,#100709a8,#10070959 32%,#10070942 47%,#100709c9 63%,#100709ea)}
+.nights .has-poster .c-rel,.nights .card.has-poster:not(.full) .c-go{background:var(--cream);color:var(--ink)}
+.nights .has-poster.today .c-rel{background:var(--accent)}
+.nights .has-poster .c-li,.nights .has-poster .c-ev.none,.nights .has-poster .c-note{color:inherit}
+.nights .has-poster .c-cut,.has-poster .c-st{border-color:#fff6e87a}
+.has-poster :focus-visible{outline-color:var(--cream)}
