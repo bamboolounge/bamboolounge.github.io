@@ -138,8 +138,16 @@ function isOpen(d, m){
  if (k && k.s) return k.s === 'Aperta' || (k.s === 'Solo lista' && m !== 'table') || (k.s === 'Solo tavoli' && m !== 'list');
  return OPEN_DAYS.includes(d.getDay()) && !CLOSED.includes(v) && !extNight(v);
 }
+// Solo per la serata del 26, fino alle 02:00 di Bologna.
+const extendedNight = '2026-12-26';
+function eventDay(n){
+ const d = new Date(n.getFullYear(), n.getMonth(), n.getDate());
+ if (iso(n) === '2026-12-27' && n.getHours() < 2) d.setDate(d.getDate()-1);
+ return d;
+}
 function firstNight(m){
- const n = nowRome(), d = new Date(n.getFullYear(), n.getMonth(), n.getDate());
+ const n = nowRome(), d = eventDay(n);
+ if (iso(d) === extendedNight) return d;
  if (n.getHours() < 6) return d;
  const [h, mm] = (m === 'table' ? SAME_DAY_UNTIL : LIST_SAME_DAY_UNTIL).split(':').map(Number);
  if (n.getHours() * 60 + n.getMinutes() >= h * 60 + mm) d.setDate(d.getDate() + 1);
@@ -148,6 +156,13 @@ function firstNight(m){
 const ord = tm => { const [h, m] = tm.split(':').map(Number); return (h < 6 ? h + 24 : h) * 60 + m; };
 function slotsFor(v){
  const n = nowRome();
+ if (v === extendedNight) {
+  const slots = TIMES.concat(['00:30','01:00','01:30','01:45','01:59']);
+  const day = iso(eventDay(n));
+  if (day !== extendedNight) return day < extendedNight ? slots : [];
+  const minute = (iso(n) === extendedNight ? 0 : 1440) + n.getHours()*60 + n.getMinutes();
+  return slots.filter(tm => ord(tm) >= minute);
+ }
  if (n.getHours() < 6 || v !== iso(n)) return TIMES;
  const lim = n.getHours() * 60 + n.getMinutes() + 30;
  return TIMES.filter(tm => ord(tm) >= lim);
@@ -168,7 +183,7 @@ function nightsList(count){
 }
 const bookHref = (v, m) => BOOK + '?' + (m ? 'm=lista&' : '') + 'd=' + v;
 function relLabel(d){
- const n = nowRome(), t0 = new Date(n.getFullYear(), n.getMonth(), n.getDate());
+ const n = nowRome(), t0 = eventDay(n);
  // Le etichette della home e del modulo seguono la data civile di Bologna.
  const diff = Math.round((d - t0) / 864e5);
  return diff === 0 ? T[lang].tonight : diff === 1 ? T[lang].tomorrow : '';
