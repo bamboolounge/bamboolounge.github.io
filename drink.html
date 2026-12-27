@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-3pDKxzHY48uS+iy6A6his78c9WU719qUuuTgQFm128w=' 'sha256-wBJAZGVrBpDiCBiR7pafAc7Sa2h0CdPdUXFxXa86tFs='; worker-src 'none'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self'; connect-src 'none'; frame-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-3pDKxzHY48uS+iy6A6his78c9WU719qUuuTgQFm128w=' 'sha256-rHTNAgwFIo++YqqpS1zor+t3GijWkpuod9llBcKSmi0='; worker-src 'none'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self'; connect-src 'none'; frame-src 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Drink list · Cocktail, vini e birre a Bologna | Bamboo Lounge</title>
@@ -133,6 +133,19 @@ h1 em{display:block;margin-left:.86em}
 [data-bamboo=list] .category-index a:hover,[data-bamboo=list] .category-index a:focus-visible{background:#fff6e81c;border-color:#fff6e87a}
 [data-bamboo=list] #menu section+section{padding-top:32px}
 @media(max-width:600px){[data-bamboo=list] .category-index>div{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<style>
+[data-bamboo=list] .drink-allergens{margin:0;max-width:100%}
+[data-bamboo=list] .drink-allergens summary{display:inline-flex;align-items:center;gap:8px;list-style:none;padding:0 10px;min-height:44px;font-size:13px;font-weight:550;color:#fff6e8df;border:1px solid #fff6e830;border-radius:12px;background:#fff6e808;box-shadow:none;cursor:pointer;line-height:1.35}
+[data-bamboo=list] .drink-allergens summary::-webkit-details-marker{display:none}
+[data-bamboo=list] .drink-allergens summary::marker{content:""}
+[data-bamboo=list] .drink-allergens summary:focus-visible{outline:2px solid #e7c89e;outline-offset:3px}
+[data-bamboo=list] .drink-allergens[open] summary{background:#fff6e814;border-color:#fff6e85c}
+[data-bamboo=list] .allergen-chevron{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+[data-bamboo=list] .drink-allergens[open] .allergen-chevron{transform:rotate(180deg)}
+[data-bamboo=list] .drink-allergens ol{margin:6px 0 0;padding:10px 12px 10px 34px;border-radius:12px;border:1px solid #fff6e825;background:#fff6e80a;color:#fff6e8;font-size:13px;line-height:1.5}
+[data-bamboo=list] .drink-allergens ol li{padding:3px 0;border:0;background:none;box-shadow:none}
+@media(prefers-reduced-motion:no-preference){[data-bamboo=list] .allergen-chevron{transition:transform .18s ease-out}[data-bamboo=list] .drink-allergens[open] ol{animation:allergen-fade .2s ease-out}@keyframes allergen-fade{from{opacity:0}to{opacity:1}}}
 </style>
 </head>
 <body data-bamboo="list">
@@ -380,7 +393,7 @@ function render(){
   const pr = (v, cls, lbl) => `<span class="${cls}">${c.lab ? `<small>${lbl}</small> ` : ''}${price(v, lang)}</span>`;
   const lis = c.items.map(i => {
    const [n, d] = i[lang];
-   const al = i.a.length ? `<span>${t.alg}: ${i.a.join(', ')}</span>` : '';
+   const al = i.a.length ? `<details class="drink-allergens"><summary>${esc(t.alg)}: ${i.a.join(', ')}<svg class="allergen-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary><ol>${i.a.map(code => `<li value="${code}">${esc(D.allergens[lang][code-1])}</li>`).join('')}</ol></details>` : '';
    const na = i.na ? `<span class="na">${t.na}</span>` : '';
    const main = i.p == null && i.pc == null ? '<span class="p"><small>' + (lang === 'it' ? 'Chiedi al banco' : 'Ask at the bar') + '</small></span>' : i.p != null ? pr(i.p, 'p', t.pb) : pr(i.pc, 'p', t.pc), glass = i.p != null && i.pc != null ? pr(i.pc, 'pc', t.pc) : '';
    return `<li><div class="row"><span class="n">${esc(n)}</span>${main}</div><div class="row2"><p class="d">${esc(d)}</p>${glass}</div>${(al||na) ? `<div class="m">${na}${al}</div>` : ''}</li>`;
