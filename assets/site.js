@@ -328,7 +328,7 @@ const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.
 function watchReveal(){ $$('[data-r], .ttl, .stairs, .steps, .foot-logo').forEach(el => io ? io.observe(el) : el.classList.add('in')); }
 
 /* Layout e aggiornamenti durante lo scorrimento. */
-const top=$('#top');
+const top=$('#top'), heroDeck=$('.deck');
 let vh=innerHeight, lastY=-1, queued=false;
 function measure(){
  vh = innerHeight;
@@ -342,6 +342,11 @@ function loop(t){
  if (lastY !== window.scrollY){
   lastY=window.scrollY;
   top.classList.toggle('solid',lastY>36);
+  if (!reduce && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+   const rootHeight = Math.max(1, document.documentElement.scrollHeight - vh);
+   top.style.setProperty('--bb-progress', Math.max(0,Math.min(1,lastY/rootHeight)).toFixed(4));
+   if(lastY < vh*1.2) heroDeck?.style.setProperty('--bb-scroll-y', Math.min(20,Math.max(0,lastY)*.045).toFixed(2)+'px');
+  }
   parTick();
  }
 }
@@ -450,9 +455,13 @@ if (portal && !reduce && matchMedia('(hover:hover) and (pointer:fine)').matches)
   portal.style.setProperty('--beam', (50 + x * 34) + '%');
   portal.style.setProperty('--dx', (x * 5).toFixed(2) + 'px');
   portal.style.setProperty('--dy', (y * 3).toFixed(2) + 'px');
+  deck.style.setProperty('--bb-hx',(x*7).toFixed(2)+'px');
+  deck.style.setProperty('--bb-hy',(y*4).toFixed(2)+'px');
+  deck.style.setProperty('--bb-lx',(78+x*12).toFixed(1)+'%');
+  deck.style.setProperty('--bb-ly',(25+y*14).toFixed(1)+'%');
  };
  deck.addEventListener('pointermove', e => {
-  if (e.pointerType === 'touch') return;
+  if (e.pointerType === 'touch' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const r = deck.getBoundingClientRect();
   x = ((e.clientX-r.left)/r.width - .5)*2;
   y = ((e.clientY-r.top)/r.height - .5)*2;
@@ -461,6 +470,31 @@ if (portal && !reduce && matchMedia('(hover:hover) and (pointer:fine)').matches)
  deck.addEventListener('pointerleave', () => {x = y = 0; if (!pending) pending = requestAnimationFrame(paint);});
 }
 
+/* Lightweight pointer depth on the existing event carousel; no click or drag interception. */
+if (!reduce && matchMedia('(hover:hover) and (pointer:fine)').matches && slider) {
+ let activeCard=null, pointerFrame=0, px=0, py=0;
+ const clearCard=()=>{if(activeCard){activeCard.style.removeProperty('--bb-rx');activeCard.style.removeProperty('--bb-ry');activeCard=null;}};
+ slider.addEventListener('pointermove',e=>{
+  if(e.pointerType==='touch'||e.buttons||slider.classList.contains('drag')||matchMedia('(prefers-reduced-motion: reduce)').matches){clearCard();return;}
+  const card=e.target.closest('.card:not(.skel)');
+  if(card!==activeCard){clearCard();activeCard=card;}
+  if(!activeCard)return;
+  px=e.clientX;py=e.clientY;
+  if(!pointerFrame)pointerFrame=requestAnimationFrame(()=>{
+   pointerFrame=0;
+   if(!activeCard||!activeCard.isConnected)return;
+   const r=activeCard.getBoundingClientRect();
+   if(!r.width||!r.height)return;
+   const x=Math.max(-1,Math.min(1,(px-r.left)/r.width*2-1));
+   const y=Math.max(-1,Math.min(1,(py-r.top)/r.height*2-1));
+   activeCard.style.setProperty('--bb-rx',(-y*3).toFixed(2)+'deg');
+   activeCard.style.setProperty('--bb-ry',(x*3).toFixed(2)+'deg');
+  });
+ },{passive:true});
+ slider.addEventListener('pointerleave',clearCard,{passive:true});
+ slider.addEventListener('pointerdown',clearCard,{passive:true});
+}
+ 
 /* ---------- prenotazione: su computer si apre di lato senza lasciare il sito, sul telefono la pagina intera ---------- */
 const drawer = $('#drawer'), frame = $('#bookFrame');
 const useDrawer = () => matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)').matches;
