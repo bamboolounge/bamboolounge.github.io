@@ -124,6 +124,16 @@ h1 em{display:block;margin-left:.86em}
 [data-bamboo=list] #stage>path[d^="M9 199V90"]{display:none!important}
 </style>
 <link rel="stylesheet" href="/assets/bamboo-liquid.css?v=20261227g">
+<style>
+[data-bamboo=list] .category-index{padding:21px 0 7px;border-bottom:1px solid #fff6e82a}
+[data-bamboo=list] .category-index[hidden]{display:none}
+[data-bamboo=list] .category-index h2{font-size:12px;line-height:1.4;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#fff6e8c9;margin:0 0 12px}
+[data-bamboo=list] .category-index>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;padding-bottom:15px}
+[data-bamboo=list] .category-index a{min-width:0;min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px 5px;line-height:1.2;font-size:13px;font-weight:600;text-decoration:none;color:#fff6e8;border:1px solid #fff6e833;border-radius:12px;background:linear-gradient(135deg,#fff6e80d,#fff6e803);box-shadow:none}
+[data-bamboo=list] .category-index a:hover,[data-bamboo=list] .category-index a:focus-visible{background:#fff6e81c;border-color:#fff6e87a}
+[data-bamboo=list] #menu section+section{padding-top:32px}
+@media(max-width:600px){[data-bamboo=list] .category-index>div{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
 </head>
 <body data-bamboo="list">
 <svg class="defs" aria-hidden="true" focusable="false">
@@ -158,6 +168,7 @@ h1 em{display:block;margin-left:.86em}
 <main>
  <p id="empty" role="status" hidden></p>
  <p class="note" id="sample" hidden></p>
+ <nav id="categoryIndex" class="category-index" aria-labelledby="categoryIndexTitle"><h2 id="categoryIndexTitle">Categorie</h2><div></div></nav>
  <div id="menu"></div>
 </main>
 
@@ -169,7 +180,7 @@ h1 em{display:block;margin-left:.86em}
  <p><span class="fmt">Bamboo Lounge Bistrot</span> · Via Alfredo Testoni 5/A, 40123 Bologna<br><span class="keep">BESTIA S.r.l. · P.IVA 03804601205</span></p>
 </div></footer>
 
-<script src="/assets/drinks.js?v=20261227-dirty14"></script>
+<script src="/assets/drinks.js?v=20261227-menu14"></script>
 <script>
 {
 const D = window.BAMBOO_DRINKS || {menu: [], allergens: {it: [], en: []}};
@@ -377,5 +388,6 @@ render();
 try { if (location.hash) { const el = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el) el.scrollIntoView(); } } catch(e) {}
 }
 </script>
+<script src="/assets/drink-index.js?v=20261227-menu14"></script>
 </body>
 </html>
