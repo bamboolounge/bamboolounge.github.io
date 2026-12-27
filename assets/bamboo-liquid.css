@@ -1,0 +1,150 @@
+/* Bamboo — Liquid: atmospheric depth, restrained translucency, no extruded edges. */
+[data-bamboo]{
+ --bb-rise:0 3px 14px #48121c0b;
+ --bb-raised:0 5px 20px #21070e25;
+ --bb-paper:linear-gradient(145deg,#fffdfaeb,#fff6e8a6);
+ --bb-wine-surface:linear-gradient(145deg,#6a303e,#481923 58%,#30171d);
+ --bb-glass-light:linear-gradient(145deg,#fffdf5f0,#f6eee1cf);
+ --bb-glass-dark:linear-gradient(135deg,#47212ce8,#251216ee);
+ --bb-glass-edge:#fff6e826;
+ --bb-soft-shadow:0 8px 26px #25121612;
+}
+[data-bamboo] :is(button,a):focus-visible{outline-offset:3px}
+[data-bamboo=lounge] .deck .vault,[data-bamboo=booking] .land-mid::before,[data-bamboo=list] #stage>path[d^="M9 199V90"]{display:none!important}
+[data-bamboo=lounge] .wordmark svg,[data-bamboo=list] .logo,[data-bamboo=pass] .top svg{filter:none}
+[data-bamboo=lounge] .top.solid{background:#251216f5;border-bottom:1px solid #fff6e81f;box-shadow:0 5px 20px #10040920}
+[data-bamboo=lounge] :is(.top .book,.hero-cta .pill.ivory){
+ background:#fff6e8ee;border-color:#fff6e8a0;box-shadow:0 4px 16px #10040922
+}
+[data-bamboo=lounge] .hero-cta .pill.line{background:#25121678;border-color:#fff6e863;box-shadow:none}
+[data-bamboo=lounge] .hero-cta .pill.line:hover{background:#fff6e8;color:#251216}
+[data-bamboo=lounge] .playbill{box-shadow:0 -1px #fff6e820,0 -8px 28px #10040916}
+[data-bamboo=lounge] .nights .card:not(.skel){
+ border-color:#fff6e82b;box-shadow:0 8px 25px #10040930
+}
+[data-bamboo=lounge] .nights .card:not(.has-poster,.skel){background-image:linear-gradient(130deg,#ffffff5c,transparent 65%)}
+[data-bamboo=lounge] .nights .card:not(.has-poster,.skel)::before{display:none}
+[data-bamboo=lounge] .nights .card.has-poster{border-color:#fff6e83d}
+[data-bamboo=lounge] .how .steps li{
+ border:1px solid #fff6e82b;border-radius:14px!important;
+ background-image:linear-gradient(150deg,#fff6e815,transparent 65%);box-shadow:0 7px 22px #48121c1c
+}
+[data-bamboo=lounge] .steps .step-number{text-shadow:none}
+[data-bamboo=lounge] .how-cta .pill.petrol{box-shadow:0 5px 18px #48121c22}
+[data-bamboo=lounge] .duo .ph,[data-bamboo=lounge] .drinks .bartender{outline:none;box-shadow:0 10px 32px #17080b24}
+[data-bamboo=lounge] .drawer-panel{box-shadow:-12px 0 42px #10040940;border-left:1px solid #fff6e82b}
+[data-bamboo=lounge] .reel .reel-frame{outline-color:#fff6e82c;box-shadow:0 12px 36px #10040935}
+[data-bamboo=booking] .land{
+ background:radial-gradient(ellipse at 50% 30%,#78374635,transparent 60%),#251216
+}
+[data-bamboo=booking] .land .logo{filter:none}
+[data-bamboo=booking] .land .cta{background:#fff6e8ed;box-shadow:0 5px 22px #10040923}
+[data-bamboo=booking] .land .cta2{background:#fff6e80d;box-shadow:none;border-color:#fff6e865}
+[data-bamboo=booking] .bar{background:#fff6e8f5;box-shadow:0 4px 18px #48121c10}
+[data-bamboo=booking] .prog-bar{height:3px}
+[data-bamboo=booking] .prog-bar i{height:3px;box-shadow:none}
+[data-bamboo=booking] .step .night:not(.full),
+[data-bamboo=booking] .step .tile:not(:disabled),
+[data-bamboo=booking] .step .slot:not(.full) span,
+[data-bamboo=booking] .step .count{background:var(--bb-paper);border-color:#48121c26;box-shadow:var(--bb-rise)}
+[data-bamboo=booking] .step .night:not(.full):has(input:checked),
+[data-bamboo=booking] .step .tile[aria-checked=true],
+[data-bamboo=booking] .step .slot input:checked+span{
+ background:var(--bb-wine-surface);border-color:#48121c;box-shadow:none;color:#fff6e8
+}
+[data-bamboo=booking] .step .go:not(:disabled){box-shadow:0 5px 20px #48121c22}
+[data-bamboo=booking] .step .f :is(input,textarea,select){background:#fffdf9;border-color:#48121c36;box-shadow:none}
+[data-bamboo=booking] .step .f [aria-invalid=true]{border-color:var(--err)}
+[data-bamboo=booking] .step .f :is(input,textarea,select):focus{box-shadow:0 0 0 3px #8c4a4324}
+[data-bamboo=booking] .done .ticket{box-shadow:0 12px 30px #48121c24}
+[data-bamboo=staff] .hero{background:radial-gradient(ellipse at 85% 15%,#9b48552e,transparent 58%),#251216;box-shadow:0 7px 22px #48121c17}
+[data-bamboo=staff] .hero .gauge{box-shadow:0 0 0 1px #fff6e825,0 6px 20px #10040932}
+[data-bamboo=staff] .gauge .inlay{box-shadow:inset 0 1px #fff2}
+[data-bamboo=staff] .hero .minis div{background:linear-gradient(135deg,#ffffff12,#ffffff06);border-color:#fff6e827;box-shadow:none}
+[data-bamboo=staff] .hero .minis b{text-shadow:none}
+[data-bamboo=staff] :is(.kpi,.stat,.card,.nightTools,.chart,.kpi4>div){border-color:#48121c1c;box-shadow:0 3px 14px #48121c09}
+[data-bamboo=staff] .stat+.stat{border-left-color:#48121c1c}
+[data-bamboo=staff] .stat.full{border-color:var(--red)}
+[data-bamboo=staff] .money{background:var(--bb-wine-surface);box-shadow:0 8px 25px #48121c1b;border-color:#fff6e825}
+[data-bamboo=staff] .money :is(.kpi,.stat,.chart){background:#ffffff0b;border-color:#fff6e824;box-shadow:none}
+[data-bamboo=staff] .rows .row{background:#fffdfa9e;border-color:#48121c17;box-shadow:none}
+[data-bamboo=staff] .st{box-shadow:none}
+[data-bamboo=staff] :is(.seg,.tabs2){background:#48121c0d;box-shadow:none;border:1px solid #48121c10}
+[data-bamboo=staff] .seg button[aria-pressed=true],[data-bamboo=staff] .tabs2 a[aria-current=page]{box-shadow:0 2px 9px #48121c18}
+[data-bamboo=staff] .rail{background:#251216;box-shadow:1px 0 #fff6e81a}
+[data-bamboo=staff] .rail nav a[aria-current=page]{background:#fff6e8f0;box-shadow:none}
+[data-bamboo=staff] .bar{background:#251216f5;box-shadow:0 -5px 20px #48121c1c;border-top:1px solid #fff6e82b}
+[data-bamboo=staff] .bar a[aria-current=page]{background:#fff6e814;box-shadow:inset 0 1px #e7c89e80}
+[data-bamboo=staff] .bar a[aria-current=page] svg{filter:none}
+[data-bamboo=staff] .btn:not(.ghost,.danger,.armed):not(:disabled){box-shadow:0 4px 15px #48121c18}
+[data-bamboo=staff] :is(.field,.search,.nightSearch) :is(input,select,textarea){box-shadow:none}
+[data-bamboo=staff] .sheet>div{background:#f6eee1fa;border-color:#fff6e86b;box-shadow:0 -10px 40px #10040935}
+[data-bamboo=staff] .toast{box-shadow:0 5px 20px #10040930}
+[data-bamboo=staff] .alcove .inlay{transform:none;box-shadow:0 8px 25px #10040924,inset 0 0 0 1px #e7c89e35;border-radius:16px}
+[data-bamboo=staff] .alcove .bambooLogo,[data-bamboo=staff] .lock .bambooLogo{filter:none}
+[data-bamboo=gate] header{background:#30171d;box-shadow:0 4px 16px #48121c16}
+[data-bamboo=gate] #check{background:#fffdfab0;border-color:#48121c20;box-shadow:none}
+[data-bamboo=gate] #check input{box-shadow:none}
+[data-bamboo=gate] #scan,[data-bamboo=gate] .primary{box-shadow:0 4px 14px #48121c1b}
+[data-bamboo=gate] #reader{box-shadow:0 6px 20px #48121c16}
+[data-bamboo=gate] #feedback{box-shadow:none}
+[data-bamboo=gate] nav{background:#48121c0d;box-shadow:none}
+[data-bamboo=gate] nav button[aria-pressed=true]{box-shadow:none}
+[data-bamboo=gate] #rows li{background:#fffdfaaf;border-color:#48121c19;box-shadow:none}
+[data-bamboo=list] .hero{background:radial-gradient(ellipse at 60% 65%,#8c40502e,transparent 64%),#251216}
+[data-bamboo=list] .stage,[data-bamboo=list] .stage g{filter:none}
+[data-bamboo=list] .bar{background:#30141ef5;border-block:1px solid #fff6e81f;box-shadow:0 5px 18px #10040925}
+[data-bamboo=list] .cats a.on{background:#fff6e8e8;color:#48121c;border-color:#fff6e88a;box-shadow:inset 0 1px #ffffff90}
+[data-bamboo=list] .cats a:active{transform:none;box-shadow:none}
+[data-bamboo=list] main section>ul>li{background:transparent;box-shadow:none}
+[data-bamboo=list] .ch{background:linear-gradient(135deg,#fff6e809,transparent);border-color:#fff6e82e;box-shadow:none}
+[data-bamboo=list] .p{text-shadow:none}
+[data-bamboo=pass] .tk{border-color:#fff6e86b;box-shadow:0 12px 36px #10040938}
+[data-bamboo=pass] .tk section:first-child{background:linear-gradient(135deg,#fffaf2,#f4e8d8)}
+[data-bamboo=pass] .qr{background:#fff;box-shadow:none;border-color:#48121c19}
+[data-bamboo=pass] .qr svg{filter:none;transform:none}
+[data-bamboo=pass] .btn.gw{box-shadow:none}
+/* Frost only navigational and modal surfaces; never apply to lists, QR or camera. */
+@supports ((-webkit-backdrop-filter:blur(12px)) or (backdrop-filter:blur(12px))){
+ [data-bamboo=lounge] .top.solid,[data-bamboo=staff] .bar,[data-bamboo=list] .bar{
+  background:#251216dc;-webkit-backdrop-filter:blur(14px) saturate(115%);backdrop-filter:blur(14px) saturate(115%)
+ }
+ [data-bamboo=booking] .bar{
+  background:#fff6e8d9;-webkit-backdrop-filter:blur(12px) saturate(110%);backdrop-filter:blur(12px) saturate(110%)
+ }
+ [data-bamboo=lounge] .hero-cta .pill.line{
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)
+ }
+ [data-bamboo=staff] .sheet>div{
+  background:#f6eee1ee;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)
+ }
+}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes bb-pop-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+ @keyframes bb-sheet-in{from{opacity:.25;transform:translateY(12px)}to{opacity:1;transform:none}}
+ @keyframes bb-status-in{from{opacity:0;translate:0 2px}to{opacity:1;translate:0 0}}
+ @keyframes bb-step-forward{from{opacity:0;transform:translateX(5px)}to{opacity:1;transform:none}}
+ @keyframes bb-step-back{from{opacity:0;transform:translateX(-5px)}to{opacity:1;transform:none}}
+ [data-bamboo=lounge] .how .steps.in li{animation:bb-pop-in .48s calc(var(--i)*.07s) ease-out both}
+ [data-bamboo=booking] .step.in,[data-bamboo=booking] .step.back-in{animation-duration:.26s}
+ [data-bamboo] :is(.btn,.pill,.cta,.tile,.slot span,.row,.stat,.kpi,.night,.cats a){transition:background-color .22s,color .22s,border-color .22s,box-shadow .22s,opacity .22s}
+ [data-bamboo=staff] :is(.btn,.row,.pill):not(:disabled):active,
+ [data-bamboo=gate] button:not(:disabled):active,
+ [data-bamboo=lounge] .how-cta .pill:active,
+ [data-bamboo=booking] .step .go:not(:disabled):active,
+ [data-bamboo=booking] .step .tile:not(:disabled):active,
+ [data-bamboo=booking] .step .slot input:not(:disabled):active+span,
+ [data-bamboo=booking] .step .night:not(.full):has(input:active){transform:none;opacity:.85}
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ [data-bamboo=lounge] .nights .slider.in:not(.drag) .card:not(.skel):hover{transform:translateY(-2px);box-shadow:0 10px 25px #10040932}
+ [data-bamboo=lounge] .nights .slider.in:not(.drag) .card.has-poster:hover .c-poster{scale:1.015}
+ [data-bamboo=lounge] .how .steps li:hover{translate:none}
+ [data-bamboo=lounge] .hero-cta .pill.ivory:hover,[data-bamboo=lounge] .top .book:hover,[data-bamboo=booking] .land .cta:hover{transform:none;box-shadow:0 5px 16px #10040920}
+ [data-bamboo=staff] .rows .row:not(.off):hover,[data-bamboo=staff] .kpi:hover,
+ [data-bamboo=booking] .step .night:not(.full):not(:has(input:checked)):hover,
+ [data-bamboo=booking] .step .tile:not(:disabled):not([aria-checked=true]):hover{transform:none;box-shadow:0 5px 15px #48121c10}
+}
+@media(prefers-reduced-motion:reduce){
+ [data-bamboo] *,[data-bamboo] *::before,[data-bamboo] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
