@@ -2,7 +2,7 @@
    Per cambiare drink, prezzi o allergeni si modifica solo questo file.
    Prezzi in euro: p = prezzo (nei vini: bottiglia), pc = calice. a = numeri allergeni (legenda sotto), na:true = analcolico.
    Nelle sezioni con lab:true i prezzi hanno la scritta bottiglia / calice. Un vino solo al calice ha pc e niente p.
-   glass = disegno del bicchiere: long, rocks, wine, coupe, flute, white, red, beer, bottle. */
+   glass = disegno del bicchiere: long, rocks, wine, coupe, flute, white, red, beer, bottle, hurricane, sour. */
 window.BAMBOO_DRINKS = {
 menu: [
  {id:'cocktail', glass:'coupe', it:"Martini & Up", en:"Martini & Up", items:[
@@ -36,7 +36,7 @@ menu: [
   {it:["Vodka Lemon", "Vodka, lemon soda, limone"], en:["Vodka Lemon", "Vodka, lemon soda, lemon"], p:10, a:[]},
   {it:["Vodka Tonic", "Vodka, acqua tonica, lime"], en:["Vodka Tonic", "Vodka, tonic water, lime"], p:10, a:[]}
  ]},
- {id:'tropical', glass:'wine', it:"Tropical", en:"Tropical", items:[
+ {id:'tropical', glass:'hurricane', it:"Tropical", en:"Tropical", items:[
   {it:["Mojito", "Rum bianco, lime, zucchero di canna, menta, soda"], en:["Mojito", "White rum, lime, cane sugar, mint, soda water"], p:12, a:[]},
   {it:["Mojito Maracuja", "Rum bianco, maracuja, lime, zucchero di canna, menta, soda"], en:["Passion Fruit Mojito", "White rum, passion fruit, lime, cane sugar, mint, soda water"], p:13, a:[]},
   {it:["Piña Colada", "Rum invecchiato 3 anni, crema di cocco, succo d’ananas"], en:["Piña Colada", "Three-year-old rum, coconut cream, pineapple juice"], p:13, a:[]},
@@ -47,7 +47,7 @@ menu: [
   {it:["Spritz Campari", "Campari, prosecco, soda"], en:["Campari Spritz", "Campari, prosecco, soda"], p:8, a:[12]},
   {it:["Spritz Hugo", "Sciroppo di fiori di sambuco, prosecco, soda, menta, lime"], en:["Hugo Spritz", "Elderflower syrup, prosecco, soda, mint, lime"], p:10, a:[12]}
  ]},
- {id:'sour', glass:'rocks', it:"Sour", en:"Sours", items:[
+ {id:'sour', glass:'sour', it:"Sour", en:"Sours", items:[
   {it:["Vodka Sour", "Vodka, succo di limone, zucchero, albume"], en:["Vodka Sour", "Vodka, lemon juice, sugar, egg white"], p:12, a:[3]},
   {it:["Vodka Sour Maracuja", "Vodka, maracuja, succo di limone, zucchero, albume"], en:["Passion Fruit Vodka Sour", "Vodka, passion fruit, lemon juice, sugar, egg white"], p:12, a:[3]},
   {it:["Vodka Sour Cranberry", "Vodka, cranberry, succo di limone, zucchero, albume"], en:["Cranberry Vodka Sour", "Vodka, cranberry, lemon juice, sugar, egg white"], p:12, a:[3]},
