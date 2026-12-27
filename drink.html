@@ -113,11 +113,12 @@ h1 em{display:block;margin-left:.86em}
 <link rel="stylesheet" href="/assets/bamboo-refine.css?v=20261227b">
 <link rel="stylesheet" href="/assets/bamboo-spatial.css?v=20261227d">
 <style>
-/* Category pills: reserve space for their full silhouette and shadow inside the horizontal scroller. */
-[data-bamboo=list] .rail{height:auto;min-height:62px;gap:8px}
-[data-bamboo=list] .cats{min-width:0;gap:8px;overflow-x:auto;overflow-y:hidden;padding:6px 5px 10px;scroll-padding-inline:5px;align-items:center}
-[data-bamboo=list] .cats a{flex:0 0 auto;min-height:40px;padding-block:9px;border-radius:999px;white-space:nowrap;box-sizing:border-box}
-[data-bamboo=list] .cats a.on{box-shadow:0 3px 0 #9c7658,0 4px 6px #10040945}
+/* Category rail: fixed geometry, all visual depth contained INSIDE the pill. */
+[data-bamboo=list] .rail{height:62px;min-height:62px;gap:8px;overflow:visible}
+[data-bamboo=list] .cats{display:flex;flex:1 1 0;min-width:0;height:100%;gap:8px;align-items:center;padding:0 6px;overflow-x:auto;overflow-y:hidden;scroll-padding-inline:6px;box-sizing:border-box}
+[data-bamboo=list] .cats a{display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;height:40px;min-height:40px;line-height:1;padding:0 12px;border:1px solid transparent;border-radius:22px;white-space:nowrap;box-sizing:border-box;box-shadow:none;transform:none}
+[data-bamboo=list] .cats a.on{background:linear-gradient(150deg,#fffaf1,#ead5ba);color:#48121c;border:1px solid #e7c89e;border-radius:22px;box-shadow:inset 0 1px 0 #fff,inset 0 -3px 0 #c4a17d;transform:none}
+[data-bamboo=list] .cats a:active{transform:none;box-shadow:inset 0 2px 4px #48121c22}
 [data-bamboo=list] #find{flex:0 0 auto;min-height:44px}
 [data-bamboo=list] section{scroll-margin-top:62px}
 [data-bamboo=list] #stage>path[d^="M9 199V90"]{display:none!important}
