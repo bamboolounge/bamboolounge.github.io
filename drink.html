@@ -112,6 +112,16 @@ h1 em{display:block;margin-left:.86em}
 <link rel="stylesheet" href="/assets/bamboo-design.css?v=9bf2ebd709">
 <link rel="stylesheet" href="/assets/bamboo-refine.css?v=20261227b">
 <link rel="stylesheet" href="/assets/bamboo-spatial.css?v=20261227d">
+<style>
+/* Category pills: reserve space for their full silhouette and shadow inside the horizontal scroller. */
+[data-bamboo=list] .rail{height:auto;min-height:62px;gap:8px}
+[data-bamboo=list] .cats{min-width:0;gap:8px;overflow-x:auto;overflow-y:hidden;padding:6px 5px 10px;scroll-padding-inline:5px;align-items:center}
+[data-bamboo=list] .cats a{flex:0 0 auto;min-height:40px;padding-block:9px;border-radius:999px;white-space:nowrap;box-sizing:border-box}
+[data-bamboo=list] .cats a.on{box-shadow:0 3px 0 #9c7658,0 4px 6px #10040945}
+[data-bamboo=list] #find{flex:0 0 auto;min-height:44px}
+[data-bamboo=list] section{scroll-margin-top:62px}
+[data-bamboo=list] #stage>path[d^="M9 199V90"]{display:none!important}
+</style>
 </head>
 <body data-bamboo="list">
 <svg class="defs" aria-hidden="true" focusable="false">
