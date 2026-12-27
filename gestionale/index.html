@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-tVN795R1cFOnke+Gxy7LYcSq/p/BphofmIKpMke794g='; worker-src 'none'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-CTc4Vid54htxek2Bk0shBwto88T2GDfPQFp6/cYByvo='; worker-src 'none'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://script.google.com">
 <link rel="preconnect" href="https://script.googleusercontent.com">
@@ -632,7 +632,7 @@ h3.sec2{margin:22px 0 0;font-size:17px;font-weight:800;font-stretch:112%}
    <div id="hMoney"></div>
    <div class="sec grid2" id="hCharts"></div>
    <div class="sec">
-    <h2>Qualità delle prenotazioni</h2>
+    <h2>Qualità prenotazioni</h2>
     <p class="lead" id="qLead"></p>
     <ul class="qual" id="hQual"></ul>
    </div>
@@ -1191,7 +1191,7 @@ function paintMoneyHome() {
   const months = r.months.filter(m => m.n || m.onceN || m.costN).map(m => ({ k: cap(m.name.split(' ')[0]).slice(0, 3), v: Math.max(0, m.ric), t: cap(m.name) + ': ricavo ' + eur(m.ric) }));
   const nights = r.nights.slice(-16).map(x => ({ k: (+x.d.slice(8)) + '/' + (+x.d.slice(5, 7)), v: x.inc,
     t: cap(GG[x.wd]) + ' ' + (+x.d.slice(8)) + '/' + (+x.d.slice(5, 7)) + ': incasso ' + eur0(x.inc) + ', ricavo ' + eur0(x.ric) + (x.ent ? ', ' + x.ent + ' entrati' : '') }));
-  box.innerHTML = '<section class="money"><h2>Soldi della stagione ' + esc(r.label) + '</h2><p class="lead">' + (r.pp == null ? 'Manca la percentuale della proprietà: il ricavo non si calcola.' : 'Ai soci il ' + pctTxt(r.pp) + ' dell\'incasso, meno i costi a carico vostro.') + '</p>'
+  box.innerHTML = '<section class="money"><h2>Stagione ' + esc(String(r.label).replace(/\b20(\d{2})\b/g, '$1')) + '</h2><p class="lead">' + (r.pp == null ? 'Manca la percentuale della proprietà: il ricavo non si calcola.' : 'Ai soci il ' + pctTxt(r.pp) + ' dell\'incasso, meno i costi a carico vostro.') + '</p>'
     + '<div class="kpis">'
     + '<div class="kpi"><b>' + eurK(t.inc) + '</b><small>Incasso lordo<br>' + serate(t.n) + ' inserite</small></div>'
     + '<div class="kpi"><b>' + eurK(t.ric) + '</b><small>Ricavo soci<br>dopo ' + eur0(t.costN + t.onceN) + ' di costi vostri</small></div>'
@@ -1199,7 +1199,7 @@ function paintMoneyHome() {
     + '<div class="kpi"><b>' + (perHead == null ? '–' : eurK(perHead)) + '</b><small>Incasso per persona entrata<br>' + t.ent + ' entrati nelle serate inserite</small></div>'
     + '</div>'
     + (nights.length ? '<div class="chart" id="chN" style="margin-top:26px"><h3>Incasso per serata</h3><p class="cap">Ultime ' + nights.length + ' serate inserite. Tocca una barra per il dettaglio.</p>' + bars(nights, { c1: 'var(--ivory)', fmt: v => eur0(v), every: Math.ceil(nights.length / 8) }) + '</div>' : '')
-    + (months.length > 1 ? '<div class="chart" id="chM" style="margin-top:26px"><h3>Ricavo soci per mese</h3><p class="cap">Dopo i costi a carico vostro.</p>' + bars(months, { c1: 'var(--ivory)', fmt: v => eur0(v) }) + '</div>' : '')
+    + (months.length > 1 ? '<div class="chart" id="chM" style="margin-top:26px"><h3>Ricavi mensili dei soci</h3><p class="cap">Dopo i costi a carico vostro.</p>' + bars(months, { c1: 'var(--ivory)', fmt: v => eur0(v) }) + '</div>' : '')
     + (t.todo ? '<p class="lead" style="margin:16px 0 0">' + (t.todo === 1 ? '1 serata passata aspetta' : t.todo + ' serate passate aspettano') + ' l\'incasso.</p>' : '')
     + '<a class="pill" href="#incassi" style="margin-top:16px">Apri gli incassi</a></section>';
   if (months.length > 1) wireTips($('chM'), months.map(m => m.t));
@@ -1941,7 +1941,7 @@ function paintINight(n, from, keep) {
   if (n.future) { h += '<p class="info">La serata deve ancora arrivare: l\'incasso si inserisce dalla sera stessa. I costi si possono già segnare.</p>' + costsBlock(n); openSheet(h, from); wireCosts(n); return; }
   h += '<label class="field"><span>Incasso lordo, IVA inclusa</span><span class="money-in"><input id="fInc" inputmode="decimal" autocomplete="off" placeholder="0,00" value="' + esc(E.inc) + '"><em>€</em></span></label>'
     + '<p class="hint" id="grossHint" role="status">'+esc(syncLabel(n))+'</p>'
-    + '<h3 class="sec2">Format della serata</h3><p class="hint">Li paga la proprietà: non cambiano il vostro ricavo. Fisso più percentuale dell\'incasso lordo; cambiati qui valgono solo per questa serata.</p>'
+    + '<h3 class="sec2">Format</h3><p class="hint">Li paga la proprietà: non cambiano il vostro ricavo. Fisso più percentuale dell\'incasso lordo; cambiati qui valgono solo per questa serata.</p>'
     + '<div id="fmList"></div>'
     + '<div class="addrow"><input id="fmAdd" list="fmKnown" placeholder="Aggiungi un format" autocomplete="off" aria-label="Nome del format da aggiungere"><button id="fmAddBtn" type="button">Aggiungi</button></div>'
     + '<datalist id="fmKnown">' + (n.known || []).map(x => '<option value="' + esc(x.n) + '">').join('') + '</datalist>'
@@ -1966,7 +1966,7 @@ function paintINight(n, from, keep) {
   if ($('fClear')) $('fClear').addEventListener('click', () => armOnce($('fClear'), 'Conferma rimozione di incasso, accordi, note ed esclusione', clearINight));
 }
 function costsBlock(n) {
-  return '<h3 class="sec2">Costi della serata</h3><p class="hint">A carico vostro si tolgono dal ricavo; della proprietà dal suo conto.</p>'
+  return '<h3 class="sec2">Costi serata</h3><p class="hint">A carico vostro si tolgono dal ricavo; della proprietà dal suo conto.</p>'
     + '<ul class="costs" id="cList">' + (n.costs.length ? n.costs.map((c, i) => '<li><button type="button" data-c="' + i + '"><b>' + esc(c.cat) + (c.desc ? ', ' + esc(c.desc) : '') + '</b><span class="v">' + eur(c.amt) + '</span><small>' + (c.who === 'prop' ? 'A carico della proprietà' : 'A carico vostro') + (c.note ? '. ' + esc(c.note) : '') + '</small></button></li>').join('') : '<li class="hint" style="padding:10px 2px">Nessun costo segnato.</li>') + '</ul>'
     + '<button class="btn ghost" type="button" id="cAdd" style="margin-top:10px;min-height:46px">Aggiungi un costo</button><div id="cForm"></div>';
 }
@@ -2123,7 +2123,7 @@ async function writeNight(payload,message){
 function loadCosts(season) { call('soci', 'costs', [season == null ? '' : season]).then(paintCosts).catch(fail); }
 function paintCosts(r) {
   I.costs = r; I.cseason = r.season;
-  $('kTitle').textContent = 'Stagione ' + r.label;
+  $('kTitle').textContent = 'Stagione ' + String(r.label).replace(/\b20(\d{2})\b/g, '$1');
   $('kPrev').disabled = r.season <= r.first; $('kNext').disabled = r.season >= r.now;
   const tot = r.once.reduce((a, c) => a + c.amt, 0);
   $('kList').innerHTML = r.once.length ? r.once.map((c, i) => '<li><button class="rowb" type="button" data-k="' + i + '"><div><b>' + esc(c.cat) + (c.desc ? ', ' + esc(c.desc) : '') + '</b><small>' + esc(cap(nice(c.d))) + ', a carico ' + (c.who === 'prop' ? 'della proprietà' : 'vostro') + (c.note ? '. ' + esc(c.note) : '') + '</small></div><div class="r"><b>' + eur(c.amt) + '</b></div></button></li>').join('')
@@ -2254,7 +2254,7 @@ function loadTot(season) { call('soci', 'totals', [season == null ? '' : season]
 function paintTot(r) {
   I.tot = r; I.season = r.season;
   let idx = -1; r.seasons.forEach((s, i) => { if (s.y === r.season) idx = i; });
-  $('tTitle').textContent = 'Stagione ' + r.label;
+  $('tTitle').textContent = 'Stagione ' + String(r.label).replace(/\b20(\d{2})\b/g, '$1');
   $('tPrev').disabled = idx <= 0; $('tNext').disabled = idx < 0 || idx >= r.seasons.length - 1;
   if (r.pp != null) {
     const cur = r.props.filter(p => p.from <= r.today).pop();
