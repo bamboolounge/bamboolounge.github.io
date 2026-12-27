@@ -1,0 +1,159 @@
+/* Bamboo – dettagli condivisi tra ingresso, sala e prenotazioni */
+[data-bamboo]{
+ --bays:url(/assets/arcate.svg?v=8df102806b) center/contain no-repeat;
+ --bronze:#a67950;
+ --warm:#e7c89e;
+ --edge:inset 0 1px #ffffffe0,0 2px 2px #41181212,0 8px 24px #41181207;
+ --foil:linear-gradient(118deg,#936441 1%,#f9dcad 29%,#b6895e 60%,#ffebc4 78%,#b98158);
+}
+/* Intradosso in ottone: tre piani sovrapposti, luce riflessa e ombra portata */
+.vault{
+ --beam:50%;--dx:0px;--dy:0px;
+ pointer-events:none;position:absolute;border-radius:50% 50% 0 0 / 46% 46% 0 0;
+ box-shadow:0 -1px 0 1px #9d694b,0 -5px 0 2px #17080c,
+    0 -7px 0 2px #ba865868,0 -12px 0 5px #1a090d,0 -13px 1px 5px #ffd6a339,0 0 0 110vmax #251216b8,
+    inset var(--dx) 12px 26px 8px #17070baf,inset 0 1px 1px 0 #fff6de;
+ background:radial-gradient(ellipse at var(--beam) 18%,#ffb25f30,transparent 58%);
+}
+.vault i{position:absolute;inset:0;border-radius:inherit}
+.vault i:first-child{
+ padding:2px;background:linear-gradient(108deg,#895333 3%,#ffdea6 18%,#8c5a39 40%,#bf9164 62%,#ffe4b2 72%,#673419 96%);
+ mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;
+}
+.vault i:nth-child(2){
+ inset:10px 10px 0;border:1px solid #ffd7a676;border-bottom:0;
+ transform:translate3d(var(--dx),var(--dy),0);
+ box-shadow:0 -4px 12px #1606087a,inset 0 8px 18px #19060a50;
+}
+.vault i:last-child{inset:-14px -14px 0;border:1px solid #eec89763;border-bottom:0;mask-image:linear-gradient(black,transparent 96%)}
+@media(prefers-reduced-motion:no-preference){
+ .vault i:nth-child(2){transition:transform .38s ease-out}
+}
+:is(.land .cta,.top .book,.hero-cta .pill.ivory,.hero .pill.solid,.lock .pill.solid){
+ background:linear-gradient(160deg,#fffaf1,#f9ebd3);box-shadow:inset 0 1px 1px white,0 2px 0 #a0754a,0 5px 13px #13040738
+}
+[data-bamboo] :is(button,input,textarea,select,a){-webkit-tap-highlight-color:transparent}
+[data-bamboo] :is(input,textarea,select){scroll-margin-block:102px}
+@media(prefers-reduced-motion:reduce){[data-bamboo] *,[data-bamboo] *::before,[data-bamboo] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* La prenotazione riprende la stessa soglia del sito e la carta del calendario */
+.land .vault{
+ top:calc(12svh + env(safe-area-inset-top,0px));bottom:5%;left:0;right:0;margin-inline:auto;z-index:0;
+ width:min(calc(100% - 60px),520px);border-radius:50% 50% 0 0 / min(46%,240px) min(46%,240px) 0 0;
+ mask-image:linear-gradient(black 54%,transparent 93%)
+}
+.land .logo{width:80%;color:#fff6e8;filter:drop-shadow(0 1px 0 #e7c89e) drop-shadow(0 3px 0 #865139) drop-shadow(0 9px 16px #150507ad)}
+.land .land-mid::before,.land .land-mid::after{content:"";height:clamp(28px,5vh,46px);margin-block:20px}
+.land .land-mid::before{width:82px;background:var(--foil);mask:var(--bays)}
+.land .land-mid::after{height:1px;width:86px;background:var(--warm);opacity:.66;margin-bottom:clamp(48px,7vh,66px)}
+.land .cta2{background:#25121699}
+.land .addr{text-align:center;line-height:1.55}
+.land :focus-visible{outline-color:var(--warm)}
+@media(max-height:600px){
+ .land .land-mid::before,.land .land-mid::after{display:none}
+ .land .land-mid{padding-block:46px 32px}
+ .land .vault{top:72px}
+ .land .logo{max-width:250px}
+}
+[data-bamboo=booking] .bar{background:#fff8ec;box-shadow:0 6px 20px #3a111309}
+[data-bamboo=booking] .brand svg{height:22px}
+[data-bamboo=booking] .prog-bar{height:3px;background:#a6795030}
+[data-bamboo=booking] .prog-bar i{margin:0;background:linear-gradient(90deg,#41141c 35%,#9d573f 85%,#bc864c)}
+[data-bamboo=booking] .lang button{min-width:40px}
+[data-bamboo=booking] .bar-in{grid-template-columns:80px 1fr 80px}
+.step .kick{display:flex;align-items:center;gap:14px;color:#794132;font-variant-numeric:tabular-nums;letter-spacing:.14em}
+.step .kick::after,.prog .mo::after{content:"";height:1px;flex:1;background:#a076504d}
+.step .kick::before{content:"";order:1;width:42px;height:22px;background:#98683f;mask:var(--bays)}
+.prog .mo{display:flex;align-items:center;gap:14px;font-size:12px;font-weight:650;letter-spacing:.16em}
+.step .night{border-radius:13px;border-color:#824d312a;gap:0 15px}
+.step .night:not(.full),.step .tile:not(:disabled),.step .slot:not(.full) span,.step .count{box-shadow:var(--edge)}
+.step .night .d{align-items:center;border-right:1px solid #aa865860;padding-right:15px}
+.step .night .d i{text-transform:uppercase;letter-spacing:.1em;font-size:10px;font-weight:680}
+.step .night:not(.full) .w:empty::after{content:"";display:block;width:9px;height:9px;border:solid currentColor;border-width:1.5px 1.5px 0 0;transform:rotate(45deg);margin-right:2px}
+.step .night:not(.full):has(input:checked),.step .tile[aria-checked=true],.step .slot input:checked+span,.step .go,.done .ticket{
+ background:linear-gradient(125deg,#471d24,#251216 78%);box-shadow:inset 0 1px 1px #fff3,0 2px 0 #976745,0 7px 15px #3517191c
+}
+.step .who{position:relative;font-size:16px;letter-spacing:0;border-color:#b3886159}
+.step .who::before{content:"";display:inline-block;width:10px;height:13px;border-radius:8px 8px 1px 1px;margin-right:8px;background:#86422f}
+.step .f :is(input,textarea,select){border-color:#9c796d9e;box-shadow:inset 0 2px 3px #391c1510,0 1px 0 #ffffff9e}
+.step .f :is(input,textarea,select):focus{border-color:#52232b;box-shadow:0 0 0 3px #8f503222}
+.step .f [aria-invalid=true]{border-color:var(--err)}
+.step .f>span{color:#513335}
+.step .pick:empty{margin-bottom:20px}
+.step #guests .who{margin-top:22px;padding-top:16px}
+.step #guests .f{margin-top:10px}
+@media(min-width:780px){
+ html:not(.embed) [data-bamboo=booking]{background:linear-gradient(105deg,#251216d9,#251216ad),#251216 url(/assets/img/banco-matite.webp?v=047c9ccb) 70% center/cover no-repeat fixed}
+ html:not(.embed) #app{width:570px;min-height:100svh;margin-inline:auto;background:var(--cream);box-shadow:0 0 0 1px #efce9c,0 0 0 8px #2b1418,0 0 0 9px #e7c89e50,0 15px 95px #0f0508ab}
+ html:not(.embed) #app .wrap{max-width:508px}
+}
+
+/* Area staff: insegna in ottone satinato, senza animazione */
+[data-bamboo=staff] .alcove{grid-area:1/2/3/3;display:grid;place-items:center;align-self:center;perspective:1050px}
+.alcove .inlay{
+ width:min(32vw,44vh,365px);aspect-ratio:4/5;display:grid;place-items:center;
+ position:relative;border-radius:50% 50% 14px 14px / 40% 40% 14px 14px;
+ transform:rotateY(-14deg) rotateX(3deg);border:2px solid transparent;
+ background:radial-gradient(ellipse at 32% 14%,#623831 0%,#3e1a20 42%,#210d12 94%) padding-box,var(--foil) border-box;
+ box-shadow:inset 0 0 0 6px #251216,inset 0 0 0 7px #c39b6d,3px 3px 0 #865139,5px 5px 0 #17080b,6px 6px 0 #ab7c53,16px 27px 48px #0e0208ae;
+}
+.alcove .label{width:71%;text-align:center;filter:drop-shadow(0 2px 1px #0e0309)}
+.alcove .label::before{content:"";display:block;width:70%;aspect-ratio:160/84;margin:8% auto 13%;background:var(--foil);mask:var(--bays)}
+.alcove .label small{display:block;color:var(--warm);margin-top:13%;font:600 clamp(9px,1vw,12px)/1 var(--f);letter-spacing:.35em}
+.alcove .bambooLogo,.lock .bambooLogo{filter:drop-shadow(0 2px 0 #9c6246) drop-shadow(0 7px 15px #1c0609aa)}
+@media(max-width:759px){
+ .alcove .inlay{width:min(50vw,24svh);transform:rotateY(-9deg)}
+}
+@media(max-height:560px) and (max-width:759px){[data-bamboo=staff] .alcove{display:none}}
+[data-bamboo=staff] .gauge,[data-bamboo=staff] .gauge .inlay{display:grid;place-items:center;aspect-ratio:1;border-radius:50%}
+.gauge .inlay{width:100%;background:#291419}
+.gauge .inlay .label{width:auto;color:#fff4e3}
+[data-bamboo=staff] .rail{background:linear-gradient(165deg,#36191f,#251216 55%);box-shadow:inset -1px 0 #bc946885}
+[data-bamboo=staff] .rail .mark small,.hero .date{color:var(--warm)}
+[data-bamboo=staff] .rail nav a:not([aria-current=page]){color:#fff5e3d4}
+[data-bamboo=staff] .rail nav a[aria-current=page]{box-shadow:var(--edge);background:linear-gradient(120deg,#fff9ed,#f8e9d1)}
+[data-bamboo=staff] .rail .foot::before{content:"";display:block;height:35px;width:68px;background:var(--warm);mask:var(--bays);opacity:.7;margin:24px 0 18px}
+[data-bamboo=staff] .mtop{border-bottom:1px solid #e7c89e55}
+[data-bamboo=staff] .bar{box-shadow:0 -6px 18px #24101526}
+[data-bamboo=staff] .bar a[aria-current=page]{color:#ffe7bd;border-color:#e7c89e;background:linear-gradient(#ebb77728,transparent)}
+[data-bamboo=staff] .hero .minis{background:#d5a17647;box-shadow:0 0 0 1px #e7c89e40,0 12px 25px #1305094f}
+[data-bamboo=staff] .hero .minis div,#repBalance span{background:linear-gradient(133deg,#49242b,#33181d)}
+[data-bamboo=staff] .hero .minis small{color:#ffefdbde}
+[data-bamboo=staff] :is(.card,.kpi4,.nightTools,.search input){box-shadow:var(--edge)}
+[data-bamboo=staff] :is(.kpi b,.stats,.row,.nt,.chart td){font-variant-numeric:tabular-nums}
+[data-bamboo=staff] :is(.kpis,.stats){border-top-color:#9566478a}
+[data-bamboo=staff] :is(.sec>h2,.sech)::after{content:"";display:block;width:46px;height:2px;background:#a6774e;margin-top:12px}
+[data-bamboo=staff] .search input:focus{box-shadow:0 0 0 4px #b37a4847}
+
+/* Drink list: la luce si posa sulla mensola, i tre disegni sono fermi */
+[data-bamboo=list] .hero{background:radial-gradient(ellipse at 68% 60%,#442128 0%,transparent 66%),#251216}
+[data-bamboo=list] .logo,[data-bamboo=pass] .top svg{filter:drop-shadow(0 1px 0 #976549) drop-shadow(0 6px 12px #10010744)}
+[data-bamboo=list] h1 em{color:var(--warm)}
+[data-bamboo=list] .stage{color:#f6d5aa;filter:drop-shadow(0 1px 1px #110208)}
+[data-bamboo=list] .stage g{filter:drop-shadow(0 0 3px #ffd9a537)}
+[data-bamboo=list] .bar{background:#281217;box-shadow:inset 0 1px #c0996861,inset 0 -1px #e7c89e4a,0 6px 20px #0f050945}
+[data-bamboo=list] .cats a.on{background:linear-gradient(transparent 55%,#c9a16415);color:#ffdcaf}
+[data-bamboo=list] .ch{border-bottom-color:#c09469b0}
+[data-bamboo=list] .p{color:#ffdfb6}
+[data-bamboo=list] .row:after{border-width:1px;border-color:#fce0bd75}
+[data-bamboo=list] .ch svg{filter:drop-shadow(0 2px 2px #100608)}
+[data-bamboo=list] .foot{background:linear-gradient(#e7c89e09,transparent)}
+@media(max-width:760px){[data-bamboo=list] .hero{background:radial-gradient(ellipse at 50% 70%,#452228,transparent 71%)}}
+
+/* L'access pass conserva il QR su bianco senza sovrapposizioni */
+[data-bamboo=pass],[data-bamboo=lost],[data-bamboo=legal]{background:radial-gradient(ellipse 75% 420px at 50% 0%,#452229,transparent),#251216}
+[data-bamboo=pass] .top{align-items:center;gap:16px}
+[data-bamboo=pass] .top::before,[data-bamboo=pass] .top::after{content:"";height:1px;background:var(--warm);opacity:.5;flex:1}
+[data-bamboo=pass] :is(.tk,.msg){box-shadow:inset 0 1px white,0 3px #bb8b63,0 18px 34px #0e040949}
+[data-bamboo=pass] .tk section:first-child{background:linear-gradient(145deg,#fff9f0,#f6e8d1);border-radius:20px 20px 0 0}
+[data-bamboo=pass] .passhead b{border-bottom:1px solid #9a5d40;padding-block:6px}
+[data-bamboo=pass] .msg::before,[data-bamboo=lost] h1::before,[data-bamboo=legal] h1::before{
+ content:"";display:block;width:70px;height:38px;mask:var(--bays);background:var(--foil);margin-bottom:20px
+}
+[data-bamboo=pass] .msg::before{margin:0 auto 15px;background:#98643c}
+[data-bamboo=legal] h2{color:var(--warm);border-color:#e7c89e40}
+[data-bamboo=gate] header{box-shadow:0 2px #bb9064,0 7px 20px #25121621}
+[data-bamboo=gate] header strong{padding-left:12px;border-left:1px solid #e7c89e80;font-variant-numeric:tabular-nums}
+[data-bamboo=gate] :is(#locked,input,li){box-shadow:var(--edge)}
+[data-bamboo=gate] :is(button.primary,nav button[aria-pressed=true]){background:linear-gradient(120deg,#431b22,#251216);box-shadow:0 2px 0 #9d694b}
+[data-bamboo=gate] :is(button,input):focus-visible{outline:2px solid #703032;outline-offset:3px}

@@ -225,6 +225,7 @@ function renderNights(){
   else act = `<a class="c-go" href="${bookHref(n.v, 1)}" data-book draggable="false" aria-label="${esc(t.cListOnly + ': ' + label)}">${esc(t.cListOnly)}${ARR}</a>`;
   return `<article class="card${hasPoster ? ' has-poster' : ''}${today ? ' today' : ''}${full ? ' full' : ''}">`
    + (hasPoster ? `<img class="c-poster c-ambient" src="/assets/img/eventi/${poster.file}" alt="" decoding="async" draggable="false"><img class="c-poster" src="/assets/img/eventi/${poster.file}" alt="" decoding="async" draggable="false">` : '')
+   + (hasPoster && typeof HTMLDialogElement !== 'undefined' && HTMLDialogElement.prototype.showModal ? `<button class="c-view" type="button" hidden aria-haspopup="dialog" aria-label="${esc((lang === 'en' ? 'View poster' : 'Apri locandina') + ' · ' + label)}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></svg></button>` : '')
    + `<div class="c-top"><span>${esc(wd)}</span>${rel ? `<span class="c-rel">${esc(rel)}</span>` : ''}</div>`
    + `<p class="c-day">${n.d.getDate()}</p><p class="c-mon">${esc(mon)}</p><div class="c-cut" aria-hidden="true"></div>`
    + `<h3 class="c-ev${name ? '' : ' none'}${(e && e.name) || !name ? ' fmt' : ''}">${esc(name || t.noEvent)}</h3>${note ? `<p class="c-note">${esc(note)}</p>` : ''}`
@@ -370,6 +371,12 @@ const slider = $('#slider');
 const step = () => { const c = $('.card', slider); return c ? c.offsetWidth + 18 : 300; };
 function sliderState(){
  const max = slider.scrollWidth - slider.clientWidth - 2;
+ const rail = $('#event-progress');
+ if (rail) {
+  const part = slider.clientWidth / (slider.scrollWidth || 1);
+  rail.hidden = max <= 0;
+  rail.firstElementChild.style.transform = 'translateX(' + Math.max(0, Math.min(1-part, slider.scrollLeft/(slider.scrollWidth || 1)))*100 + '%) scaleX(' + part + ')';
+ }
  $('#sPrev').disabled = slider.scrollLeft <= 2;
  $('#sNext').disabled = slider.scrollLeft >= max;
 }
@@ -404,6 +411,56 @@ slider.addEventListener('pointerup', endDrag);
 slider.addEventListener('pointercancel', endDrag);
 slider.addEventListener('click', e => { if (dragged) { e.preventDefault(); e.stopPropagation(); dragged = false; } }, true);
 
+/* Le locandine si possono leggere intere senza cambiare la serata selezionata. */
+const posterView = $('#posterView');
+if (posterView && typeof posterView.showModal === 'function') {
+ // Il comando appare solo quando il file della locandina è disponibile.
+ const enablePreview = img => {
+  if (!img.matches('.c-poster:not(.c-ambient)') || !img.naturalWidth) return;
+  const btn = $('.c-view',img.closest('.card'));
+  if (btn) btn.hidden = false;
+ };
+ slider.addEventListener('load',e => enablePreview(e.target),true);
+ $$('.c-poster',slider).forEach(enablePreview);
+ slider.addEventListener('click', e => {
+  const button = e.target.closest('.c-view');
+  if (!button || e.defaultPrevented) return;
+  const card = button.closest('.card');
+  const img = $('.c-poster:not(.c-ambient)', card);
+  if (!img) return;
+  const label = $('.c-ev',card).textContent;
+  const art = $('img',posterView);
+  art.src = img.src;
+  art.alt = button.getAttribute('aria-label').split(' · ').slice(1).join(' · ');
+  $('#posterName').textContent = label;
+  $('button',posterView).setAttribute('aria-label', T[lang].close);
+  posterView.showModal();
+ });
+ posterView.addEventListener('click', e => {
+  if (e.target === posterView || e.target.closest('button')) posterView.close();
+ });
+}
+/* Una luce radente sull'arcata segue il puntatore. Nessun movimento continuo. */
+const portal = $('.deck .vault');
+if (portal && !reduce && matchMedia('(hover:hover) and (pointer:fine)').matches) {
+ const deck = $('.deck');
+ let x = 0, y = 0, pending = 0;
+ const paint = () => {
+  pending = 0;
+  portal.style.setProperty('--beam', (50 + x * 34) + '%');
+  portal.style.setProperty('--dx', (x * 5).toFixed(2) + 'px');
+  portal.style.setProperty('--dy', (y * 3).toFixed(2) + 'px');
+ };
+ deck.addEventListener('pointermove', e => {
+  if (e.pointerType === 'touch') return;
+  const r = deck.getBoundingClientRect();
+  x = ((e.clientX-r.left)/r.width - .5)*2;
+  y = ((e.clientY-r.top)/r.height - .5)*2;
+  if (!pending) pending = requestAnimationFrame(paint);
+ },{passive:true});
+ deck.addEventListener('pointerleave', () => {x = y = 0; if (!pending) pending = requestAnimationFrame(paint);});
+}
+
 /* ---------- prenotazione: su computer si apre di lato senza lasciare il sito, sul telefono la pagina intera ---------- */
 const drawer = $('#drawer'), frame = $('#bookFrame');
 const useDrawer = () => matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)').matches;
@@ -419,7 +476,7 @@ function openDrawer(href){
  const u = new URL(href, location.href);
  if(u.origin!==location.origin || !u.pathname.startsWith('/prenota/')) return;
  u.searchParams.set('embed', '1');
- u.searchParams.set('v','6');
+ u.searchParams.set('v','7');
  if (frame.dataset.src !== u.href || frame.dataset.done || frame.dataset.lang !== lang) { frame.dataset.lang=lang; delete frame.dataset.done; frame.src = u.href; frame.dataset.src = u.href; }
  clearTimeout(closeT);
  drawer.hidden = false;
