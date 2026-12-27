@@ -6,11 +6,11 @@
 window.BAMBOO_DRINKS = {
 menu: [
  {id:'cocktail', glass:'coupe', it:"Cocktails", en:"Cocktails", items:[
-  {it:["Aviation", "Old Tom gin, maraschino, succo di limone, crème de violette"], en:["Aviation", "Old Tom gin, maraschino liqueur, lemon juice, crème de violette"], p:13, a:[]},
-  {it:["Batanga", "Tequila blanco, succo di lime, Coca-Cola, sale"], en:["Batanga", "Blanco tequila, lime juice, Coca-Cola, salt"], p:13, a:[]},
-  {it:["Black Russian", "Vodka, liquore al caffè"], en:["Black Russian", "Vodka, coffee liqueur"], p:13, a:[]},
-  {it:["Bloody Mary", "Vodka, succo di pomodoro, succo di limone, salsa Worcestershire, Tabasco, sale al sedano, pepe nero"], en:["Bloody Mary", "Vodka, tomato juice, lemon juice, Worcestershire sauce, Tabasco, celery salt, black pepper"], p:10, a:[1,4,9]},
-  {it:["Canchánchara", "Rum invecchiato 3 anni, sciroppo al miele, succo di lime, menta"], en:["Canchánchara", "Three-year-old rum, honey syrup, lime juice, mint"], p:13, a:[]},
+  {it:["Aviation", "Old Tom gin, maraschino, succo di limone, crème de violette"], en:["Aviation", "Old Tom gin, maraschino liqueur, lemon juice, crème de violette"], p:14, a:[]},
+  {it:["Batanga", "Tequila blanco, succo di lime, Coca-Cola, sale"], en:["Batanga", "Blanco tequila, lime juice, Coca-Cola, salt"], p:14, a:[]},
+  {it:["Black Russian", "Vodka, liquore al caffè"], en:["Black Russian", "Vodka, coffee liqueur"], p:14, a:[]},
+  {it:["Bloody Mary", "Vodka, succo di pomodoro, succo di limone, salsa Worcestershire, Tabasco, sale al sedano, pepe nero"], en:["Bloody Mary", "Vodka, tomato juice, lemon juice, Worcestershire sauce, Tabasco, celery salt, black pepper"], p:14, a:[1,4,9]},
+  {it:["Canchánchara", "Rum invecchiato 3 anni, sciroppo al miele, succo di lime, menta"], en:["Canchánchara", "Three-year-old rum, honey syrup, lime juice, mint"], p:14, a:[]},
   {it:["Cosmopolitan", "Vodka, triple sec, cranberry, lime"], en:["Cosmopolitan", "Vodka, triple sec, cranberry, lime"], p:10, a:[]},
   {it:["Dirty Martini", "London dry gin, vermouth dry, salamoia di olive verdi"], en:["Dirty Martini", "London dry gin, dry vermouth, green olive brine"], p:13, a:[12]},
   {it:["Fernandito", "Fernet-Branca, Coca-Cola"], en:["Fernandito", "Fernet-Branca, Coca-Cola"], p:13, a:[]},
