@@ -217,3 +217,9 @@
 @media(prefers-reduced-motion:reduce){
  [data-bamboo] *,[data-bamboo] *::before,[data-bamboo] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+
+/* Remove ornamental arch-shaped frames, not the original venue illustration. */
+[data-bamboo=lounge] .deck .vault{display:none!important}
+[data-bamboo=list] #stage>path[d^="M9 199V90"]{display:none!important}
+[data-bamboo=booking] .land-mid::before{content:none!important;display:none!important}
+[data-bamboo=staff] .alcove .inlay{border-radius:16px}
