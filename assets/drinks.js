@@ -8,8 +8,7 @@ menu: [
  {id:'cocktail', glass:'coupe', it:"Martini & Up", en:"Martini & Up", items:[
   {it:["Aviation", "Old Tom gin, maraschino, succo di limone, crème de violette"], en:["Aviation", "Old Tom gin, maraschino liqueur, lemon juice, crème de violette"], p:14, a:[]},
   {it:["Cosmopolitan", "Vodka, triple sec, cranberry, lime"], en:["Cosmopolitan", "Vodka, triple sec, cranberry, lime"], p:10, a:[]},
-  {it:["Dirty Martini", "London dry gin, vermouth dry, salamoia di olive verdi"], en:["Dirty Martini", "London dry gin, dry vermouth, green olive brine"], p:13, a:[12]},
-  {it:["Dry Martini", "London dry gin, vermouth dry"], en:["Dry Martini", "London dry gin, dry vermouth"], p:14, a:[12]},
+  {it:["Dirty Martini", "London dry gin, vermouth dry, salamoia di olive verdi"], en:["Dirty Martini", "London dry gin, dry vermouth, green olive brine"], p:14, a:[12]},
   {it:["Last Word", "Gin, Chartreuse verde, maraschino, succo di lime"], en:["Last Word", "Gin, Green Chartreuse, maraschino liqueur, lime juice"], p:13, a:[]},
   {it:["Manhattan", "Rye whiskey, vermouth rosso dolce, Angostura bitters, ciliegia al maraschino"], en:["Manhattan", "Rye whiskey, sweet red vermouth, Angostura bitters, maraschino cherry"], p:13, a:[12]},
   {it:["Porn Star Martini", "Vodka, liquore alla vaniglia, purea di maracuja, succo di lime, zucchero vanigliato. Franciacorta a parte"], en:["Porn Star Martini", "Vodka, vanilla liqueur, passion fruit purée, lime juice, vanilla sugar. Franciacorta on the side"], p:13, a:[12]}
