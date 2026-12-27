@@ -1,0 +1,219 @@
+
+/* Bamboo / spatial edition. Native motion and tactile surfaces, mobile first. */
+[data-bamboo]{
+ --bb-rise:inset 0 1px 0 #ffffffd9,0 3px 0 #d9c8b6,0 8px 18px #3a151b15;
+ --bb-raised:inset 0 1px 0 #fff4,0 3px 0 #351019,0 9px 22px #21070e45;
+ --bb-paper:linear-gradient(145deg,#fffdf8,#f5ebdc);
+ --bb-wine-surface:linear-gradient(145deg,#77313d 0%,#4c1825 46%,#301219 100%);
+ --bb-motion:cubic-bezier(.2,.8,.2,1);
+}
+[data-bamboo] :is(button,input,select,textarea):focus-visible{outline-offset:3px}
+[data-bamboo] :is(button,a)[aria-disabled=true]{cursor:default}
+[data-bamboo] :is(button,a):focus-visible{outline-offset:4px}
+/* Homepage — preserve the reordered DOM and all image sources. */
+[data-bamboo=lounge] .how{background-image:radial-gradient(ellipse at 90% 15%,#d1a87829,transparent 55%)}
+[data-bamboo=lounge] .how .steps li{
+ position:relative;border:1px solid #fff4;border-radius:12px!important;
+ background-image:linear-gradient(145deg,#ffdfb324,transparent 45%,#12050842);
+ box-shadow:inset 0 1px 1px #fff5,inset 0 -2px #16040940,0 4px 0 #361018,0 13px 22px #36101830;
+}
+[data-bamboo=lounge] .steps .step-number{text-shadow:0 2px 0 #3f151b,0 5px 12px #1604096b}
+[data-bamboo=lounge] .steps p{color:#fff6e8d9}
+[data-bamboo=lounge] .how-cta .pill.petrol{
+ background:var(--bb-wine-surface);border-color:#48121c;box-shadow:var(--bb-raised)
+}
+[data-bamboo=lounge] .nights .card:not(.skel){
+ box-shadow:inset 0 1px #fff5,0 4px 0 #16070c,0 13px 24px #10040985
+}
+[data-bamboo=lounge] .duo .ph{box-shadow:0 4px 0 #24101455,0 20px 32px #17080b45}
+[data-bamboo=lounge] .drinks .bartender{box-shadow:0 4px 0 #bca897,0 14px 28px #48121c25}
+[data-bamboo=lounge] .how .listbox{border-radius:16px}
+[data-bamboo=lounge] .how-cta{padding-bottom:6px}
+[data-bamboo=lounge] .nights .slider{padding-bottom:26px}
+/* Reservation — keep forms, availability and confirmation logic unchanged. */
+[data-bamboo=booking] .land{
+ background:radial-gradient(ellipse at 50% 32%,#8c39484a,transparent 54%),linear-gradient(150deg,#4b1927,#251216 75%)
+}
+[data-bamboo=booking] .land-mid::before{
+ content:"";position:absolute;z-index:-1;pointer-events:none;left:8%;right:8%;top:12%;bottom:3%;
+ border-radius:50% 50% 15% 15% / 38% 38% 8% 8%;border:1px solid #e7c89e55;
+ box-shadow:0 0 0 5px #16070d50,0 0 0 6px #e7c89e25,inset 0 10px 24px #16070d66,0 15px 34px #10040955;
+ background:radial-gradient(ellipse at 50% 13%,#efc68b18,transparent 50%)
+}
+[data-bamboo=booking] .land .cta{box-shadow:var(--bb-rise),0 9px 25px #10040955}
+[data-bamboo=booking] .land .cta2{box-shadow:inset 0 1px #fff2,0 4px 0 #10040955}
+[data-bamboo=booking] .bar{box-shadow:0 2px 0 #e1d3c4,0 9px 24px #48121c15}
+[data-bamboo=booking] .prog-bar{height:5px;border-radius:0 0 4px 4px}
+[data-bamboo=booking] .prog-bar i{height:5px;border-radius:0 3px 3px 0;box-shadow:0 0 8px #9b544c50}
+[data-bamboo=booking] .step .kick{color:#794132;font-weight:650}
+[data-bamboo=booking] .step .night:not(.full),
+[data-bamboo=booking] .step .tile:not(:disabled),
+[data-bamboo=booking] .step .slot:not(.full) span,
+[data-bamboo=booking] .step .count{
+ background:var(--bb-paper);border-color:#cdb9a7;box-shadow:var(--bb-rise);border-radius:13px
+}
+[data-bamboo=booking] .step .night:not(.full):has(input:checked),
+[data-bamboo=booking] .step .tile[aria-checked=true],
+[data-bamboo=booking] .step .slot input:checked+span{
+ background:var(--bb-wine-surface);color:#fff6e8;border-color:#48121c;
+ box-shadow:inset 0 2px 5px #16040950,0 1px 0 #c6ad94
+}
+[data-bamboo=booking] .step .tiles,[data-bamboo=booking] .step .times,[data-bamboo=booking] .step .prog{gap:11px}
+[data-bamboo=booking] .step .go:not(:disabled){
+ background:var(--bb-wine-surface);box-shadow:var(--bb-raised)
+}
+[data-bamboo=booking] .step .f :is(input,textarea,select){
+ box-shadow:inset 0 2px 4px #48121c10,0 1px 0 #fff;border-color:#b9a292
+}
+[data-bamboo=booking] .step .f [aria-invalid=true]{border-color:var(--err)}
+[data-bamboo=booking] .step .f :is(input,textarea,select):focus{
+ box-shadow:inset 0 1px 3px #48121c12,0 0 0 3px #8c4a4324
+}
+[data-bamboo=booking] .done .ticket{
+ background:var(--bb-wine-surface);box-shadow:inset 0 1px #fff3,0 4px 0 #321018,0 18px 34px #48121c35
+}
+/* Staff — independent raised tiles, real hierarchy, status colours retained. */
+[data-bamboo=staff]{background:#f6eee1;background-image:radial-gradient(ellipse at 95% 0%,#d7bda533,transparent 38%)}
+[data-bamboo=staff] .hero{
+ background:radial-gradient(ellipse at 88% 16%,#9b48554a,transparent 55%),linear-gradient(145deg,#4f1b28,#251216 75%);
+ box-shadow:0 5px 0 #c5a58e,0 14px 35px #48121c23
+}
+[data-bamboo=staff] .hero .gauge{box-shadow:0 0 0 4px #fff6e819,0 12px 25px #10040970}
+[data-bamboo=staff] .gauge .inlay{box-shadow:inset 0 3px 12px #10040985,0 1px #fff3}
+[data-bamboo=staff] .hero .minis{gap:7px;background:transparent;box-shadow:none}
+[data-bamboo=staff] .hero .minis div{
+ min-width:0;background:linear-gradient(145deg,#65313d,#391720);border:1px solid #e7c89e45;
+ border-radius:11px;box-shadow:inset 0 1px #fff2,0 3px 0 #1d080f,0 8px 15px #10040935
+}
+[data-bamboo=staff] .hero .minis b{color:#fff6e8;text-shadow:0 2px 3px #16040960}
+[data-bamboo=staff] :is(.kpis,.stats){gap:9px;border:0}
+[data-bamboo=staff] :is(.kpi,.stat){
+ min-width:0;padding:13px 11px 15px;border:1px solid #d5c1ad;border-radius:12px;
+ background:var(--bb-paper);box-shadow:var(--bb-rise)
+}
+[data-bamboo=staff] .stat+.stat{padding-left:11px;border-left:1px solid #d5c1ad}
+[data-bamboo=staff] .stat.full{border-color:var(--red)}
+[data-bamboo=staff] .kpi b{font-size:clamp(23px,5.5vw,39px);overflow-wrap:anywhere;white-space:normal}
+[data-bamboo=staff] .stat b{font-size:clamp(20px,4.7vw,32px)}
+[data-bamboo=staff] .money{
+ background:var(--bb-wine-surface);box-shadow:var(--bb-raised),0 15px 35px #48121c24;border:1px solid #e7c89e45
+}
+[data-bamboo=staff] .money :is(.kpi,.stat){
+ background:linear-gradient(145deg,#ffffff12,#15040b2b);border:1px solid #fff3;box-shadow:inset 0 1px #fff2,0 3px #200910
+}
+[data-bamboo=staff] .money .kpi b:not(.neg){color:#fff6e8}
+[data-bamboo=staff] .kpi4{gap:5px;background:transparent;border:0;overflow:visible;box-shadow:none}
+[data-bamboo=staff] .kpi4>div{min-width:0;border:1px solid #d5c1ad;border-radius:9px;box-shadow:0 2px 0 #d9c8b6,0 5px 10px #48121c0c}
+[data-bamboo=staff] .kpi4 b{overflow-wrap:anywhere}
+[data-bamboo=staff] :is(.card,.nightTools,.chart){
+ border:1px solid #d5c1ad;border-radius:15px;box-shadow:var(--bb-rise);background:var(--bb-paper)
+}
+[data-bamboo=staff] .chart{padding:16px}
+[data-bamboo=staff] .money .chart{background:#ffffff08;border-color:#fff3;box-shadow:none}
+[data-bamboo=staff] .rows{display:grid;gap:8px;border-top:0}
+[data-bamboo=staff] .rows .row{
+ padding:13px 10px;border:1px solid #d5c1ad;border-radius:11px;background:var(--bb-paper);
+ box-shadow:0 2px 0 #d9c8b6,0 5px 12px #48121c0d
+}
+[data-bamboo=staff] .st{box-shadow:inset 0 1px #fff9,0 1px 2px #48121c13}
+[data-bamboo=staff] :is(.seg,.tabs2){background:#e8d9ca;box-shadow:inset 0 2px 5px #48121c13}
+[data-bamboo=staff] .seg button[aria-pressed=true],
+[data-bamboo=staff] .tabs2 a[aria-current=page]{background:var(--bb-wine-surface);box-shadow:0 2px 0 #291019,0 5px 9px #48121c35}
+[data-bamboo=staff] .rail{background:linear-gradient(150deg,#481d2a,#251216 68%);box-shadow:inset -1px 0 #e7c89e55,4px 0 18px #48121c1a}
+[data-bamboo=staff] .rail nav a[aria-current=page]{background:var(--bb-paper);box-shadow:0 3px 0 #bfa18b,0 6px 12px #12050955}
+[data-bamboo=staff] .bar{background:linear-gradient(160deg,#481d2a,#251216);box-shadow:0 -1px #e7c89e75,0 -8px 25px #48121c32}
+[data-bamboo=staff] .bar a[aria-current=page]{background:linear-gradient(#e7c89e30,transparent);color:#fff6e8;box-shadow:inset 0 2px #e7c89e}
+[data-bamboo=staff] .bar a[aria-current=page] svg{filter:drop-shadow(0 2px 4px #10040977)}
+[data-bamboo=staff] .btn:not(.ghost,.danger,.armed):not(:disabled){background:var(--bb-wine-surface);box-shadow:var(--bb-raised)}
+[data-bamboo=staff] :is(.field,.search,.nightSearch) :is(input,select,textarea){box-shadow:inset 0 2px 4px #48121c14,0 1px #fff}
+[data-bamboo=staff] .sheet>div{border:1px solid #e7c89e80;box-shadow:0 -4px 0 #bfa18b,0 -18px 50px #10040955}
+[data-bamboo=staff] .toast{box-shadow:0 3px 0 #10040980,0 8px 22px #10040945}
+[data-bamboo=staff] .skel{background:linear-gradient(100deg,#e4d7c8 20%,#fff5e8 48%,#e4d7c8 75%);background-size:220% 100%}
+[data-bamboo=staff] .hero .skel{background:linear-gradient(100deg,#ffffff12 20%,#ffffff38 48%,#ffffff12 75%);background-size:220% 100%}
+/* Gate — operational controls, immediate response, no effects over camera. */
+[data-bamboo=gate] header{background:var(--bb-wine-surface);box-shadow:0 4px 0 #c5a58e,0 12px 24px #48121c28}
+[data-bamboo=gate] main{padding-top:23px}
+[data-bamboo=gate] #check{padding:8px;border-radius:16px;background:var(--bb-paper);border:1px solid #d5c1ad;box-shadow:var(--bb-rise)}
+[data-bamboo=gate] #check input{background:#fffdfa;box-shadow:inset 0 2px 4px #48121c14}
+[data-bamboo=gate] #scan,[data-bamboo=gate] .primary{background:var(--bb-wine-surface);box-shadow:var(--bb-raised)}
+[data-bamboo=gate] #reader{padding:9px;background:#251216;border-radius:20px;box-shadow:0 4px 0 #b38b72,0 12px 24px #48121c30}
+[data-bamboo=gate] #reader #stop{color:#fff6e8;border-color:#e7c89e80}
+[data-bamboo=gate] #feedback{border:1px solid currentColor;box-shadow:inset 0 1px #fff4,0 4px 0 #48121c22,0 10px 22px #48121c1a}
+[data-bamboo=gate] #feedback.ok{background:linear-gradient(135deg,#e6f8ea,#c7e9d1);color:#104426}
+[data-bamboo=gate] #feedback.bad{background:linear-gradient(135deg,#a22638,#681224);color:#fff}
+[data-bamboo=gate] nav{padding:5px;background:#e8d9ca;border-radius:999px;box-shadow:inset 0 2px 5px #48121c15}
+[data-bamboo=gate] nav button[aria-pressed=true]{background:var(--bb-wine-surface);box-shadow:0 2px 0 #290e17,0 4px 10px #48121c30}
+[data-bamboo=gate] #rows{display:grid;gap:8px}
+[data-bamboo=gate] #rows li{padding:12px 10px;background:var(--bb-paper);border:1px solid #d5c1ad;border-radius:12px;box-shadow:var(--bb-rise)}
+/* Menu: structured editorial panels; illustrations never move. */
+[data-bamboo=list] .hero{
+ background:radial-gradient(ellipse at 70% 60%,#9a455445,transparent 56%),linear-gradient(135deg,#481d29,#251216 70%)
+}
+[data-bamboo=list] .stage{filter:drop-shadow(0 2px 1px #100409) drop-shadow(0 9px 12px #10040980)}
+[data-bamboo=list] .bar{background:#30141e;box-shadow:inset 0 1px #e7c89e60,0 4px 0 #16070d,0 10px 24px #10040960}
+[data-bamboo=list] .cats{gap:8px;align-items:center}
+[data-bamboo=list] .cats a{line-height:normal;display:inline-flex;align-items:center;padding:9px 12px;min-height:40px;border:1px solid transparent;border-radius:999px}
+[data-bamboo=list] .cats a.on{background:linear-gradient(145deg,#fff6e8,#e8d2b7);color:#48121c;border-color:#e7c89e;box-shadow:0 3px 0 #9c7658,0 5px 12px #10040955}
+[data-bamboo=list] main section>ul>li{
+ padding-inline:10px;border-radius:10px;background:linear-gradient(110deg,#ffffff06,transparent 70%);box-shadow:inset 0 1px #fff6e814
+}
+[data-bamboo=list] .ch{padding:13px 12px;border:1px solid #e7c89e50;border-radius:13px;background:linear-gradient(145deg,#65313b60,#1d080e50);box-shadow:0 3px 0 #100409,0 8px 18px #10040930}
+[data-bamboo=list] .p{font-weight:750;text-shadow:0 2px 5px #100409}
+[data-bamboo=list] section{scroll-margin-top:68px}
+/* Access pass — physical invitation, untouched QR quiet zone. */
+[data-bamboo=pass] .tk{border:1px solid #e7c89e;border-radius:20px;box-shadow:0 5px 0 #c6a58b,0 6px 0 #8e614e,0 20px 48px #10040990}
+[data-bamboo=pass] .tk section:first-child{background:linear-gradient(140deg,#fffaf0,#ebdac6)}
+[data-bamboo=pass] .tk section:last-child{background:#fff6e8}
+[data-bamboo=pass] .qr{background:#fff;border:1px solid #e1d2c0;border-radius:12px;padding:12px;box-shadow:0 3px 10px #48121c13}
+[data-bamboo=pass] .qr svg{border-radius:0;filter:none;transform:none}
+[data-bamboo=pass] .passhead b{letter-spacing:.14em}
+[data-bamboo=pass] .code{letter-spacing:.06em}
+[data-bamboo=pass] .btn.gw{box-shadow:0 3px 0 #110507,0 8px 16px #10040960}
+/* Native animations run once on entry/selection; no continuous decorative motion. */
+@media(prefers-reduced-motion:no-preference){
+ @keyframes bb-pop-in{from{opacity:.65;transform:translateY(12px)}to{opacity:1;transform:none}}
+ @keyframes bb-sheet-in{from{transform:translateY(28px);opacity:.8}to{transform:none;opacity:1}}
+ @keyframes bb-status-in{from{opacity:.5;translate:0 6px}to{opacity:1;translate:0 0}}
+ [data-bamboo=staff] #main>section:not([hidden]),
+ [data-bamboo=staff] #v-incassi [id^="i-"]:not([hidden]){animation:bb-pop-in .25s var(--bb-motion) both}
+ [data-bamboo=staff] .sheet:not([hidden])>div{animation:bb-sheet-in .28s var(--bb-motion) both}
+ [data-bamboo=staff] .toast.on{animation:bb-status-in .18s ease-out both}
+ [data-bamboo=gate] #feedback:not([hidden]){animation:bb-status-in .22s ease-out both}
+ [data-bamboo=pass] .tk{animation:bb-pop-in .42s var(--bb-motion) both}
+ [data-bamboo=booking] .land:not([hidden]) .land-mid{animation:bb-pop-in .48s var(--bb-motion) both}
+ [data-bamboo=booking] .land:not([hidden]) .land-bot{animation:bb-pop-in .42s .07s var(--bb-motion) both}
+ [data-bamboo=lounge] .how .steps.in li{animation:bb-pop-in .55s calc(var(--i)*.09s) var(--bb-motion) both}
+ [data-bamboo] :is(.btn,.pill,.cta,.tile,.slot span,.row,.stat,.kpi,.night,.cats a){transition:transform .19s var(--bb-motion),box-shadow .19s,border-color .19s,background-color .19s,color .19s}
+ [data-bamboo=booking] .step .tile:not(:disabled):active,
+ [data-bamboo=booking] .step .slot input:not(:disabled):active+span,
+ [data-bamboo=booking] .step .night:not(.full):has(input:active),
+ [data-bamboo=booking] .step .go:not(:disabled):active,
+ [data-bamboo=staff] :is(.btn,.row,.pill):not(:disabled):active,
+ [data-bamboo=gate] button:not(:disabled):active,
+ [data-bamboo=list] .cats a:active,
+ [data-bamboo=lounge] .how-cta .pill:active{transform:translateY(2px) scale(.99);box-shadow:0 1px 0 #48121c30}
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ [data-bamboo=staff] .rows .row:not(.off):hover,
+ [data-bamboo=staff] .kpi:hover,
+ [data-bamboo=booking] .step .night:not(.full):not(:has(input:checked)):hover,
+ [data-bamboo=booking] .step .tile:not(:disabled):not([aria-checked=true]):hover{
+ transform:perspective(1000px) translateY(-2px) rotateX(1deg);box-shadow:0 4px 0 #d9c8b6,0 12px 22px #48121c22
+ }
+ [data-bamboo=lounge] .how .steps li:hover{translate:0 -3px}
+ [data-bamboo=gate] #rows li:hover{border-color:#a67d67}
+}
+@media(max-width:600px){
+ [data-bamboo=staff] .hero .minis{gap:6px}
+ [data-bamboo=staff] .kpi4{grid-template-columns:repeat(2,minmax(0,1fr))}
+ [data-bamboo=staff] :is(.kpi,.stat){padding:11px 8px 13px}
+ [data-bamboo=staff] .stat+.stat{padding-left:8px}
+ [data-bamboo=staff] .stats{gap:6px}
+ [data-bamboo=lounge] .how .steps{gap:16px}
+ [data-bamboo=lounge] .how .steps li{box-shadow:inset 0 1px #fff5,0 4px 0 #361018,0 10px 18px #36101830}
+ [data-bamboo=list] .cats a{font-size:14px;padding-inline:10px}
+ [data-bamboo=booking] .step .tiles5{gap:6px}
+}
+@media(prefers-reduced-motion:reduce){
+ [data-bamboo] *,[data-bamboo] *::before,[data-bamboo] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
