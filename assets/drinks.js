@@ -34,7 +34,7 @@ menu: [
   {it:["Spicy Margarita", "Tequila, triple sec, lime, peperoncino"], en:["Spicy Margarita", "Tequila, triple sec, lime, chili"], p:10, a:[]},
   {it:["Vodka Lemon", "Vodka, lemon soda, limone"], en:["Vodka Lemon", "Vodka, lemon soda, lemon"], p:10, a:[]},
   {it:["Vodka Tonic", "Vodka, acqua tonica, lime"], en:["Vodka Tonic", "Vodka, tonic water, lime"], p:10, a:[]},
-  {it:["White Russian", "Vodka, liquore al caffè, panna"], en:["White Russian", "Vodka, coffee liqueur, cream"], p:13, a:[7]}
+  {it:["White Russian", "Vodka, liquore al caffè, panna"], en:["White Russian", "Vodka, coffee liqueur, cream"], p:14, a:[7]}
  ]},
  {id:'spritz', glass:'wine', it:"Spritz", en:"Spritz", items:[
   {it:["Spritz Aperol", "Aperol, prosecco, soda"], en:["Aperol Spritz", "Aperol, prosecco, soda"], p:8, a:[12]},
