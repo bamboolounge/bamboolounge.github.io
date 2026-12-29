@@ -298,17 +298,13 @@ const openCats = new Set();
 function renderDrinks(){
  const D = window.BAMBOO_DRINKS, el = $('#stairs');
  if (!D || !el) return;
- const t = T[lang];
- const eur = p => new Intl.NumberFormat(t.locale, {style: 'currency', currency: 'EUR', minimumFractionDigits: p % 1 ? 2 : 0}).format(p);
  el.innerHTML = D.menu.map((c, i) => {
-  const min = Math.min(...c.items.map(x => Math.min(x.p == null ? 1e9 : x.p, x.pc == null ? 1e9 : x.pc)));
   const items = c.items.map(x => {
    const [n, d] = x[lang];
-   const pr = x.p == null && x.pc == null ? (lang === 'it' ? '<small>Chiedi al banco</small>' : '<small>Ask at the bar</small>') : c.lab ? [x.p != null ? `<small>${esc(t.bottle)}</small> ${eur(x.p)}` : '', x.pc != null ? `<small>${esc(t.glass)}</small> ${eur(x.pc)}` : ''].filter(Boolean).join(' · ') : eur(x.p != null ? x.p : x.pc);
-   return `<li><p class="it-n"><span>${esc(n)}</span><b>${pr}</b></p><p class="it-d">${esc(d)}</p></li>`;
+   return `<li><p class="it-n"><span>${esc(n)}</span></p><p class="it-d">${esc(d)}</p></li>`;
   }).join('');
   const open = openCats.has(c.id);
-  return `<li style="--i:${i}" class="${open ? 'open' : ''}" data-id="${esc(c.id)}"><button class="st-row" type="button" aria-expanded="${open}" aria-controls="cat-${esc(c.id)}"><svg class="st-glass" viewBox="0 0 120 156" aria-hidden="true"><use href="#cup-${esc(c.glass)}"/></svg><span class="st-name">${esc(c[lang])}</span><span class="st-meta"><b>${esc(t.from)} ${eur(min)}</b><span class="st-plus" aria-hidden="true"></span></span></button><div class="st-body" aria-hidden="${!open}" id="cat-${esc(c.id)}"><div><ul class="st-items">${items}</ul></div></div></li>`;
+  return `<li style="--i:${i}" class="${open ? 'open' : ''}" data-id="${esc(c.id)}"><button class="st-row" type="button" aria-expanded="${open}" aria-controls="cat-${esc(c.id)}"><svg class="st-glass" viewBox="0 0 120 156" aria-hidden="true"><use href="#cup-${esc(c.glass)}"/></svg><span class="st-name">${esc(c[lang])}</span><span class="st-meta"><span class="st-plus" aria-hidden="true"></span></span></button><div class="st-body" aria-hidden="${!open}" id="cat-${esc(c.id)}"><div><ul class="st-items">${items}</ul></div></div></li>`;
  }).join('');
 }
 $('#stairs').addEventListener('click', e => {
