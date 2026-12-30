@@ -6,46 +6,46 @@
 window.BAMBOO_DRINKS = {
 menu: [
  {id:'cocktail', glass:'coupe', it:"Martini & Up", en:"Martini & Up", items:[
-  {it:["Aviation", "Old Tom gin, maraschino, succo di limone, crème de violette"], en:["Aviation", "Old Tom gin, maraschino liqueur, lemon juice, crème de violette"], p:14, a:[]},
-  {it:["Cosmopolitan", "Vodka, triple sec, cranberry, lime"], en:["Cosmopolitan", "Vodka, triple sec, cranberry, lime"], p:14, a:[]},
-  {it:["Dirty Martini", "London dry gin, vermouth dry, salamoia di olive verdi"], en:["Dirty Martini", "London dry gin, dry vermouth, green olive brine"], p:14, a:[12]},
-  {it:["Last Word", "Gin, Chartreuse verde, maraschino, succo di lime"], en:["Last Word", "Gin, Green Chartreuse, maraschino liqueur, lime juice"], p:14, a:[]},
-  {it:["Manhattan", "Rye whiskey, vermouth rosso dolce, Angostura bitters, ciliegia al maraschino"], en:["Manhattan", "Rye whiskey, sweet red vermouth, Angostura bitters, maraschino cherry"], p:14, a:[12]},
-  {it:["Porn Star Martini", "Vodka, liquore alla vaniglia, purea di maracuja, succo di lime, zucchero vanigliato. Franciacorta a parte"], en:["Porn Star Martini", "Vodka, vanilla liqueur, passion fruit purée, lime juice, vanilla sugar. Franciacorta on the side"], p:14, a:[12]}
+  {it:["Aviation", "Old Tom gin, maraschino, succo di limone, crème de violette"], en:["Aviation", "Old Tom gin, maraschino liqueur, lemon juice, crème de violette"], p:15, a:[]},
+  {it:["Cosmopolitan", "Vodka, triple sec, cranberry, lime"], en:["Cosmopolitan", "Vodka, triple sec, cranberry, lime"], p:15, a:[]},
+  {it:["Dirty Martini", "London dry gin, vermouth dry, salamoia di olive verdi"], en:["Dirty Martini", "London dry gin, dry vermouth, green olive brine"], p:15, a:[12]},
+  {it:["Last Word", "Gin, Chartreuse verde, maraschino, succo di lime"], en:["Last Word", "Gin, Green Chartreuse, maraschino liqueur, lime juice"], p:15, a:[]},
+  {it:["Manhattan", "Rye whiskey, vermouth rosso dolce, Angostura bitters, ciliegia al maraschino"], en:["Manhattan", "Rye whiskey, sweet red vermouth, Angostura bitters, maraschino cherry"], p:15, a:[12]},
+  {it:["Porn Star Martini", "Vodka, liquore alla vaniglia, purea di maracuja, succo di lime, zucchero vanigliato. Franciacorta a parte"], en:["Porn Star Martini", "Vodka, vanilla liqueur, passion fruit purée, lime juice, vanilla sugar. Franciacorta on the side"], p:15, a:[12]}
  ]},
  {id:'short', glass:'rocks', it:"Short drinks", en:"Short drinks", items:[
-  {it:["Black Russian", "Vodka, liquore al caffè"], en:["Black Russian", "Vodka, coffee liqueur"], p:14, a:[]},
-  {it:["Canchánchara", "Rum invecchiato 3 anni, sciroppo al miele, succo di lime, menta"], en:["Canchánchara", "Three-year-old rum, honey syrup, lime juice, mint"], p:14, a:[]},
-  {it:["Gin Basil Smash", "Gin, succo di limone, zucchero, basilico fresco"], en:["Gin Basil Smash", "Gin, lemon juice, sugar, fresh basil"], p:10, a:[]},
-  {it:["Margarita", "Tequila, triple sec, lime, bordo di sale"], en:["Margarita", "Tequila, triple sec, lime, salt rim"], p:14, a:[]},
-  {it:["Mi-To", "Campari, vermouth rosso Punto e Mes, Angostura bitters"], en:["Mi-To", "Campari, Punto e Mes red vermouth, Angostura bitters"], p:14, a:[12]},
-  {it:["Penicillin", "Blended Scotch whisky, succo di limone, sciroppo di miele e zenzero, torbato di Islay"], en:["Penicillin", "Blended Scotch whisky, lemon juice, honey and ginger syrup, Islay single malt float"], p:14, a:[]},
-  {it:["South Side", "Gin, lime, zucchero, menta"], en:["South Side", "Gin, lime, sugar, mint"], p:10, a:[]},
-  {it:["Spicy Margarita", "Tequila, triple sec, lime, peperoncino"], en:["Spicy Margarita", "Tequila, triple sec, lime, chili"], p:14, a:[]},
-  {it:["White Russian", "Vodka, liquore al caffè, panna"], en:["White Russian", "Vodka, coffee liqueur, cream"], p:14, a:[7]}
+  {it:["Black Russian", "Vodka, liquore al caffè"], en:["Black Russian", "Vodka, coffee liqueur"], p:15, a:[]},
+  {it:["Canchánchara", "Rum invecchiato 3 anni, sciroppo al miele, succo di lime, menta"], en:["Canchánchara", "Three-year-old rum, honey syrup, lime juice, mint"], p:15, a:[]},
+  {it:["Gin Basil Smash", "Gin, succo di limone, zucchero, basilico fresco"], en:["Gin Basil Smash", "Gin, lemon juice, sugar, fresh basil"], p:12, a:[]},
+  {it:["Margarita", "Tequila, triple sec, lime, bordo di sale"], en:["Margarita", "Tequila, triple sec, lime, salt rim"], p:15, a:[]},
+  {it:["Mi-To", "Campari, vermouth rosso Punto e Mes, Angostura bitters"], en:["Mi-To", "Campari, Punto e Mes red vermouth, Angostura bitters"], p:15, a:[12]},
+  {it:["Penicillin", "Blended Scotch whisky, succo di limone, sciroppo di miele e zenzero, torbato di Islay"], en:["Penicillin", "Blended Scotch whisky, lemon juice, honey and ginger syrup, Islay single malt float"], p:15, a:[]},
+  {it:["South Side", "Gin, lime, zucchero, menta"], en:["South Side", "Gin, lime, sugar, mint"], p:12, a:[]},
+  {it:["Spicy Margarita", "Tequila, triple sec, lime, peperoncino"], en:["Spicy Margarita", "Tequila, triple sec, lime, chili"], p:15, a:[]},
+  {it:["White Russian", "Vodka, liquore al caffè, panna"], en:["White Russian", "Vodka, coffee liqueur, cream"], p:15, a:[7]}
  ]},
  {id:'long', glass:'long', it:"Long drinks", en:"Long drinks", items:[
-  {it:["Batanga", "Tequila blanco, succo di lime, Coca-Cola, sale"], en:["Batanga", "Blanco tequila, lime juice, Coca-Cola, salt"], p:14, a:[]},
-  {it:["Bloody Mary", "Vodka, succo di pomodoro, succo di limone, salsa Worcestershire, Tabasco, sale al sedano, pepe nero"], en:["Bloody Mary", "Vodka, tomato juice, lemon juice, Worcestershire sauce, Tabasco, celery salt, black pepper"], p:14, a:[1,4,9]},
+  {it:["Batanga", "Tequila blanco, succo di lime, Coca-Cola, sale"], en:["Batanga", "Blanco tequila, lime juice, Coca-Cola, salt"], p:15, a:[]},
+  {it:["Bloody Mary", "Vodka, succo di pomodoro, succo di limone, salsa Worcestershire, Tabasco, sale al sedano, pepe nero"], en:["Bloody Mary", "Vodka, tomato juice, lemon juice, Worcestershire sauce, Tabasco, celery salt, black pepper"], p:15, a:[1,4,9]},
   {it:["Fernandito", "Fernet-Branca, Coca-Cola"], en:["Fernandito", "Fernet-Branca, Coca-Cola"], p:12, a:[]},
-  {it:["Gin Lemon", "Gin, lemon soda, limone"], en:["Gin Lemon", "Gin, lemon soda, lemon"], p:10, a:[]},
-  {it:["Gin Tonic", "Gin, acqua tonica, lime"], en:["Gin Tonic", "Gin, tonic water, lime"], p:10, a:[]},
-  {it:["Jack's Lemonade", "Jack Daniel's, triple sec, succo di limone, lemon soda"], en:["Jack's Lemonade", "Jack Daniel's, triple sec, lemon juice, lemon soda"], p:14, a:[]},
-  {it:["Long Island", "Vodka, gin, rum, tequila, triple sec, limone, cola"], en:["Long Island Iced Tea", "Vodka, gin, rum, tequila, triple sec, lemon, cola"], p:14, a:[]},
-  {it:["Paloma", "Tequila, soda al pompelmo rosa, lime"], en:["Paloma", "Tequila, pink grapefruit soda, lime"], p:10, a:[]},
-  {it:["Vodka Lemon", "Vodka, lemon soda, limone"], en:["Vodka Lemon", "Vodka, lemon soda, lemon"], p:10, a:[]},
-  {it:["Vodka Tonic", "Vodka, acqua tonica, lime"], en:["Vodka Tonic", "Vodka, tonic water, lime"], p:10, a:[]}
+  {it:["Gin Lemon", "Gin, lemon soda, limone"], en:["Gin Lemon", "Gin, lemon soda, lemon"], p:12, a:[]},
+  {it:["Gin Tonic", "Gin, acqua tonica, lime"], en:["Gin Tonic", "Gin, tonic water, lime"], p:12, a:[]},
+  {it:["Jack's Lemonade", "Jack Daniel's, triple sec, succo di limone, lemon soda"], en:["Jack's Lemonade", "Jack Daniel's, triple sec, lemon juice, lemon soda"], p:15, a:[]},
+  {it:["Long Island", "Vodka, gin, rum, tequila, triple sec, limone, cola"], en:["Long Island Iced Tea", "Vodka, gin, rum, tequila, triple sec, lemon, cola"], p:15, a:[]},
+  {it:["Paloma", "Tequila, soda al pompelmo rosa, lime"], en:["Paloma", "Tequila, pink grapefruit soda, lime"], p:12, a:[]},
+  {it:["Vodka Lemon", "Vodka, lemon soda, limone"], en:["Vodka Lemon", "Vodka, lemon soda, lemon"], p:12, a:[]},
+  {it:["Vodka Tonic", "Vodka, acqua tonica, lime"], en:["Vodka Tonic", "Vodka, tonic water, lime"], p:12, a:[]}
  ]},
  {id:'tropical', glass:'hurricane', it:"Tropical", en:"Tropical", items:[
   {it:["Mojito", "Rum bianco, lime, zucchero di canna, menta, soda"], en:["Mojito", "White rum, lime, cane sugar, mint, soda water"], p:12, a:[]},
-  {it:["Mojito Maracuja", "Rum bianco, maracuja, lime, zucchero di canna, menta, soda"], en:["Passion Fruit Mojito", "White rum, passion fruit, lime, cane sugar, mint, soda water"], p:13, a:[]},
-  {it:["Piña Colada", "Rum invecchiato 3 anni, crema di cocco, succo d’ananas"], en:["Piña Colada", "Three-year-old rum, coconut cream, pineapple juice"], p:13, a:[]},
-  {it:["Rum Banana", "Blend di rum, purea di banana, succo di lime, lemon soda"], en:["Rum Banana", "Rum blend, banana purée, lime juice, lemon soda"], p:13, a:[]}
+  {it:["Mojito Maracuja", "Rum bianco, maracuja, lime, zucchero di canna, menta, soda"], en:["Passion Fruit Mojito", "White rum, passion fruit, lime, cane sugar, mint, soda water"], p:14, a:[]},
+  {it:["Piña Colada", "Rum invecchiato 3 anni, crema di cocco, succo d’ananas"], en:["Piña Colada", "Three-year-old rum, coconut cream, pineapple juice"], p:14, a:[]},
+  {it:["Rum Banana", "Blend di rum, purea di banana, succo di lime, lemon soda"], en:["Rum Banana", "Rum blend, banana purée, lime juice, lemon soda"], p:14, a:[]}
  ]},
  {id:'spritz', glass:'wine', it:"Spritz", en:"Spritz", items:[
   {it:["Spritz Aperol", "Aperol, prosecco, soda"], en:["Aperol Spritz", "Aperol, prosecco, soda"], p:8, a:[12]},
   {it:["Spritz Campari", "Campari, prosecco, soda"], en:["Campari Spritz", "Campari, prosecco, soda"], p:8, a:[12]},
-  {it:["Spritz Hugo", "Sciroppo di fiori di sambuco, prosecco, soda, menta, lime"], en:["Hugo Spritz", "Elderflower syrup, prosecco, soda, mint, lime"], p:10, a:[12]}
+  {it:["Spritz Hugo", "Sciroppo di fiori di sambuco, prosecco, soda, menta, lime"], en:["Hugo Spritz", "Elderflower syrup, prosecco, soda, mint, lime"], p:12, a:[12]}
  ]},
  {id:'sour', glass:'sour', it:"Sour", en:"Sours", items:[
   {it:["Vodka Sour", "Vodka, succo di limone, zucchero, albume"], en:["Vodka Sour", "Vodka, lemon juice, sugar, egg white"], p:12, a:[3]},
