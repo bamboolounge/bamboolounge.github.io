@@ -1,0 +1,12 @@
+/* Bamboo: visible keyboard focus on light and dark surfaces. No change to normal layout. */
+[data-bamboo=lounge] :is(a,button,input,select,textarea,summary,[tabindex]):focus-visible,
+[data-bamboo=list] :is(a,button,input,select,textarea,summary,[tabindex]):focus-visible,
+[data-bamboo=legal] :is(a,button):focus-visible,
+[data-bamboo=booking] :is(a,button,input:not([type=radio]),select,textarea):focus-visible {
+ outline:2px solid #fff6e8!important;outline-offset:2px!important;box-shadow:0 0 0 5px #48121c!important
+}
+.bamboo-skip{position:fixed;left:12px;top:12px;z-index:10000;transform:translateY(-200%);background:#fff6e8;color:#48121c;padding:12px 16px;border-radius:8px;font-weight:700}
+.bamboo-skip:focus{transform:none}
+[data-bamboo=legal] .privacy-actions{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}
+[data-bamboo=legal] .privacy-actions a,[data-bamboo=legal] .privacy-actions button{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid #e7c89e;border-radius:8px;background:transparent;color:#fff6e8;font:inherit;text-decoration:underline;text-underline-offset:3px}
+[data-bamboo=legal] #storageStatus{min-height:1.6em}

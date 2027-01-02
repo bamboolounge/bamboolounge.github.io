@@ -510,6 +510,8 @@ function openDrawer(href){
  if (frame.dataset.src !== u.href || frame.dataset.done || frame.dataset.lang !== lang) { frame.dataset.lang=lang; delete frame.dataset.done; frame.src = u.href; frame.dataset.src = u.href; }
  clearTimeout(closeT);
  drawer.hidden = false;
+ drawer.inert = false;
+ $('.skip').inert = true;
  requestAnimationFrame(() => requestAnimationFrame(() => drawer.classList.add('on')));
  lastFocus = document.activeElement;
  document.body.style.overflow = 'hidden';
@@ -535,7 +537,9 @@ addEventListener('message',e=>{
  }catch(e){ /* Il pulsante WhatsApp resta utilizzabile. */ }
 });
 function closeDrawer(){
- if (drawer.hidden) return;
+ if (drawer.hidden || drawer.inert) return;
+ drawer.inert = true;
+ $('.skip').inert = false;
  drawer.classList.remove('on');
  closeT = setTimeout(() => { drawer.hidden = true; }, 400);
  document.body.style.overflow = '';

@@ -149,6 +149,7 @@ h1 em{display:block;margin-left:.86em}
 [data-bamboo=list] .allergen-panel li{display:list-item;padding:3px 0;border:0;background:none;box-shadow:none}
 @media(prefers-reduced-motion:no-preference){[data-bamboo=list] .allergen-chevron{transition:transform .18s ease-out}[data-bamboo=list] .allergen-panel:not([hidden]){animation:allergen-fade .2s ease-out}@keyframes allergen-fade{from{opacity:0}to{opacity:1}}}
 </style>
+<link rel="stylesheet" href="/assets/bamboo-access.css?v=20270102">
 </head>
 <body data-bamboo="list">
 <svg class="defs" aria-hidden="true" focusable="false">
@@ -181,17 +182,18 @@ h1 em{display:block;margin-left:.86em}
   </div>
  </div>
 </header>
+<a class="bamboo-skip" href="#drinkMain">Vai al menu / Skip to menu</a>
 <nav class="bar" id="bar" aria-label="Categorie">
  <div class="rail">
   <div class="cats" id="cats"></div>
   <input id="query" type="search" aria-label="Cerca un drink / Search drinks" autocomplete="off" hidden>
-  <button id="find" aria-controls="query" aria-expanded="false">
+  <button id="find" type="button" aria-label="Cerca / Search" aria-controls="query" aria-expanded="false">
    <span id="lens"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg></span>
    <span id="close" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4L20 20M20 4L4 20"/></svg></span>
   </button>
  </div>
 </nav>
-<main>
+<main id="drinkMain" tabindex="-1">
  <p id="empty" role="status" hidden></p>
  <p class="note" id="sample" hidden></p>
  <nav id="categoryIndex" class="category-index" aria-labelledby="categoryIndexTitle"><h2 id="categoryIndexTitle">Categorie</h2><div></div></nav>
